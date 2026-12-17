@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Операцію не вдалося завершити. Спробуйте знову."
   },
+  "nlManageSubscriptions": {
+    "message": "Керування підписками"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Видалити цю підписку й вимкнути автоматичні оновлення? Імпортовані вузли залишаться."
+  },
   "nlEditSubscription": {
     "message": "Редагувати підписку"
   },

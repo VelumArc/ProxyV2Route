@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Operaci nelze dokončit. Zkuste to znovu."
   },
+  "nlManageSubscriptions": {
+    "message": "Spravovat odběry"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Odebrat tento odběr a zastavit automatické aktualizace? Importované uzly zůstanou zachovány."
+  },
   "nlEditSubscription": {
     "message": "Upravit odběr"
   },

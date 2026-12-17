@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Operasi tidak dapat diselesaikan. Cuba lagi."
   },
+  "nlManageSubscriptions": {
+    "message": "Urus langganan"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Alih keluar langganan ini dan hentikan kemas kini automatik? Nod yang diimport akan dikekalkan."
+  },
   "nlEditSubscription": {
     "message": "Edit langganan"
   },

@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "İşlem tamamlanamadı. Tekrar deneyin."
   },
+  "nlManageSubscriptions": {
+    "message": "Abonelikleri yönet"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Bu abonelik kaldırılsın ve otomatik güncellemeler durdurulsun mu? İçe aktarılan düğümler korunur."
+  },
   "nlEditSubscription": {
     "message": "Aboneliği düzenle"
   },

@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Operesheni haikuweza kukamilika. Jaribu tena."
   },
+  "nlManageSubscriptions": {
+    "message": "Dhibiti usajili"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Ondoa usajili huu na usimamishe masasisho ya kiotomatiki? Nodi zilizoingizwa zitahifadhiwa."
+  },
   "nlEditSubscription": {
     "message": "Hariri usajili"
   },

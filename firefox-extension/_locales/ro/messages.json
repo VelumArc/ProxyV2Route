@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Operația nu a putut fi finalizată. Încearcă din nou."
   },
+  "nlManageSubscriptions": {
+    "message": "Gestionează abonamentele"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Elimini acest abonament și oprești actualizările automate? Nodurile importate vor fi păstrate."
+  },
   "nlEditSubscription": {
     "message": "Editați abonamentul"
   },

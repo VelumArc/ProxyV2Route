@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Der Vorgang konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
   },
+  "nlManageSubscriptions": {
+    "message": "Abos verwalten"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Dieses Abo entfernen und automatische Updates stoppen? Importierte Knoten bleiben erhalten."
+  },
   "nlEditSubscription": {
     "message": "Abonnement bearbeiten"
   },

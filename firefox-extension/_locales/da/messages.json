@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Handlingen kunne ikke fuldføres. Prøv igen."
   },
+  "nlManageSubscriptions": {
+    "message": "Administrer abonnementer"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Fjern dette abonnement og stop automatiske opdateringer? Importerede noder bevares."
+  },
   "nlEditSubscription": {
     "message": "Rediger abonnement"
   },

@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Hindi makumpleto ang operasyon. Subukan muli."
   },
+  "nlManageSubscriptions": {
+    "message": "Pamahalaan ang mga subscription"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Alisin ang subscription na ito at ihinto ang mga awtomatikong update? Mananatili ang mga na-import na node."
+  },
   "nlEditSubscription": {
     "message": "I-edit ang subscription"
   },

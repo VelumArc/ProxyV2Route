@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "The operation could not be completed. Try again."
   },
+  "nlManageSubscriptions": {
+    "message": "Manage subscriptions"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Remove this subscription and stop automatic updates? Imported nodes will be kept."
+  },
   "nlEditSubscription": {
     "message": "Edit subscription"
   },

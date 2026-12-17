@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "操作を完了できませんでした。もう一度やり直してください。"
   },
+  "nlManageSubscriptions": {
+    "message": "購読の管理"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "この購読を削除して自動更新を停止しますか？インポート済みのノードは残ります。"
+  },
   "nlEditSubscription": {
     "message": "サブスクリプションの編集"
   },

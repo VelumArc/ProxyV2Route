@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Toimintoa ei voitu suorittaa loppuun. Yritä uudelleen."
   },
+  "nlManageSubscriptions": {
+    "message": "Hallitse tilauksia"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Poistetaanko tilaus ja pysäytetäänkö automaattiset päivitykset? Tuodut solmut säilytetään."
+  },
   "nlEditSubscription": {
     "message": "Muokkaa tilausta"
   },

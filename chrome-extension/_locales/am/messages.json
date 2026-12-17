@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "ክዋኔው ሊጠናቀቅ አልቻለም። እንደገና ይሞክሩ።"
   },
+  "nlManageSubscriptions": {
+    "message": "የደንበኝነት ምዝገባዎችን ያስተዳድሩ"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "ይህን ምዝገባ አስወግደው ራስ-ሰር ዝማኔዎችን ማቆም ይፈልጋሉ? የገቡት ኖዶች ይቀመጣሉ።"
+  },
   "nlEditSubscription": {
     "message": "የደንበኝነት ምዝገባን ያርትዑ"
   },

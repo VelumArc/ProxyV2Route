@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "A műveletet nem lehetett befejezni. Próbáld újra."
   },
+  "nlManageSubscriptions": {
+    "message": "Előfizetések kezelése"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Eltávolítja ezt az előfizetést és leállítja az automatikus frissítéseket? Az importált csomópontok megmaradnak."
+  },
   "nlEditSubscription": {
     "message": "Előfizetés szerkesztése"
   },

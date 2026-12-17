@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Thao tác không thể hoàn thành. Hãy thử lại."
   },
+  "nlManageSubscriptions": {
+    "message": "Quản lý đăng ký"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Xóa đăng ký này và dừng cập nhật tự động? Các nút đã nhập sẽ được giữ lại."
+  },
   "nlEditSubscription": {
     "message": "Chỉnh sửa đăng ký"
   },

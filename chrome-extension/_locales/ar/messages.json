@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "لا يمكن إكمال العملية. حاول ثانية."
   },
+  "nlManageSubscriptions": {
+    "message": "إدارة الاشتراكات"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "هل تريد إزالة هذا الاشتراك وإيقاف التحديثات التلقائية؟ سيتم الاحتفاظ بالعُقد المستوردة."
+  },
   "nlEditSubscription": {
     "message": "تعديل الاشتراك"
   },

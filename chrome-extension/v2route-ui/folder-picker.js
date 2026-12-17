@@ -17,10 +17,11 @@
       for(const b of [up,drives,current])b.type='button';nav.append(up,drives,current);
       const status=node('p','folder-picker-status'),list=node('div','folder-picker-list'),footer=node('footer','folder-picker-footer'),cancel=node('button','button subtle',t('cancel')),choose=node('button','button primary',t('folderChoose'));
       status.setAttribute('role','status');status.setAttribute('aria-live','polite');list.setAttribute('aria-label',t('folderList'));cancel.type=choose.type='button';footer.append(cancel,choose);dialog.append(head,controls,nav,status,list,footer);
-      let selected=null,state=null,serial=0,busy=false;
+      let selected=null,state=null,serial=0,busy=false,feedback=null;
       const enabled=()=>{address.disabled=busy;go.disabled=busy;up.disabled=busy||!state?.parent;drives.disabled=busy;current.disabled=busy||!path;choose.disabled=busy||!state?.selectable||address.value!==state?.path;};
       async function load(value,trigger){
-        const message=trigger?V2RFeedback.begin(trigger,{key:trigger}):null;
+        feedback?.clear();
+        const message=feedback=trigger?V2RFeedback.begin(trigger,{key:trigger}):null;
         const request=++serial;busy=true;state=null;list.replaceChildren();status.textContent=t('loading');status.classList.remove('error');enabled();
         try{
           const data=await rpc('v2routeBrowseV2Folder',[{path:value}]);if(!dialog.open||request!==serial)return;
@@ -35,12 +36,14 @@
       controls.onsubmit=e=>{e.preventDefault();if(!busy)load(address.value.trim(),go);};address.oninput=enabled;
       up.onclick=()=>load(state.parent,up);drives.onclick=()=>load('',drives);current.onclick=()=>load(path,current);cancel.onclick=()=>dialog.close();
       choose.onclick=async()=>{
-        if(choose.disabled)return;const message=V2RFeedback.begin(choose,{key:choose}),request=++serial,validatingPath=state.path;busy=true;enabled();status.textContent=t('folderValidating');
+        if(choose.disabled)return;
+        feedback?.clear();
+        const message=feedback=V2RFeedback.begin(choose,{key:choose}),request=++serial,validatingPath=state.path;busy=true;enabled();status.textContent=t('folderValidating');
         try{const checked=await rpc('v2routeBrowseV2Folder',[{path:validatingPath,validate:true}]);if(!dialog.open||request!==serial||state?.path!==validatingPath)return;if(!checked.valid){status.textContent='';message.show({key:'folderInvalidConfig'},'error');return;}selected=checked.path;dialog.close();}
         catch{if(dialog.open&&request===serial){status.textContent='';message.show({key:'folderUnavailable'},'error');}}
         finally{if(dialog.open&&request===serial){busy=false;enabled();}}
       };
-      dialog.addEventListener('close',()=>{serial++;dialog.remove();if(active===dialog)active=null;if(!active&&opener?.isConnected)opener.focus();resolve(selected);},{once:true});
+      dialog.addEventListener('close',()=>{serial++;feedback?.clear();dialog.remove();if(active===dialog)active=null;if(!active&&opener?.isConnected)opener.focus();resolve(selected);},{once:true});
       document.body.append(dialog);active=dialog;dialog.showModal();address.focus();load(path);
     });
   }

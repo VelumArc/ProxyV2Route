@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "A operação não pôde ser concluída. Tente novamente."
   },
+  "nlManageSubscriptions": {
+    "message": "Gerir subscrições"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Remover esta subscrição e parar as atualizações automáticas? Os nós importados serão mantidos."
+  },
   "nlEditSubscription": {
     "message": "Editar assinatura"
   },

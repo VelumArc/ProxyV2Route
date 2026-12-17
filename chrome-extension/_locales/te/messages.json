@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "ఆపరేషన్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి."
   },
+  "nlManageSubscriptions": {
+    "message": "సబ్‌స్క్రిప్షన్‌లను నిర్వహించండి"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "ఈ సబ్‌స్క్రిప్షన్‌ను తీసివేసి ఆటోమేటిక్ అప్‌డేట్‌లను ఆపాలా? దిగుమతి చేసిన నోడ్‌లు అలాగే ఉంటాయి."
+  },
   "nlEditSubscription": {
     "message": "చందాను సవరించండి"
   },

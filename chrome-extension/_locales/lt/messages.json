@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Operacijos užbaigti nepavyko. Bandykite dar kartą."
   },
+  "nlManageSubscriptions": {
+    "message": "Tvarkyti prenumeratas"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Pašalinti šią prenumeratą ir sustabdyti automatinius naujinimus? Importuoti mazgai išliks."
+  },
   "nlEditSubscription": {
     "message": "Redaguoti prenumeratą"
   },

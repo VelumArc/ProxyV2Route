@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "ઓપરેશન પૂર્ણ થઈ શક્યું નથી. ફરી પ્રયાસ કરો."
   },
+  "nlManageSubscriptions": {
+    "message": "સબ્સ્ક્રિપ્શન મેનેજ કરો"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "આ સબ્સ્ક્રિપ્શન હટાવીને આપમેળે થતા અપડેટ બંધ કરવા છે? આયાત કરેલા નોડ જળવાશે."
+  },
   "nlEditSubscription": {
     "message": "સબ્સ્ક્રિપ્શન સંપાદિત કરો"
   },

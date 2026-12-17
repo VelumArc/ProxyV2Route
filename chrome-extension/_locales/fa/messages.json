@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "عملیات تکمیل نشد. دوباره امتحان کنید."
   },
+  "nlManageSubscriptions": {
+    "message": "مدیریت اشتراک‌ها"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "این اشتراک حذف و به‌روزرسانی خودکار متوقف شود؟ گره‌های واردشده حفظ می‌شوند."
+  },
   "nlEditSubscription": {
     "message": "ویرایش اشتراک"
   },

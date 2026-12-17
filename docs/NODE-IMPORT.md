@@ -45,7 +45,11 @@ Use the separate **Subscription link** tab to fetch an HTTP/HTTPS subscription U
 
 订阅链接使用独立的“订阅链接”入口，HTTP 代理链接仍在“代理内容”中粘贴。可先新建本地分组，或保存订阅时选择分组。兼容明文／Base64 节点列表、Xray 出站 JSON、SIP008 和已适配的 Clash/Mihomo `proxies` 节点；不支持的协议、字段会使整次更新失败，保留上次有效节点。
 
+In the 1.2.76 extension, open **Node Library → Manage subscriptions** after saving your first subscription. Choose **Refresh** to update now. Use the checkbox to enable or stop automatic updates, or **Edit** to change the interval or group. Leaving the URL blank preserves the saved address. **Remove** stops updates and keeps imported nodes.
+
 Automatic refresh is optional and off by default. Set an interval from 5 minutes to 30 days. **Proxy first** uses the current browser route; a successful fetch, parse and validation ends the update. Only failure triggers a direct attempt. Proxy-only and direct-only are also available. Inline PAC scripts cannot be resolved by this fetcher: proxy-only reports unavailable, while proxy-first may fall back to direct. The browser and Windows companion must be available; the next browser session resumes overdue enabled subscriptions.
+
+在 1.2.76 版扩展中，保存首个订阅后，打开「节点库 → 管理订阅」。点击「刷新」立即更新，勾选或取消「启用自动更新」控制定时更新。点击「编辑」可修改间隔和分组，链接留空会沿用原地址。移除订阅会停止更新，保留已导入的节点。
 
 自动更新默认关闭，间隔可设为 5 分钟至 30 天。“优先通过代理”按当前浏览器线路请求，获取、解析及校验成功后立即结束；失败才直连重试，也可选择只走代理或只直连。内联 PAC 无法由此下载器求值：仅代理时提示不可用，代理优先时可回退直连。更新需要浏览器及本地组件可用，下次浏览器会话会继续处理已启用的到期订阅。
 

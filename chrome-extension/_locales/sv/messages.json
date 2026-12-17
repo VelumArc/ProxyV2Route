@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Åtgärden kunde inte slutföras. Försök igen."
   },
+  "nlManageSubscriptions": {
+    "message": "Hantera prenumerationer"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Ta bort prenumerationen och stoppa automatiska uppdateringar? Importerade noder behålls."
+  },
   "nlEditSubscription": {
     "message": "Redigera prenumeration"
   },

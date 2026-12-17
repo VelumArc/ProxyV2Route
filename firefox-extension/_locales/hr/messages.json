@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Operacija nije mogla biti dovršena. Pokušajte ponovno."
   },
+  "nlManageSubscriptions": {
+    "message": "Upravljaj pretplatama"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Ukloniti ovu pretplatu i zaustaviti automatska ažuriranja? Uvezeni čvorovi bit će zadržani."
+  },
   "nlEditSubscription": {
     "message": "Uredi pretplatu"
   },

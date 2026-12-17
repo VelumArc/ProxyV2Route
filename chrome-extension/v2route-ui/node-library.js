@@ -68,7 +68,7 @@
       catch(_){if(alive&&serial===loadSerial&&!silent)notice({key:'nlUpgrade'});}
       finally{if(alive&&serial===loadSerial){scheduleState();}}
     }
-    function scheduleState(){clearTimeout(stateTimer);if(alive)stateTimer=setTimeout(()=>{if(!document.hidden&&!mutation&&!running())loadState(true);else scheduleState();},10000);}
+    function scheduleState(){clearTimeout(stateTimer);if(alive)stateTimer=setTimeout(()=>{if(!document.hidden&&!dialog?.open&&!mutation&&!running())loadState(true);else scheduleState();},10000);}
     async function mutate(method,value){
       if(mutation||!alive)return null;mutation=true;loadSerial++;clearTimeout(stateTimer);updateControls();
       try{const state=await V2R.rpc(method,[value]);if(!alive)return null;ingest(state);drawGroups();drawRows();notice('');return state;}
@@ -133,7 +133,9 @@
     function build(){
       cancelGroupDrag();endRowDrag();disposeColumnResize();metricObserver?.disconnect();metricObserver=null;cancelAnimationFrame(metricFrame);workspace.replaceChildren();context.actions.replaceChildren();
       const rescan=decorate(button(t('rescanLocal'),()=>{if(!running())context.onRescan();}),'refresh');rescan.dataset.nlMutation='';rescan.dataset.feedback='rescan-local';
-      const importButton=decorate(button(t('importNodes'),()=>showImport('links',null,()=>context.actions.querySelector('[data-feedback=import-nodes]')),'button primary'),'plus');importButton.dataset.nlAvailable='';importButton.dataset.feedback='import-nodes';context.actions.append(rescan,importButton);
+      const importButton=decorate(button(t('importNodes'),()=>showImport('links',null,()=>context.actions.querySelector('[data-feedback=import-nodes]')),'button primary'),'plus');importButton.dataset.nlAvailable='';importButton.dataset.feedback='import-nodes';
+      const manage=decorate(button(t('nlManageSubscriptions'),showSubscriptions,'button subtle'),'link');
+      manage.dataset.feedback='manage-subscriptions';manage.dataset.nlAvailable='';context.actions.append(rescan,manage,importButton);
       const filters=el('div','nl-topbar'),search=input(query,'search'),searchWrap=el('label','nl-search'),sourceControl=select([['all',t('allSources')],['v2rayn',t('v2rayn')],['local',t('imported')]],source),groupControl=select([['source',t('nlGroupBySource')],['country',t('groupByCountry')]],grouping),sortControl=select([['name',t('nlSortName')],['latency',t('nlSortLatency')],['download',t('nlSortDownload')],['upload',t('nlSortUpload')]],sort);
       search.placeholder=t('searchRoutes');search.setAttribute('aria-label',t('searchRoutes'));searchWrap.append(icon('search'),search);
       const control=(n,label,kind)=>{const w=el('label','nl-top-control');n.setAttribute('aria-label',t(label));w.append(icon(kind),n);return w;};
@@ -167,7 +169,7 @@
       const current=el('div','nl-current');center.append(current);
       const progress=el('progress','nl-progress');progress.max=1;progress.value=0;progress.setAttribute('aria-label',t('nlProgress'));const summary=el('p','nl-job-summary');summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');center.append(progress,summary);
       const actions=el('div','nl-test-actions'),singleButton=decorate(button(t('nlStart'),()=>{if(focusedRoute)start([focusedRoute]);},'button primary'),'bolt'),selectedButton=decorate(button(t('nlTestSelected'),()=>start([...chosen]),'button primary'),'bolt'),groupButton=decorate(button(t('nlTestVisible'),()=>start(visibleRoutes().filter(eligible).map(r=>r.value))),'layers'),stop=decorate(button(t('nlStop'),stopTest,'button danger-text'),'stop');singleButton.dataset.nlSingle='';selectedButton.dataset.nlStart='';groupButton.dataset.nlStart='';stop.dataset.nlStop='';actions.append(singleButton,selectedButton,groupButton,stop);center.append(actions);
-      view={groupListHost,groupActions,body,count,pages,previous,next,range,tableWrap,sortControl,sourceControl,groupControl,search,groupTitle,groupStats,allTestButton,hiddenLabel,singleTab,batchTab,target,quick,full,singleButton,notice:noticeHost,modeControl,trafficField,trafficControl,concurrencyField,concurrencyControl,budget,selectedButton,groupButton,stop,progress,summary,current};
+      view={manage,groupListHost,groupActions,body,count,pages,previous,next,range,tableWrap,sortControl,sourceControl,groupControl,search,groupTitle,groupStats,allTestButton,hiddenLabel,singleTab,batchTab,target,quick,full,singleButton,notice:noticeHost,modeControl,trafficField,trafficControl,concurrencyField,concurrencyControl,budget,selectedButton,groupButton,stop,progress,summary,current};
       notice(noticeText,noticeKind);drawGroups();drawRows();updateControls();paintCurrent();V2RFeedback.refresh();
     }
     function setScope(value){if(running())return;testScope=value;updateControls();paintCurrent();}
@@ -284,6 +286,7 @@
     function budgetFor(ids){return mode==='full'?ids.length*traffic*2:0;}
     function updateControls(){
       if(!alive)return;const previousFocus=focusedRoute;paintTarget();const active=running(),selected=selectedRoutes().map(r=>r.value),shown=visibleRoutes().filter(eligible).map(r=>r.value);
+      view.manage.hidden=!lib.subscriptions?.length;
       for(const n of [...workspace.querySelectorAll('[data-nl-available]'),...context.actions.querySelectorAll('[data-nl-available]')])n.disabled=!available||mutation||active;
       for(const n of context.actions.querySelectorAll('[data-nl-mutation]'))n.disabled=active||mutation;
       view.modeControl.disabled=active;view.trafficControl.disabled=active;view.concurrencyControl.disabled=active;view.trafficField.hidden=false;view.concurrencyField.hidden=false;view.trafficField.title=mode==='quick'?t('nlTrafficFullOnly'):'';
@@ -338,7 +341,7 @@
     function stopTest(){if(!running()||stopping)return;stopping=true;clearTimeout(pollTimer);updateControls();if(job?.jobId)cancelJob(generation);}
     function openDialog(title,returnTo){
       closeDialog();const token=++dialogGeneration,opener=document.activeElement,n=el('dialog','nl-dialog'),body=el('div','nl-dialog-body'),heading=el('h2','',title);heading.id='nl-dialog-title';n.setAttribute('aria-labelledby',heading.id);body.append(heading);n.append(body);document.body.append(n);dialog=n;
-      n.addEventListener('close',()=>{n.remove();if(dialog===n){dialog=null;dialogGeneration++;}if(alive&&opener?.isConnected)opener.focus();},{once:true});n.showModal();return{n,body,token,returnTo};
+      n.addEventListener('close',()=>{n.remove();if(dialog===n){dialog=null;dialogGeneration++;}if(alive&&!dialog)(opener?.isConnected&&!opener.hidden?opener:returnTo?.()||view.manage)?.focus();},{once:true});n.showModal();return{n,body,token,returnTo};
     }
     function closeDialog(){if(dialog){const old=dialog;dialog=null;dialogGeneration++;old.close();old.remove();}}
     function dialogActions(form,submitLabel,action){
@@ -362,6 +365,55 @@
       const form=openDialog(t(group?'nlRenameGroup':'nlNewGroup'),returnTo),name=input(group?.name||'');name.maxLength=100;form.body.append(field(t('nlName'),name));dialogActions(form,t('save'),async()=>{if(!name.value.trim())invalid('nlNameRequired');await mutate('v2routeLibraryGroups',{action:group?'rename':'create',...(group?{id:group.rawId}:{}),name:name.value.trim(),revision:lib.revision});});name.focus();
     }
     function confirmAction(title,help,action,returnTo){const form=openDialog(title,returnTo);form.body.append(el('p','muted',help));dialogActions(form,t('nlConfirm'),action);}
+    function showSubscriptions(){
+      if(!available||mutation||running()||!lib.subscriptions?.length)return;
+      const form=openDialog(t('nlManageSubscriptions')),list=el('fieldset','nl-subscriptions');
+      const origin=()=>context.actions.querySelector('[data-feedback=manage-subscriptions]:not([hidden]),[data-feedback=import-nodes]');
+      const actions=el('div','nl-dialog-actions');
+      actions.append(button(t('close'),()=>form.n.close(),'button subtle'));
+      form.body.append(list,actions);
+      const locale=I18n.language.replace('_','-');
+      const minutes=new Intl.NumberFormat(locale,{style:'unit',unit:'minute',unitDisplay:'long'});
+      const dates=new Intl.DateTimeFormat(locale,{dateStyle:'short',timeStyle:'short'});
+      function render(focusId,control){
+        list.replaceChildren();
+        for(const item of lib.subscriptions){
+          const row=el('section','nl-subscription'),name=el('strong','',item.name);
+          const source=el('p','muted',[item.hostname,item.count+' '+t('nodeCount')].filter(Boolean).join(' · '));
+          const status=el('p','muted'),tools=el('div','nl-subscription-tools');
+          name.dir='auto';row.setAttribute('aria-label',item.name);status.setAttribute('role','status');
+          status.dataset.status=item.status||'idle';
+          if(item.status==='error')status.textContent=errorText(item.error_code||'UPDATE_FAILED');
+          else if(item.status==='updating')status.textContent=t('refresh')+'…';
+          else if(item.last_success)status.textContent=t('nlComplete')+' · '+dates.format(item.last_success);
+          else status.hidden=true;
+          const auto=el('label','nl-checkbox'),enabled=input('','checkbox');
+          enabled.checked=item.enabled;enabled.dataset.action='auto';
+          auto.append(enabled,el('span','',t('nlAutoUpdate')+' · '+minutes.format(item.interval_minutes)));
+          const refresh=button(t('refresh'),()=>update('refresh'),'button subtle');
+          const edit=button(t('nlEdit'),()=>showImport('subscription',item,origin),'button subtle');
+          const remove=button(t('remove'),()=>confirmAction(t('remove')+' · '+item.name,t('nlRemoveSubscriptionHelp'),
+            ()=>mutate('v2routeSubscriptionRemove',{id:item.id,keep_nodes:true,revision:lib.revision}),origin),'button danger-text');
+          refresh.dataset.action='refresh';edit.dataset.action='edit';remove.dataset.action='remove';
+          enabled.onchange=()=>update('auto');
+          async function update(action){
+            if(mutation||!alive)return;
+            list.disabled=true;status.hidden=false;status.textContent='…';status.dataset.status='updating';
+            try{
+              if(action==='auto')await mutate('v2routeSubscriptionSave',{id:item.id,enabled:enabled.checked,revision:lib.revision});
+              else await mutate('v2routeSubscriptionRefresh',{id:item.id});
+              if(alive&&form.n.open){list.disabled=false;render(item.id,action);}
+            }catch(err){
+              enabled.checked=item.enabled;list.disabled=false;
+              status.dataset.status='error';status.textContent=errorText(err);
+            }
+          }
+          tools.append(decorate(refresh,'refresh'),decorate(edit,'edit'),decorate(remove,'trash'));row.append(name,source,auto,status,tools);list.append(row);
+          if(focusId===item.id)(control==='auto'?enabled:refresh).focus({preventScroll:true});
+        }
+      }
+      render();
+    }
     function showImport(tab='links',subscription=null,returnTo){
       if(!available||running()||host.inert)return;const form=openDialog(t(subscription?'nlEditSubscription':'importTitle'),returnTo),tabs=el('div','nl-import-tabs'),content=el('div'),linksPanel=el('div'),subPanel=el('div');
       const linksTab=button(t('nlPasteContent'),()=>changeTab('links')),subTab=button(t('nlSubscriptionURL'),()=>changeTab('subscription'));tabs.setAttribute('role','tablist');for(const b of [linksTab,subTab])b.setAttribute('role','tab');tabs.append(linksTab,subTab);if(!subscription)form.body.append(tabs);
@@ -382,7 +434,7 @@
           if(!name.value.trim())invalid('nlNameRequired');if(!subscription&&!url.value.trim())invalid('nlURLRequired');
           if(url.value.trim()){let parsed;try{parsed=new URL(url.value.trim());}catch(_){invalid('nlURLRequired');}if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password)invalid('nlURLRequired');}
           const minutes=Number(interval.value);if(!Number.isInteger(minutes)||minutes<5||minutes>43200)invalid('nlIntervalInvalid');
-          const saved=await mutate('v2routeSubscriptionSave',{...(subscription?{id:subscription.id}:{}),name:name.value.trim(),...(url.value.trim()?{url:url.value.trim()}:{}),...(destination.value?{group_id:destination.value}:{}),enabled:enabled.checked,interval_minutes:minutes,policy:policy.value,revision:lib.revision});url.value='';if(!subscription&&saved?.created_id){const updated=await mutate('v2routeSubscriptionRefresh',{id:saved.created_id});if(updated?.refresh?.ok===false)return{warning:{code:updated.refresh.code}};}
+          const saved=await mutate('v2routeSubscriptionSave',{...(subscription?{id:subscription.id}:{}),name:name.value.trim(),...(url.value.trim()?{url:url.value.trim()}:{}),group_id:destination.value,enabled:enabled.checked,interval_minutes:minutes,policy:policy.value,revision:lib.revision});url.value='';if(!subscription&&saved?.created_id){const updated=await mutate('v2routeSubscriptionRefresh',{id:saved.created_id});if(updated?.refresh?.ok===false)return{warning:{code:updated.refresh.code}};}
         }
       });
       function changeTab(next){tab=next;linksPanel.hidden=tab!=='links';subPanel.hidden=tab!=='subscription';for(const [b,value]of [[linksTab,'links'],[subTab,'subscription']]){b.setAttribute('aria-selected',String(value===tab));b.tabIndex=value===tab?0:-1;}destination.onchange();submit.textContent=t(subscription?'save':tab==='links'?'import':'save');}

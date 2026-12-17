@@ -17,10 +17,7 @@
       });
     });
   }
-  async function load(width){
-    const family=width===4?4:6;
-    const name='v2routeCountryTable.'+chrome.runtime.getManifest().version+'.'+family;
-    const cached=await read(name),text=cached||await request(family);
+  async function decode(text,width){
     if(typeof text!=='string'||text.length>1000000)throw new Error('Invalid country table');
     const packed=Uint8Array.fromBase64?Uint8Array.fromBase64(text):Uint8Array.from(atob(text),c=>c.charCodeAt(0));
     const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'));
@@ -28,8 +25,18 @@
     const count=(data.length-517)/(width+1);
     if(String.fromCharCode(...data.subarray(0,4))!=='V2C1'||data[4]!==width||
       !Number.isInteger(count)||count<1||count>1000000)throw new Error('Invalid country table');
-    if(!cached)void save(name,text);
     return {data,count};
+  }
+  async function load(width){
+    const family=width===4?4:6;
+    const name='v2routeCountryTable.'+chrome.runtime.getManifest().version+'.'+family;
+    const cached=await read(name);
+    if(cached){
+      try{return await decode(cached,width);}catch(_){/* Retry with the local copy. */}
+    }
+    const text=await request(family),table=await decode(text,width);
+    void save(name,text);
+    return table;
   }
   async function lookup(ip){
     const bytes=V2RIP.addressBytes(ip);
@@ -71,12 +78,15 @@
     async function observe(result,state,live){
       const revision=state.exitRevision;
       if(!/^[a-z0-9]+-[a-z0-9]+$/i.test(revision)||revision.length>64)return;
-      const country=await lookup(result.ip);
-      if(!live()||!country||V2R.routeIcon({country})==='icons/route.svg')return;
-      const entry={revision,country,at:Date.now()};
-      flags.set(revision,entry);redraw();
+      const country=await lookup(result.ip).catch(()=>'');
       await restore;
-      if(live())void save(key,[...flags.values()].filter(x=>valid(x,entry.at)).sort((a,b)=>b.at-a.at).slice(0,128));
+      if(!live())return;
+      const at=Date.now();
+      // A rotating exit can become unlocatable without changing the profile.
+      if(country&&V2R.routeIcon({country})!=='icons/route.svg')flags.set(revision,{revision,country,at});
+      else if(!flags.delete(revision))return;
+      redraw();
+      if(live())void save(key,[...flags.values()].filter(x=>valid(x,at)).sort((a,b)=>b.at-a.at).slice(0,128));
     }
     return {metadata,observe};
   }

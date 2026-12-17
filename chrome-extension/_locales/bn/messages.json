@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "অপারেশন সম্পন্ন করা যায়নি. আবার চেষ্টা করুন"
   },
+  "nlManageSubscriptions": {
+    "message": "সাবস্ক্রিপশন পরিচালনা করুন"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "এই সাবস্ক্রিপশন সরিয়ে স্বয়ংক্রিয় আপডেট বন্ধ করবেন? আমদানি করা নোডগুলি থেকে যাবে।"
+  },
   "nlEditSubscription": {
     "message": "সদস্যতা সম্পাদনা করুন"
   },

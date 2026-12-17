@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "לא ניתן היה להשלים את הפעולה. נסה שוב."
   },
+  "nlManageSubscriptions": {
+    "message": "ניהול מינויים"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "להסיר מינוי זה ולהפסיק עדכונים אוטומטיים? הצמתים שיובאו יישמרו."
+  },
   "nlEditSubscription": {
     "message": "ערוך מנוי"
   },

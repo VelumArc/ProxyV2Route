@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "De bewerking kon niet worden voltooid. Probeer het opnieuw."
   },
+  "nlManageSubscriptions": {
+    "message": "Abonnementen beheren"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Dit abonnement verwijderen en automatische updates stoppen? Geïmporteerde knooppunten blijven behouden."
+  },
   "nlEditSubscription": {
     "message": "Abonnement bewerken"
   },

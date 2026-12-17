@@ -78,3 +78,34 @@ test('never associate ambiguous or pending routes with the saved profile',async(
   revision='p-1';await h.check({force:true});await tick();
   assert.equal(h.value.code,'CHANGED');assert.equal(verified,0);h.stop();
 });
+
+test('a verified but unlocatable exit clears only the old match, including on reopen',async()=>{
+  const f=V2RExitCountry.create(()=>{}),p={revision:'reset-1'},other={revision:'reset-2'};
+  const record=(profile,ip,live=true)=>f.observe({ip},{exitRevision:profile.revision},()=>live);
+  await record(p,'8.8.8.8');
+  await record(other,'168.95.1.1');
+  await record(p,'203.0.113.2',false);
+  assert.equal(f.metadata(p,null).country,'us');
+  await record(p,'203.0.113.2');
+  const fallback={country:'jp'};
+  assert.equal(f.metadata(p,fallback),fallback);
+  const reopened=V2RExitCountry.create(()=>{});await tick();
+  assert.equal(reopened.metadata(p,fallback),fallback);
+  assert.equal(reopened.metadata(other,null).country,'tw');
+});
+test('a damaged table cache is replaced from the local companion and expired flags are ignored',async()=>{
+  const tableName='v2routeCountryTable.test.4',flags='v2routeExitFlags.private';
+  session.set(tableName,'invalid-base64!');
+  session.set(flags,[{revision:'older-1',country:'us',at:Date.now()-1800001},
+                     {revision:'future-1',country:'us',at:Date.now()+3600000}]);
+  const script=require.resolve(ui+'exit-country.js');
+  delete require.cache[script];
+  chrome.extension.inIncognitoContext=true;
+  require(script);
+  const observed=V2RExitCountry.create(()=>{});await tick();
+  for(const revision of ['older-1','future-1'])assert.equal(observed.metadata({revision},null),null);
+  const n=requests.length;
+  assert.equal(await V2RExitCountry.lookup('168.95.1.1'),'tw');
+  assert.equal(requests.length,n+1);
+  assert.notEqual(session.get(tableName),'invalid-base64!');
+});

@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Toimingut ei saanud lõpule viia. Proovi uuesti."
   },
+  "nlManageSubscriptions": {
+    "message": "Halda tellimusi"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Kas eemaldada tellimus ja peatada automaatsed uuendused? Imporditud sõlmed säilivad."
+  },
   "nlEditSubscription": {
     "message": "Muuda tellimust"
   },

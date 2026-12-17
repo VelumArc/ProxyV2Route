@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "செயல்பாட்டை முடிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
   },
+  "nlManageSubscriptions": {
+    "message": "சந்தாக்களை நிர்வகி"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "இந்தச் சந்தாவை நீக்கி தானியங்கு புதுப்பிப்புகளை நிறுத்தவா? இறக்குமதி செய்த முனைகள் தக்கவைக்கப்படும்."
+  },
   "nlEditSubscription": {
     "message": "சந்தாவைத் திருத்து"
   },

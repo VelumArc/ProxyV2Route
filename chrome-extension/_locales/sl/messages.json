@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Operacije ni bilo mogoče dokončati. poskusi ponovno"
   },
+  "nlManageSubscriptions": {
+    "message": "Upravljaj naročnine"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Odstranim to naročnino in ustavim samodejne posodobitve? Uvožena vozlišča bodo ohranjena."
+  },
   "nlEditSubscription": {
     "message": "Uredi naročnino"
   },

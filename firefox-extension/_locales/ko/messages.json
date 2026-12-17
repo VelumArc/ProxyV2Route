@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "작업을 완료할 수 없습니다. 다시 시도해 보세요."
   },
+  "nlManageSubscriptions": {
+    "message": "구독 관리"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "이 구독을 삭제하고 자동 업데이트를 중지할까요? 가져온 노드는 유지됩니다."
+  },
   "nlEditSubscription": {
     "message": "구독 수정"
   },

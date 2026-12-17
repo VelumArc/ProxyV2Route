@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Не удалось завершить операцию. Попробуйте еще раз."
   },
+  "nlManageSubscriptions": {
+    "message": "Управление подписками"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Удалить эту подписку и отключить автообновление? Импортированные узлы сохранятся."
+  },
   "nlEditSubscription": {
     "message": "Изменить подписку"
   },

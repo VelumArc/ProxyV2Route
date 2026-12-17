@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "操作未能完成，请重试。"
   },
+  "nlManageSubscriptions": {
+    "message": "管理订阅"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "移除此订阅并停止自动更新？已导入的节点会保留。"
+  },
   "nlEditSubscription": {
     "message": "编辑订阅"
   },

@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Impossibile completare l'operazione. Riprova."
   },
+  "nlManageSubscriptions": {
+    "message": "Gestisci abbonamenti"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Rimuovere questo abbonamento e interrompere gli aggiornamenti automatici? I nodi importati saranno mantenuti."
+  },
   "nlEditSubscription": {
     "message": "Modifica abbonamento"
   },

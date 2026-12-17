@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Η λειτουργία δεν μπόρεσε να ολοκληρωθεί. Προσπαθήστε ξανά."
   },
+  "nlManageSubscriptions": {
+    "message": "Διαχείριση συνδρομών"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Να αφαιρεθεί η συνδρομή και να διακοπούν οι αυτόματες ενημερώσεις; Οι εισαγμένοι κόμβοι θα διατηρηθούν."
+  },
   "nlEditSubscription": {
     "message": "Επεξεργασία συνδρομής"
   },

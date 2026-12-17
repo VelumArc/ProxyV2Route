@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "ऑपरेशन पूर्ण होऊ शकले नाही. पुन्हा प्रयत्न करा."
   },
+  "nlManageSubscriptions": {
+    "message": "सदस्यता व्यवस्थापित करा"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "ही सदस्यता काढून स्वयंचलित अपडेट थांबवायचे का? आयात केलेले नोड कायम राहतील."
+  },
   "nlEditSubscription": {
     "message": "सदस्यता संपादित करा"
   },

@@ -201,6 +201,19 @@ main:has(.node-workspace) { width:100%; max-width:var(--workspace-max); min-widt
 @media(forced-colors:active) { .nl-dialog .nl-import-tabs .button[aria-selected=true] { outline:2px solid Highlight; } }
 .nl-dialog-actions { display:flex; justify-content:flex-end; gap:10px; }
 .nl-dialog .inline-error:empty { display:none; }
+.nl-dialog .nl-subscriptions { min-inline-size:0; display:grid; gap:12px; border:0; padding:0; margin:0; }
+.nl-subscription { display:grid; gap:8px; min-width:0; padding:16px; background:var(--surface); border:1px solid var(--panel-edge); border-radius:14px; overflow-wrap:anywhere; }
+.nl-subscription>strong { font-size:17px; line-height:1.35; }
+.nl-subscription [data-status=error] { color:var(--danger,var(--text)); }
+.nl-subscription .nl-checkbox { flex-wrap:nowrap; align-items:center; cursor:pointer; }
+.nl-subscription-tools { display:flex; gap:8px; flex-wrap:wrap; }
+.nl-subscription-tools .button { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.nl-subscription-tools .danger-text { margin-inline-start:auto; }
+@media (max-width:540px) {
+  .nl-subscription { padding:12px; }
+  .nl-subscription-tools .button { flex:1 1 auto; padding-inline:7px; }
+}
+.nl-dialog .nl-dialog-body { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
 .node-workspace { --nl-fast:#18744b; --nl-moderate:#945000; }
 :root[data-theme=dark] .node-workspace { --nl-fast:#91e3b5; --nl-moderate:#ffb873; }
 @media(prefers-color-scheme:dark) { :root[data-theme=auto] .node-workspace { --nl-fast:#91e3b5; --nl-moderate:#ffb873; } }

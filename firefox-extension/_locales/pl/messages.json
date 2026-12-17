@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Nie udało się zakończyć operacji. Spróbuj ponownie."
   },
+  "nlManageSubscriptions": {
+    "message": "Zarządzaj subskrypcjami"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Usunąć tę subskrypcję i zatrzymać automatyczne aktualizacje? Zaimportowane węzły zostaną zachowane."
+  },
   "nlEditSubscription": {
     "message": "Edytuj subskrypcję"
   },

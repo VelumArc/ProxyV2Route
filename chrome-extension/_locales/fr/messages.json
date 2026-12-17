@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "L'opération n'a pas pu être terminée. Essayer à nouveau."
   },
+  "nlManageSubscriptions": {
+    "message": "Gérer les abonnements"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Supprimer cet abonnement et arrêter les mises à jour automatiques ? Les nœuds importés seront conservés."
+  },
   "nlEditSubscription": {
     "message": "Modifier l'abonnement"
   },

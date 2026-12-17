@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "ไม่สามารถดำเนินการให้เสร็จสิ้นได้ ลองอีกครั้ง"
   },
+  "nlManageSubscriptions": {
+    "message": "จัดการการสมัครรับข้อมูล"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "นำการสมัครรับข้อมูลนี้ออกและหยุดการอัปเดตอัตโนมัติหรือไม่ โหนดที่นำเข้าจะยังคงอยู่"
+  },
   "nlEditSubscription": {
     "message": "แก้ไขการสมัครสมาชิก"
   },

@@ -224,6 +224,12 @@
   "nlOperationFailed": {
     "message": "Darbību nevarēja pabeigt. Mēģiniet vēlreiz."
   },
+  "nlManageSubscriptions": {
+    "message": "Pārvaldīt abonementus"
+  },
+  "nlRemoveSubscriptionHelp": {
+    "message": "Noņemt šo abonementu un apturēt automātisko atjaunināšanu? Importētie mezgli tiks saglabāti."
+  },
   "nlEditSubscription": {
     "message": "Rediģēt abonementu"
   },
