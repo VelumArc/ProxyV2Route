@@ -23,7 +23,7 @@
   const translations = [...document.querySelectorAll('[data-en]')].map(element => ({
     element, zh: [...element.childNodes].map(node => node.cloneNode(true)), en: element.dataset.en
   }));
-  const attributes = ['label', 'alt', 'src', 'href'].flatMap(name =>
+  const attributes = ['label', 'alt', 'srcset', 'src', 'href'].flatMap(name =>
     [...document.querySelectorAll(`[data-en-${name}]`)].map(element => ({
       element, name: name === 'label' ? 'aria-label' : name,
       zh: element.getAttribute(name === 'label' ? 'aria-label' : name),
@@ -72,8 +72,9 @@
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      image.src = link.href;
-      image.alt = link.querySelector('img').alt;
+      const thumbnail = link.querySelector('img');
+      image.src = thumbnail.currentSrc || link.href;
+      image.alt = thumbnail.alt;
       preview.showModal();
     });
     // Older browsers support modal dialogs but lack native backdrop dismissal.

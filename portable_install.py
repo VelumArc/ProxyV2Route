@@ -3,7 +3,7 @@ import argparse
 import copy
 import hashlib
 import json
-import os
+from windows_state import replace_state
 import re
 from pathlib import Path
 import time
@@ -20,9 +20,9 @@ VIEWS={'32':R.KEY_WOW64_32KEY,'64':R.KEY_WOW64_64KEY}
 
 def atomic_json(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
-    tmp=path.with_name(path.name+'.tmp')
+    tmp=path.with_name(path.name+'.'+uuid.uuid4().hex[:8]+'.tmp')
     tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
-    os.replace(tmp,path)
+    replace_state(tmp,path)
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 class Registry:

@@ -110,7 +110,8 @@ def unique_object(pairs):
 def make_node(protocol, address, port, ident, label, options):
     network = options.get('type') or 'tcp'
     if network == 'tcp': network = 'raw'
-    if network not in ('raw', 'ws', 'grpc', 'httpupgrade', 'xhttp'):
+    if network == 'mkcp': network = 'kcp'
+    if network not in ('raw', 'ws', 'grpc', 'httpupgrade', 'xhttp', 'kcp'):
         error('Unsupported transport / 尚未支持此传输类型')
     security = options.get('security') or 'none'
     if security not in ('none', 'tls', 'reality'):
@@ -118,10 +119,10 @@ def make_node(protocol, address, port, ident, label, options):
     if protocol == 'vmess' and security == 'reality':
         error('VMess Reality is not supported / 尚未支持 VMess Reality')
     header = options.get('headerType', 'none')
-    if header not in ('', 'none'):
+    if network != 'kcp' and (header not in ('', 'none') or options.get('seed')):
         error('Header camouflage is unsupported / 尚未支持头部伪装')
-    if network == 'raw' and any(options.get(k) for k in ('host', 'path', 'serviceName', 'authority', 'mode')):
-        error('RAW transport cannot use HTTP/gRPC fields / RAW 传输不接受 HTTP/gRPC 字段')
+    if network in ('raw', 'kcp') and any(options.get(k) for k in ('host', 'path', 'serviceName', 'authority', 'mode')):
+        error('RAW/mKCP cannot use HTTP/gRPC fields / RAW 和 mKCP 传输不接受 HTTP/gRPC 字段')
     if network != 'grpc' and any(options.get(k) for k in ('serviceName', 'authority')):
         error('gRPC fields require gRPC transport / gRPC 字段需要 gRPC 传输')
     if network == 'grpc' and any(options.get(k) for k in ('path', 'host')):
@@ -158,6 +159,8 @@ def make_node(protocol, address, port, ident, label, options):
     transport = {'Host': options.get('host', ''), 'Path': options.get('path', ''),
                  'GrpcAuthority': options.get('authority', ''), 'GrpcServiceName': options.get('serviceName', ''),
                  'GrpcMode': mode if network == 'grpc' else '', 'XhttpMode': mode if network == 'xhttp' else ''}
+    if network == 'kcp':
+        transport.update(KcpSeed=options.get('seed', ''), KcpHeaderType=header)
     proto = {'VlessEncryption': 'none', 'Flow': flow} if protocol == 'vless' else {
         'AlterId': integer(options.get('aid', 0), 'aid', 0, 65535), 'VmessSecurity': options.get('scy') or 'auto'}
     if protocol == 'vmess' and proto['VmessSecurity'] not in ('auto', 'aes-128-gcm', 'chacha20-poly1305', 'none', 'zero'):
@@ -190,6 +193,8 @@ def parse_link(link):
                    'headerType': value.get('type') or 'none', 'aid': value.get('aid') or 0, 'scy': value.get('scy') or 'auto'}
         for name in ('host', 'path', 'sni', 'alpn', 'fp'):
             options[name] = text(value.get(name) or '', name)
+        if options['type'] in ('kcp', 'mkcp'):
+            options['seed'] = options.pop('path')
         # VMess v2 share links encode gRPC serviceName in path and mode in type.
         if options['type'] == 'grpc':
             options['serviceName'] = options.pop('path')
@@ -205,7 +210,7 @@ def parse_link(link):
             pairs = parse_qsl(url.query, keep_blank_values=True, strict_parsing=True)
             if len({k for k, _ in pairs}) != len(pairs): error('Duplicate VLESS fields / VLESS 参数重复')
             options = {k: text(v, k) for k, v in pairs}
-            unknown_fields(options, {'encryption', 'flow', 'security', 'type', 'sni', 'fp', 'pbk', 'sid', 'spx', 'alpn', 'host', 'path', 'serviceName', 'mode', 'authority', 'headerType'})
+            unknown_fields(options, {'encryption', 'flow', 'security', 'type', 'sni', 'fp', 'pbk', 'sid', 'spx', 'alpn', 'host', 'path', 'serviceName', 'mode', 'authority', 'headerType', 'seed'})
             return make_node('vless', url.hostname, url.port, unquote(url.username), unquote(url.fragment), options)
         except ValueError as exc:
             # URL parser may include sensitive text in exceptions; only our bilingual errors pass through.

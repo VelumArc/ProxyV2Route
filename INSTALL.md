@@ -56,6 +56,7 @@ If GitHub is unreachable, download on another device, check the digest and copy 
 - **升级组件**　运行新版安装器，选择新空目录并确认升级。安装器检查旧版归属后迁移设置、导入节点、线路绑定与端口。浏览器扩展保留原安装身份。
 - **旧 Firefox 测试扩展**　若与商店版的扩展 ID 不同，请先在测试版导出情景，再到商店版导入。不同 ID 不会自动共享设置。
 - **节点暂时缺失：** 扩展保留已保存的节点标识，不会自动改为“跟随 v2rayN”。同一标识恢复后可重新识别；节点确已更换或删除时，在情景中重新选择。
+- **端口冲突**　组件优先保留原端口。端口被占用时会请求 Windows 分配新端口，并核对监听进程。使用旧版扩展时，请重新应用受影响的情景，再到 IP 工具确认出口。
 
 ### 情景、规则与检测
 
@@ -114,6 +115,7 @@ Browser extensions and the Windows companion update separately. An extension upd
 - **Upgrade the companion** by running the new installer and confirming the upgrade in a new empty folder. Setup verifies the old installation before it migrates settings, imported nodes, bindings and ports. Keep the same browser extension identity.
 - **Previous Firefox test builds** may have a different extension ID. Export your profiles there and import them in the store build. Settings are separate for each ID.
 - **Missing nodes:** Saved node IDs remain stored instead of silently switching to Follow v2rayN. The same ID can be recognized when it returns. If a node was replaced or deleted, select its replacement in the profile editor.
+- **Port conflicts.** The companion reuses existing ports when possible. If a port is busy, it requests another from Windows and verifies the listener. With an older extension, reapply the affected profile and confirm the exit in IP tools.
 
 ### Profiles, rules and diagnostics
 

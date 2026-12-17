@@ -2,39 +2,46 @@
   <img src="docs/brand-icon.png" alt="Proxy V2Route ロゴ" width="100" height="100">
 </p>
 <h1 align="center">Proxy V2Route</h1>
-<p align="center"><strong>ブラウザーに、自分だけの接続経路を。</strong></p>
-<p align="center">ブラウザーのプロキシプロファイル、ノード、接続テストを一か所で管理します。</p>
+<p align="center"><strong>ブラウザー専用の接続経路を選択</strong><br>v2rayN のメイン回線を変えずに、プロファイルの切り替えやサイトごとの経路設定ができます。</p>
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a></p>
 <p align="center"><a href="https://velumarc.github.io/ProxyV2Route/?lang=en">公式サイト（中国語／英語）</a> · <a href="INSTALL.md">インストール</a> · <a href="SOURCES.md#source-map">ソースコード構成</a> · <a href="https://github.com/VelumArc/ProxyV2Route/issues">問題を報告</a></p>
 
----
+## 3 ステップで使い始める
 
 **ストア版拡張機能 1.2.75** · Chrome / Firefox　 **Windows コンポーネントとローカルテスト版 1.2.76**
 
-新しいコンポーネントでは v2rayN の対応する HY2、WireGuard、MASQUE ノードを読み込めます。拡張機能のテスト版は出口の国旗を表示し、前段やチェーンの初期出口に基本プロキシのノードを引き継ぎます。
+| 手順 | 操作 |
+| --- | --- |
+| · 拡張機能 | **ブラウザー拡張機能をインストール。** [Chrome ウェブストア](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm)または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/)からインストールできます。 |
+| **02** · Windows コンポーネント | **[ノード接続に必要な Windows コンポーネントをインストール](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Chrome と Firefox で共用できます。Python、Xray、MTR は同梱されており、v2rayN は任意です。 |
+| · プロファイル | **接続を確認してインポート・適用。** 拡張機能の設定で接続を再確認します。接続できたら自分のノードやサブスクリプションをインポートし、プロファイルを作成して適用します。最後に IP ツールで出口 IP を確認します。 |
 
-**動作環境：**Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
-
-## 3 ステップで使い始める
-
-1. **ブラウザー拡張機能をインストール。** [Chrome ウェブストア](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm)または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/)からインストールできます。
-2. **[ノード接続に必要な Windows コンポーネントをインストール](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)**　Chrome と Firefox で共用できます。Python、Xray、MTR は同梱されており、v2rayN は任意です。
-3. **接続を確認してインポート・適用。** 拡張機能の設定で接続を再確認します。接続できたら自分のノードやサブスクリプションをインポートし、プロファイルを作成して適用します。最後に IP ツールで出口 IP を確認します。
+**動作環境** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 
 > Windows インストーラーは現在未署名です。このプロジェクトはプロキシサーバーやサブスクリプションを提供しません。[完全パッケージとソースコード](https://github.com/VelumArc/ProxyV2Route/releases/latest)
 
-[![Proxy V2Route のプロファイル画面](docs/assets/workspace-en.png)](docs/assets/workspace-en.png)
+### 主な変更点
 
-<sub>架空のデモプロファイルを使用した実際の英語画面です。個人のノード情報は含みません。画像を選択すると原寸で表示します。</sub>
+- Windows コンポーネントは、対応する HY2、WireGuard、MASQUE と一部の Xray 単一アウトバウンドを読み込みます。ローカルポートが使用中の場合は空きポートを選びます。
+- プレビュー版では基本設定の出口を引き継ぎ、設定画面からコンポーネントをダウンロードできます。確認済みの出口 IP の国や地域は端末上で検索します。
+
+[読み込みの互換性](docs/OUTBOUND-ADAPTER.md) · [ノードとサブスクリプション](docs/NODE-IMPORT.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dark/workspace-en.png">
+  <img src="docs/assets/workspace-en.png" alt="Proxy V2Route のプロファイル画面" width="1280">
+</picture>
+
+<sub>架空のプロファイルを使った 1.2.76 の英語版プレビューです。</sub> [ライト](docs/assets/workspace-en.png) · [ダーク](docs/assets/dark/workspace-en.png)
 
 ## 主な機能
 
-- **プロファイル：**ノード経由の接続、手動 HTTP(S)/SOCKS プロキシ、自動ルール、PAC。直接接続、システムプロキシ、v2rayN への追従に対応します。
-- **アドレス別ルーティング：**ドメイン、ワイルドカードドメイン、IP アドレス、IP:ポートごとにノードや既存のプロファイルを指定できます。1 行に複数のアドレスをカンマ区切りで入力できます。
-- **ノードとサブスクリプション：**インポート、検索、非表示、グループ化、並べ替え。必要に応じてサブスクリプションの定期更新を有効にできます。
-- **前段プロキシとチェーン：**基本・前段プロキシ・チェーンの設定を個別に保持します。どのモードも経路ごとの遅延測定と停止に対応します。
-- **ネットワーク診断：**ノードの速度、出口 IP、ダウンロード／アップロード、Ping、TCPing、MTR、サイトへの到達性を確認できます。
-- **表示と移行：**55 の言語・地域オプション、ライト／ダークテーマ、ノードと経路を含むプロファイルのエクスポート。一部の UI 翻訳は機械翻訳で、人手による確認がまだ済んでいません。
+- **プロファイル** · ノード経由の接続、手動 HTTP(S)/SOCKS プロキシ、自動ルール、PAC。直接接続、システムプロキシ、v2rayN への追従に対応します。
+- **アドレス別ルーティング** · ドメイン、ワイルドカードドメイン、IP アドレス、IP:ポートごとにノードや既存のプロファイルを指定できます。1 行に複数のアドレスをカンマ区切りで入力できます。
+- **ノードとサブスクリプション** · インポート、検索、非表示、グループ化、並べ替え。必要に応じてサブスクリプションの定期更新を有効にできます。
+- **前段プロキシとチェーン** · 基本・前段プロキシ・チェーンの設定を個別に保持します。どのモードも経路ごとの遅延測定と停止に対応します。
+- **ネットワーク診断** · ノードの速度、出口 IP、ダウンロード／アップロード、Ping、TCPing、MTR、サイトへの到達性を確認できます。
+- **表示と移行** · 55 の言語・地域オプション、ライト／ダークテーマ、ノードと経路を含むプロファイルのエクスポート。一部の UI 翻訳は機械翻訳で、人手による確認がまだ済んでいません。
 
 直接接続とシステムプロキシのプロファイルは、ツールバーのショートカットと保存済みルールを共有します。除外先、最初に一致するルール、プロファイルの既定経路の順に適用します。
 

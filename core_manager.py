@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import os
+from windows_state import replace_state
 from pathlib import Path
 import stat
 import time
@@ -140,7 +141,7 @@ def install(fetch=download):
         next_value={**previous,'corePath':str(selected)}
         temporary=settings_path.with_name('host-settings.core-'+uuid.uuid4().hex+'.tmp')
         temporary.write_text(json.dumps(next_value,ensure_ascii=False,indent=2),encoding='utf-8')
-        os.replace(temporary,settings_path)
+        replace_state(temporary,settings_path)
     # Existing active routes keep their current process; the verified core is
     # used on the next explicit route apply. This operation never restarts it.
     return {'version':VERSION,'installed':True,'path':str(selected),'verified':True,

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import copy
 import json
 import os
+from windows_state import replace_state
 import threading
 import time
 import uuid
@@ -97,7 +98,7 @@ def write(value):
             json.dump(candidate, output, ensure_ascii=False, indent=2, allow_nan=False)
             output.flush()
             os.fsync(output.fileno())
-        os.replace(temporary, target)
+        replace_state(temporary, target)
     finally:
         if temporary.exists():
             temporary.unlink()

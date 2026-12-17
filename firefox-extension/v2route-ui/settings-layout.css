@@ -1,12 +1,13 @@
 /* Settings-only composition; data and existing controls are unchanged. */
 .settings-grid { --settings-success-ink:#078f76; --settings-success-surface:#d9f2eb; --settings-success-border:#bce7d9; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"local core" "about policy"; align-items:stretch; gap:22px; }
-.settings-grid>.companion-settings { grid-area:local; }
+.settings-grid>:is(.companion-settings,.setup-card) { grid-area:local; }
 .settings-grid>.core-panel { grid-area:core; }
 .settings-grid>.about-card { grid-area:about; }
 .settings-grid>.policy-center { grid-area:policy; }
 .settings-grid>.card { position:relative; isolation:isolate; align-self:stretch; min-width:0; height:auto; background:var(--panel-glass); border:1px solid color-mix(in srgb,var(--accent) 40%,var(--surface)); box-shadow:var(--polish-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; }
 .settings-grid>.card::before { content:''; position:absolute; z-index:-1; inset:0; border-radius:inherit; background:var(--card-wave) right top / 100% auto no-repeat; opacity:var(--panel-wave-opacity); pointer-events:none; }
-#content>.setup-card{margin:0 0 22px;padding:22px 26px;border:1px solid var(--accent);background:var(--panel-glass);box-shadow:var(--polish-shadow);overflow-wrap:anywhere}
+#content>.setup-card{margin:0 0 22px}
+#content .setup-card{padding:22px 26px;border:1px solid var(--accent);background:var(--panel-glass);box-shadow:var(--polish-shadow);overflow-wrap:anywhere}
 .setup-card .setup-heading,.setup-card .setup-state,.setup-card .setup-links,.setup-card .setup-origin{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
 .setup-card .setup-heading,.setup-card .setup-state{justify-content:space-between}
 .setup-card .setup-heading h2{margin:0 0 4px;font-size:1.4rem}

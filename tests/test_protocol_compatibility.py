@@ -2,6 +2,9 @@
 import base64
 from copy import deepcopy
 import json
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -53,6 +56,20 @@ class ProtocolCompatibility(unittest.TestCase):
         self.assertEqual(mask['quicParams'], dict(congestion='brutal', brutalUp='100mbps', brutalDown='200mbps'))
         self.assertEqual(mask['udp'], [{'type': 'salamander', 'settings': {'password': 'demo-mask'}}])
         self.assertNotIn('demo-mask', repr(adapter.normalize_record(node)))
+
+    def test_inactive_xdrive_editor_defaults(self):
+        default = dict(XdriveService='s3', XdriveS3Region='auto', XdriveS3PathStyle=True)
+        for kind in (1, 5, 7):
+            baseline = fixture(kind, Password='00000000-0000-4000-8000-000000000001')
+            for saved in [default, {'XdriveService': 'google-drive'}]:
+                node = {**baseline, 'TransportExtra': json.dumps(saved)}
+                self.assertEqual(compile_demo(node), compile_demo(baseline))
+        for extra in [dict(default, XdriveS3Endpoint='example.invalid'),
+                      dict(default, XdriveS3Region='custom'), {'XdriveService': 'local'}]:
+            with self.assertRaises(ValueError):
+                compile_demo(fixture(TransportExtra=extra))
+        with self.assertRaises(ValueError):
+            compile_demo(fixture(1, Network='xdrive', TransportExtra=default))
 
     def test_hopping_and_bandwidth(self):
         out = compile_demo(fixture(extra={'Ports': '5000:5005,6000', 'UpMbps': 0, 'DownMbps': 0}))
@@ -166,6 +183,75 @@ class ProtocolCompatibility(unittest.TestCase):
                       'insecure=1', 'insecure=1&pinSHA256=ab', 'pinSHA256=' + 'ab:' * 32):
             with self.assertRaises(ValueError):
                 node_import.parse_link('hy2://placeholder@example.invalid:443?' + query)
+
+    def test_mkcp_scan_and_share_links(self):
+        ident = '11111111-1111-4111-8111-111111111111'
+        data = {'add': 'example.invalid', 'id': ident, 'port': 443, 'net': 'kcp',
+                'type': 'wechat-video', 'path': 'seed-demo', 'tls': 'tls'}
+        encoded = base64.b64encode(json.dumps(data).encode()).decode()
+        options = '?type=mkcp&security=tls&headerType=wechat-video&seed=seed-demo'
+        local = fixture(1, Network='kcp', Password=ident, TransportExtra=json.dumps(
+            {'KcpHeaderType': 'wechat-video', 'KcpSeed': 'seed-demo'}))
+        for item in [local, node_import.parse_link('vmess://' + encoded),
+                     node_import.parse_link('vless://' + ident + '@example.invalid:443' + options),
+                     node_import.parse_link('trojan://demo@example.invalid:443' + options)]:
+            stream = compile_demo(item)['streamSettings']
+            self.assertEqual(stream['network'], 'kcp')
+            self.assertEqual(stream['finalmask']['udp'], [
+                {'type': 'mkcp-legacy', 'settings': {'value': 'seed-demo'}},
+                {'type': 'mkcp-legacy', 'settings': {'header': 'wechat'}}])
+        self.assertEqual(compile_demo(local, {'KcpItem': {'Mtu': 1280}})['streamSettings']['kcpSettings']['mtu'], 1280)
+        for extra in [{'KcpMtu': -1}, {'KcpHeaderType': 'unknown'}, {'WsPath': '/incorrect'}]:
+            with self.assertRaises(ValueError):
+                compile_demo({**local, 'TransportExtra': json.dumps(extra)})
+        with self.assertRaises(ValueError):
+            node_import.parse_link('vless://' + ident + '@example.invalid:443?type=ws&seed=wrong')
+
+    def test_v2rayn_outbound_uses_live_json_without_copying(self):
+        filename = '11111111-1111-4111-8111-111111111111.json'
+        custom = {'tag': '{{tag}}', 'protocol': 'trojan',
+                  'settings': {'address': 'example.invalid', 'password': 'fixture-only', 'port': 443},
+                  'streamSettings': {'security': 'tls'}}
+        with TemporaryDirectory() as td, patch.object(routes.library_store, 'read', return_value={'nodes': {}, 'groups': {}}):
+            cfg = Path(td) / 'guiConfigs'
+            cfg.mkdir()
+            (cfg / 'guiNConfig.json').write_text('{}', encoding='utf8')
+            db = sqlite3.connect(cfg / 'guiNDB.db')
+            try:
+                db.execute('CREATE TABLE ProfileItem (IndexId TEXT, ConfigType INT, Remarks TEXT, Subid TEXT, CoreType INT, Address TEXT)')
+                db.execute('CREATE TABLE SubItem (Id TEXT, Remarks TEXT)')
+                db.executemany('INSERT INTO ProfileItem VALUES (?,13,?,0,?,?)',
+                               [('demo', 'Demo', 2, filename), ('wrong', 'Sing-box', 3, filename),
+                                ('path', 'Relative', 2, '../' + filename)])
+                db.commit()
+            finally:
+                db.close()
+            (cfg / filename).write_text(json.dumps(custom), encoding='utf-8-sig')
+            (Path(td) / filename).write_text(json.dumps(custom), encoding='utf8')
+            data = routes.snapshot(Path(td))
+            entries = catalog(data)
+            self.assertTrue(entries['node:demo']['supported'])
+            self.assertEqual(entries['node:demo']['protocol'], 'trojan')
+            self.assertEqual(entries['node:demo']['source'], 'v2rayn')
+            for ident in ('wrong', 'path'):
+                self.assertFalse(entries['node:' + ident]['supported'])
+            for private in ('fixture-only', 'example.invalid', filename):
+                self.assertNotIn(private, json.dumps(entries))
+            self.assertEqual(routes.build_choice('node:demo', data)[0]['outbounds'],
+                             [compile_demo(node_import.parse_links(json.dumps(custom)).popitem()[1])])
+            custom['settings']['port'] = 8443
+            (cfg / filename).write_text(json.dumps(custom), encoding='utf8')
+            changed = routes.build_choice('node:demo', routes.snapshot(Path(td)))[0]['outbounds'][0]
+            self.assertEqual(changed['settings']['port'], 8443)
+            self.assertEqual(changed['tag'], 'exit')
+            for bad in ['{', '[' + json.dumps(custom) + ']', '{"outbounds":[]}',
+                        '{"tag":1,' + json.dumps(custom)[1:], ' ' * 262145 + json.dumps(custom),
+                        json.dumps({**custom, 'streamSettings': {'security': 'tls', 'tlsSettings': {'allowInsecure': True}}}),
+                        json.dumps({**custom, 'streamSettings': {'sockopt': {'dialerProxy': 'wrong'}}}),
+                        json.dumps({**custom, 'streamSettings': {'security': 'tls', 'tlsSettings': {'serverName': '{{detour}}'}}}),
+                        json.dumps({'protocol': 'vless', 'settings': {'address': 'example.invalid', 'port': 443, 'encryption': 'none'}})]:
+                (cfg / filename).write_text(bad, encoding='utf8')
+                self.assertFalse(catalog(routes.snapshot(Path(td)))['node:demo']['supported'])
 
     def test_share_link_and_scan_agree(self):
         node = node_import.parse_link('hy2://fixture-only@example.invalid:443?sni=host.invalid&mport=8000-9000&up=5&down=10')

@@ -318,10 +318,23 @@ function createController(api, firefox=false){
  function requireRelease(c,ids){if(ids.length>1000)throw error("RECOVERY_BINDINGS_LIMIT",'Too many node bindings for one recovery. Open and save the referenced profiles separately','一次恢复的节点绑定超过 1000 个，请分别打开并保存所引用的情景',{limit:1000});if(ids.length>1&&!c.capabilities?.bulkReleaseSlots)throw error("COMPANION_BULK_RELEASE_REQUIRED",'Upgrade the local companion to manage multiple node rules safely','请升级本地组件以安全管理多个节点规则');}
  async function releaseSlots(ids,c){ids=[...new Set(ids)];if(model.appliedRoute){const live=slotsIn(model.appliedRoute.profiles);ids=ids.filter(id=>!live.has(id));}if(!ids.length)return c;if(ids.length>1){c=c||await native('getState');requireRelease(c,ids);}try{return await native('releaseSlot',ids.length===1?{id:ids[0]}:{ids});}catch(e){try{const after=await native('getState');if(ids.every(id=>!Object.hasOwn(after.catalog.settings.buttons,id)&&!Object.hasOwn(after.catalog.settings.ports,id)))return after;}catch(_){}throw e;}}
  function ruleMetadata(c,slot,route){const record=c.catalog.settings.buttons[slot],port=c.catalog.settings.ports[slot];if(!record||record.route!==route||!validPort(port))throw error("RULE_PORT_UNAVAILABLE",'Node rule port is unavailable','节点规则端口不可用');return {slot,route,predecessor:record.predecessor||'inherit',...chainRecord(record.chain),port};}
- function checkRuleBindings(c,name,profiles=model.profiles,seen=new Set()){
+ // Run on the uncommitted copy only. A listener can move between getState
+ // and ensure, but it must still belong to precisely the same route.
+ function confirmPorts(c,name,profiles,seen=new Set()){
   if(seen.has(name))return;seen.add(name);const p=profile(name,profiles);
-  for(const route of ruleRoutes(p)){const b=ruleBinding(p,route),available=c.catalog.routes?.find(r=>r.value===route);if(!available||available.supported===false||!samePath(c.catalog.settings.buttons[b.slot],b)||c.catalog.settings.ports[b.slot]!==b.port)throw error("RULE_NODE_CHANGED",'Node rule unavailable or changed. Restore the node or select another node and save: '+p.name,'节点规则不可用或已更改，请恢复节点或重新选择节点并保存',{name:p.name});}
-  for(const ref of references(p))checkRuleBindings(c,ref,profiles,seen);
+  const {buttons,ports}=c.catalog.settings;
+  if(p._zeroRouteSlot){
+   const slot=p._zeroRouteSlot;
+   if(!samePath(buttons[slot],{route:p._zeroRouteChoice,predecessor:p._zeroRoutePredecessor||'inherit',...chainRecord(p._zeroRouteChain)}))
+    throw error('ROUTE_REVISION_CONFLICT','Route changed in another window. Refresh first','线路已在其他窗口修改，请先刷新');
+   p.fallbackProxy.port=ports[slot];
+  }
+  for(const route of ruleRoutes(p)){
+   const b=ruleBinding(p,route),available=c.catalog.routes?.find(r=>r.value===route);
+   if(!available||available.supported===false||!samePath(buttons[b.slot],b))throw error("RULE_NODE_CHANGED",'Node rule unavailable or changed. Restore the node or select another node and save: '+p.name,'节点规则不可用或已更改，请恢复节点或重新选择节点并保存',{name:p.name});
+   b.port=ports[b.slot];
+  }
+  for(const ref of references(p))confirmPorts(c,ref,profiles,seen);
  }
  function checkSlots(c,slots){for(const id of slots){const detail=c.status.slots?.[id],port=c.catalog.settings.ports[id];if(!c.status.running||!detail?.ok||!validPort(port)||c.status.ports?.[id]!==port)throw nativeError({error:detail?.error||c.status.error,error_code:detail?.error_code||c.status.error_code,error_params:detail?.error_params||c.status.error_params,error_details:detail?.error_details||c.status.error_details},'NATIVE_ROUTE_UNAVAILABLE','Selected route unavailable / 所选线路不可用',{slot:id});}}
  async function readSystem(){
@@ -358,12 +371,11 @@ function createController(api, firefox=false){
    blobUrl=nextBlob;appliedConfig=clone(value);appliedSystemSnapshot=snapshot?clone(snapshot):null;
   await indicator(p);
  }
- async function applyReady(name,restore=false){
-  const profiles=restore?effectiveRoute().profiles:model.profiles;
+ async function applyReady(name,restore=false,ready=null){
+  const next=clone(model),profiles=restore&&next.appliedRoute?next.appliedRoute.profiles:next.profiles;
   const slots=needed(name,profiles),snapshot=!nativeBuiltin(profile(name,profiles))&&needsSystem(name,profiles)?await readSystem():undefined;
-  if(slots.length){const c=await native('ensure');checkRuleBindings(c,name,profiles);checkSlots(c,slots);}
+  if(slots.length){const c=ready||await native('ensure');checkSlots(c,slots);confirmPorts(c,name,profiles);}
   await setBrowser(name,snapshot,profiles);
-  const next=clone(model);
   if(!restore){
    next.currentProfileName=name;
    if(next.appliedRoute){
@@ -855,7 +867,14 @@ function createController(api, firefox=false){
   v2routeCachedProfileCountries:()=>latest?Object.fromEntries(Object.values(model.profiles).filter(p=>p._zeroRouteChoice?.startsWith('node:')).map(p=>[p.name,{choice:p._zeroRouteChoice,country:routeCountry(latest,p._zeroRouteChoice)}])):{},
   applyProfile:(name,expected)=>{if(expected!==undefined)revisionCheck(own(model.profiles,name),expected);return apply(name);},
   zeroRouteGetState:async name=>enrich(await repairBindings(await native('getState'),true,name||model.currentProfileName),name),
-  zeroRouteEnsure:async()=>enrich(await native('ensure')),
+  zeroRouteEnsure:async()=>{
+   const c=await native('ensure'),live=effectiveRoute(),used=new Set(needed(live.name,live.profiles));
+   const moved=Object.values(live.profiles).some(p=>
+    (used.has(p._zeroRouteSlot)&&p.fallbackProxy?.port!==c.status.ports?.[p._zeroRouteSlot])||
+    Object.values(p._zeroRouteRuleBindings||{}).some(b=>used.has(b.slot)&&b.port!==c.status.ports?.[b.slot]));
+   if(moved)await applyReady(live.name,true,c);
+   return enrich(c);
+  },
   zeroRouteReorder:async value=>enrich(await native('reorder',value)),
   zeroRouteBind:bind,
   zeroRouteCreate:async(input,route='follow',predecessor='inherit')=>{if(!input||!nameValid(input.name)||model.profiles[input.name])throw error("PROFILE_NAME_REQUIRED",'Choose a unique profile name','请输入不重复的情景名称');validRoute(route);validPredecessor(route,predecessor);const c=await native('getState'),slot='zo-'+crypto.randomUUID(),settings=clone(c.catalog.settings);settings.buttons[slot]={label:input.name,route,predecessor};const done=await configureNative(settings);try{checkSlots(done,[slot]);const p=managed({name:input.name,profileType:'FixedProfile',color:input.color||'#269eab',bypassList:[]},done,slot,route);const profiles=clone(model.profiles);profiles[p.name]=p;await commitProfiles(profiles);return enrich(done,p.name);}catch(e){try{await native('releaseSlot',{id:slot});}catch(_){}throw e;}},

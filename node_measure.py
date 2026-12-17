@@ -10,6 +10,7 @@ import copy,ctypes,hashlib,http.client,json,os,re,shutil,socket,ssl,subprocess,t
 from ctypes import wintypes as W
 import routes
 import explicit_chain
+import local_ports
 
 ROOT=Path(__file__).resolve().parent
 MIB=1024*1024
@@ -297,23 +298,31 @@ class Manager:
             try:config,meta=routes.build_choice(route,data=data,predecessor='inherit')
             except (ValueError,KeyError,TypeError):raise MeasureError('ROUTE_UNAVAILABLE') from None
             with self.lock:row['chainValues']=list(meta.get('chain_values',[]));self._changed(job,route)
-            with socket.socket() as free:
-                free.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1);free.bind(('127.0.0.1',0));port=free.getsockname()[1]
-            explicit_chain.reject_entrance_loops(config,{port})
-            config['log']={'loglevel':'none'};config['inbounds'][0]['port']=port
+            config['log']={'loglevel':'none'}
             user,password=control.credentials
             config['inbounds'][0]['settings']={'auth':'password','accounts':[{'user':user,'pass':password}],'udp':False}
-            path=folder/(uuid.uuid4().hex+'.json');path.write_text(json.dumps(config),'utf-8')
-            core.start(executable,path)
+            path=folder/(uuid.uuid4().hex+'.json')
             deadline=time.monotonic()+3
-            while True:
+            rejected=set()
+            for attempt in range(local_ports.RETRIES):
                 control.check()
-                if not core.alive():raise MeasureError('CORE_START_FAILED')
-                try:
-                    with socket.create_connection(('127.0.0.1',port),timeout=.05):break
-                except OSError:
+                port=local_ports.allocate(rejected)
+                explicit_chain.reject_entrance_loops(config,{port})
+                config['inbounds'][0]['port']=port
+                path.write_text(json.dumps(config),'utf-8')
+                core.start(executable,path)
+                while core.alive():
+                    control.check()
+                    if port in local_ports.owned_listeners(core.pid) and core.alive():break
                     if time.monotonic()>=deadline:raise MeasureError('CORE_START_TIMEOUT')
                     control.event.wait(.025)
+                else:
+                    control.check()
+                    if attempt+1>=local_ports.RETRIES or not local_ports.conflicts([port]):
+                        raise MeasureError('CORE_START_FAILED')
+                    core.close();rejected.add(port)
+                    continue
+                break
             with self.lock:row['duration']['startup']=round((time.monotonic()-started)*1000,2);row['phase']='latency';self._changed(job,route)
             samples=[];latency_started=time.monotonic()
             connection={}

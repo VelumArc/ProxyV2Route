@@ -382,16 +382,22 @@
       const check=mark(button(t('setupCheck'),()=>action('setup-check',async message=>{
         await reload();if(!native)message.error(nativeError||V2R.uiError('nativeMissing'));else message.clear();
       }),'button subtle'),'setup-check');
-      V2RSetup.mount($('content'),check);$('content').append(grid);
+      V2RSetup.mount(native?$('content'):grid,check);if(native)$('content').append(grid);
     }else V2RSetup.connected();
-    const host=card(t('localComponent'),t('pathsHelp')),status=el('div','component-status');status.append(el('span','local-dot'+(native?'':' offline')),el('strong','',native?(native.status?.running?t('ready'):t('connectedIdle')):nativeError&&nativeError.code!=='COMPANION_UNAVAILABLE'?V2R.errorText(nativeError):t('nativeMissing')));host.classList.add('companion-settings');host.querySelector('h2').append(status);
-    if(native){const discoveryActions=el('div','setup-actions');discoveryActions.append(mark(button(t('chooseFolder'),async()=>{const selected=await V2RFolderPicker.open({path:rootPath.value.trim(),rpc});if(selected!==null)rootPath.value=selected;},'button subtle'),'choose-folder'),mark(button(t('rescanLocal'),()=>action('rescan-local',rescanLocal),'button subtle'),'rescan-local'));host.append(discoveryActions);}
-    const pathSettings=native?.hostSettings||native?.catalog?.hostSettings||{},rootPath=input(pathSettings.v2raynRoot||''),corePath=input(pathSettings.corePath||'');rootPath.placeholder=corePath.placeholder=t('optionalPath');const saveActions=el('div','settings-save-actions');
-    saveActions.append(mark(button(t('savePaths'),()=>action('save-paths',async message=>{
-      await rpc('v2routeHostSettings',[{v2raynRoot:rootPath.value.trim(),corePath:corePath.value.trim()}]);await reload();
-      message.success();
-    }),'button primary'),'save-paths'));
-    host.append(pathField(t('rootPath'),rootPath,'folder'),pathField(t('corePath'),corePath,'program'),saveActions);grid.append(host);
+    if(native){
+      const host=card(t('localComponent'),t('pathsHelp')),status=el('div','component-status');
+      status.append(el('span','local-dot'),el('strong','',native.status?.running?t('ready'):t('connectedIdle')));
+      host.classList.add('companion-settings');host.querySelector('h2').append(status);
+      const discoveryActions=el('div','setup-actions');discoveryActions.append(mark(button(t('chooseFolder'),async()=>{const selected=await V2RFolderPicker.open({path:rootPath.value.trim(),rpc});if(selected!==null)rootPath.value=selected;},'button subtle'),'choose-folder'),mark(button(t('rescanLocal'),()=>action('rescan-local',rescanLocal),'button subtle'),'rescan-local'));host.append(discoveryActions);
+      const pathSettings=native?.hostSettings||native?.catalog?.hostSettings||{},rootPath=input(pathSettings.v2raynRoot||''),corePath=input(pathSettings.corePath||'');rootPath.placeholder=corePath.placeholder=t('optionalPath');const saveActions=el('div','settings-save-actions');
+      saveActions.append(mark(button(t('savePaths'),()=>action('save-paths',async message=>{
+        await rpc('v2routeHostSettings',[{v2raynRoot:rootPath.value.trim(),corePath:corePath.value.trim()}]);await reload();
+        message.success();
+      }),'button primary'),'save-paths'));
+      host.append(pathField(t('rootPath'),rootPath,'folder'),pathField(t('corePath'),corePath,'program'),saveActions);
+      for(const b of host.querySelectorAll('.button')){const kind=b.textContent===t('chooseFolder')?'folder':b.textContent===t('rescanLocal')?'refresh':'save';b.prepend(uiIcon(kind));}
+      grid.append(host);
+    }
     if(!activeCore&&globalThis.V2RCorePanel)activeCore=V2RCorePanel.create();if(activeCore){activeCore.refreshLabels();grid.append(activeCore);}
     const about=card(t('about'),t('aboutText'));
     about.classList.add('about-card');
@@ -415,7 +421,6 @@
     }
     const policyLinks=el('div','about-links'),fullPolicy=el('a','text-link',t('policyDetailsLink')),thirdParty=el('a','text-link',t('thirdPartyNotice'));
     fullPolicy.href='notices.html#privacy';fullPolicy.target='_blank';fullPolicy.rel='noopener noreferrer';thirdParty.href='notices.html#provenance';thirdParty.target='_blank';thirdParty.rel='noopener noreferrer';policyLinks.append(fullPolicy,thirdParty);policy.append(policyLinks);grid.append(policy);
-    for(const b of host.querySelectorAll('.button')){const kind=b.textContent===t('chooseFolder')?'folder':b.textContent===t('rescanLocal')?'refresh':'save';b.prepend(uiIcon(kind));}
     const coreCheck=grid.querySelector('.core-panel .setup-actions .button');if(coreCheck&&!coreCheck.querySelector('.ui-icon'))coreCheck.prepend(uiIcon('refresh'));
   }
   function showModal(content){modalPicker?.destroy();modalPicker=null;$('modal-content').replaceChildren(content);const title=content.querySelector('h2');if(title){title.id='v2route-dialog-title';$('modal').setAttribute('aria-labelledby',title.id);}if(!$('modal').open)$('modal').showModal();}

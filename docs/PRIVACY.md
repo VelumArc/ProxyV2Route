@@ -8,9 +8,9 @@ Proxy V2Route 对用户数据的使用遵守 [Chrome Web Store 用户数据政�
 
 ## Local storage / 本地保存
 
-Profiles and preferences stay in the browser; imported nodes and their credentials stay in the local companion. These records are not sent to the developer. Browser traffic follows the applied browser proxy. The extension collects no analytics.
+Profiles and preferences stay in the browser. The companion stores imported nodes and credentials on your computer. When scanning v2rayN, it reads the local settings, node database and supported single-outbound files. It generates local Xray configurations for selected routes. The browser catalog excludes node credentials. The extension sends no analytics or configuration to the developer. Browser traffic follows the applied proxy.
 
-情景和界面偏好保存在浏览器中；导入节点及其账密保存在本机组件中，不上传给开发者。浏览器流量经过所选代理；扩展不收集统计数据。
+情景和偏好保存在浏览器，导入节点及账密由配套组件保存在本机。扫描 v2rayN 时，组件读取本机设置、节点数据库和支持的单出站文件，为所选线路生成本地 Xray 配置。扩展节点列表不含账密，浏览器流量经过所选代理。扩展不向开发者上传配置或统计数据。
 
 ## Profile backups / 情景备份
 

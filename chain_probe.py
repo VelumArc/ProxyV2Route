@@ -3,7 +3,7 @@ import ctypes as C
 from ctypes import wintypes as W
 import json,socket,ssl,subprocess,tempfile,time,hashlib,threading
 from pathlib import Path
-import routes,explicit_chain
+import routes,explicit_chain,local_ports
 
 ROOT=Path(__file__).resolve().parent
 
@@ -77,24 +77,35 @@ def run(value,request_impl=request,data=None,core=None,private=None):
         directory=Path(private or ROOT/'private');directory.mkdir(parents=True,exist_ok=True);directory=directory.resolve(strict=True)
         with tempfile.TemporaryDirectory(prefix='chain-probe-',dir=directory) as folder:
             folder=Path(folder);assert folder.resolve(strict=True).parent==directory
-            with socket.socket() as available:available.bind(('127.0.0.1',0));port=available.getsockname()[1]
-            config['log']={'loglevel':'none'};config['inbounds'][0]['port']=port
-            path=folder/'config.json';path.write_text(json.dumps(config),'utf-8');executable=Path(core or routes.core_path())
-            child=subprocess.Popen([str(executable),'run','-c',str(path)],cwd=executable.parent,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=0x08000000)
+            config['log']={'loglevel':'none'}
+            path=folder/'config.json';executable=Path(core or routes.core_path())
             def timeout():
                 expired.set()
-                if child.poll() is None:
+                if child and child.poll() is None:
                     try:child.terminate()
                     except OSError:pass
             timer=threading.Timer(8,timeout);timer.daemon=True;timer.start()
-            try:
+            deadline=time.monotonic()+2
+            rejected=set()
+            for attempt in range(local_ports.RETRIES):
+                if expired.is_set():raise TimeoutError('Probe startup timeout')
+                port=local_ports.allocate(rejected)
+                explicit_chain.reject_entrance_loops(config,{port})
+                config['inbounds'][0]['port']=port
+                path.write_text(json.dumps(config),'utf-8')
+                child=subprocess.Popen([str(executable),'run','-c',str(path)],cwd=executable.parent,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=0x08000000)
                 if not backend.kernel.AssignProcessToJobObject(job,W.HANDLE(int(child._handle))):raise OSError('Probe ownership failed')
-                for _ in range(50):
-                    if child.poll() is not None:raise OSError('Probe core startup failed')
-                    try:
-                        with socket.create_connection(('127.0.0.1',port),timeout=.05):break
-                    except OSError:time.sleep(.04)
-                else:raise TimeoutError('Probe startup timeout')
+                while child.poll() is None:
+                    if port in local_ports.owned_listeners(child.pid) and child.poll() is None:break
+                    if time.monotonic()>=deadline:raise TimeoutError('Probe startup timeout')
+                    time.sleep(.04)
+                else:
+                    if attempt+1>=local_ports.RETRIES or not local_ports.conflicts([port]):
+                        raise OSError('Probe core startup failed')
+                    rejected.add(port)
+                    continue
+                break
+            try:
                 request_impl(port,5)
                 return {'ok':True,'index':index,'durationMs':round((time.monotonic()-started)*1000),'code':'REACHABLE'}
             finally:

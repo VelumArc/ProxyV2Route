@@ -26,6 +26,7 @@ PROTOCOL_FIELDS = {
 }
 TRANSPORT_FIELDS = {
     'raw': {'RawHeaderType'},
+    'kcp': {'KcpHeaderType', 'KcpSeed', 'KcpMtu'},
     'ws': {'Host', 'Path'},
     'httpupgrade': {'Host', 'Path'},
     'grpc': {'GrpcAuthority', 'GrpcServiceName', 'GrpcMode'},
@@ -119,6 +120,15 @@ def object_value(value, field):
 def options_for(value, accepted, field):
     """Reject configured options that the selected variant cannot implement."""
     result = object_value(value, field)
+    if field == 'transport options':
+        # v2rayN saves the unused XDrive editor preset on unrelated transports.
+        # Drop only a complete default preset, never custom storage options.
+        if (result.get('XdriveService') == 's3' and result.get('XdriveS3Region') == 'auto'
+                and result.get('XdriveS3PathStyle') is True):
+            for key in ('XdriveService', 'XdriveS3Region', 'XdriveS3PathStyle'):
+                del result[key]
+        elif result.get('XdriveService') == 'google-drive':
+            del result['XdriveService']
     for key, item in result.items():
         if key not in accepted and not inactive(item) and item not in INACTIVE_DEFAULTS.get(key, ()):
             invalid(field, 'Unsupported nondefault option')
@@ -219,6 +229,8 @@ def normalize_record(record, application=None):
         invalid('transport')
     network = raw_network or 'raw'
     network = 'raw' if network == 'tcp' else network
+    if network == 'mkcp':
+        network = 'kcp'
     if protocol in ('hysteria', 'masque', 'wireguard'):
         if network not in ('raw', protocol):
             invalid('transport')
@@ -226,6 +238,8 @@ def normalize_record(record, application=None):
     if not isinstance(network, str) or network not in TRANSPORT_FIELDS:
         invalid('transport')
     transport_options = options_for(record.get('TransportExtra'), TRANSPORT_FIELDS[network], 'transport options')
+    if network == 'kcp':
+        transport_options['defaults'] = object_value(application.get('KcpItem'), 'mKCP defaults')
     transport = Transport(network, transport_options,
         string(basic.get('DefUserAgent'), 'user agent'),
         object_value(application.get('GrpcItem'), 'gRPC defaults') if network == 'grpc' else {})
@@ -282,6 +296,16 @@ def vmess_settings(node):
     return {'id': _required_credential(node), 'security': cipher}
 
 
+def require_vless_security(address, encryption, security):
+    if encryption == 'none' and security == 'none':
+        try:
+            private = ipaddress.ip_address(address).is_private
+        except ValueError:
+            private = address == 'localhost' or address.endswith('.localhost')
+        if not private:
+            invalid('public VLESS without transport security')
+
+
 def vless_settings(node):
     encryption = string(node.options.get('VlessEncryption') or 'none', 'VLESS encryption')
     flow = string(node.options.get('Flow'), 'VLESS flow')
@@ -289,13 +313,7 @@ def vless_settings(node):
         invalid('VLESS flow')
     if flow and (node.transport.kind != 'raw' or node.security.kind == 'none'):
         invalid('VLESS flow/transport combination')
-    if encryption == 'none' and node.security.kind == 'none':
-        try:
-            private = ipaddress.ip_address(node.address).is_private
-        except ValueError:
-            private = node.address == 'localhost' or node.address.endswith('.localhost')
-        if not private:
-            invalid('public VLESS without transport security')
+    require_vless_security(node.address, encryption, node.security.kind)
     config = {'id': _required_credential(node), 'encryption': encryption}
     if flow:
         config['flow'] = flow
@@ -552,7 +570,31 @@ def xhttp_transport(transport):
     return detail
 
 
+def kcp_transport(options, defaults=None):
+    """v2rayN's legacy wire format requires FinalMask on current Xray."""
+    defaults = defaults or {}
+    mtu = integer(options.get('KcpMtu') or defaults.get('Mtu', 1350), 'mKCP MTU', 576, 1460)
+    detail = {'mtu': mtu, 'tti': integer(defaults.get('Tti', 50), 'mKCP TTI', 10, 100),
+              'uplinkCapacity': integer(defaults.get('UplinkCapacity', 12), 'mKCP uplink'),
+              'downlinkCapacity': integer(defaults.get('DownlinkCapacity', 100), 'mKCP downlink'),
+              'cwndMultiplier': integer(defaults.get('CwndMultiplier') or 1, 'mKCP window', 1),
+              'maxSendingWindow': integer(defaults.get('MaxSendingWindow') or 2097152, 'mKCP window size', mtu)}
+    header = string(options.get('KcpHeaderType'), 'mKCP header').strip()
+    seed = string(options.get('KcpSeed'), 'mKCP seed').strip()
+    masks = [{'type': 'mkcp-legacy'}]
+    if seed:
+        masks[0]['settings'] = {'value': seed}
+    if header and header != 'none':
+        if header not in ('srtp', 'utp', 'wechat-video', 'dtls', 'wireguard', 'dns'):
+            invalid('mKCP header')
+        masks.append({'type': 'mkcp-legacy',
+                      'settings': {'header': 'wechat' if header == 'wechat-video' else header}})
+    return {'network': 'kcp', 'kcpSettings': detail, 'finalmask': {'udp': masks}}
+
+
 def compile_transport(transport):
+    if transport.kind == 'kcp':
+        return kcp_transport(transport.options, transport.options.get('defaults'))
     if transport.kind == 'raw':
         if transport.options.get('RawHeaderType') not in (None, '', 'none'):
             invalid('RAW header')

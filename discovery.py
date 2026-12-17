@@ -6,6 +6,7 @@ import ctypes
 import hashlib
 import json
 import os
+from windows_state import replace_state
 from pathlib import Path
 import platform
 import re
@@ -216,7 +217,7 @@ class Discovery:
         self.cache_path.parent.mkdir(parents=True,exist_ok=True)
         temp=self.cache_path.with_name(self.cache_path.name+'.'+uuid.uuid4().hex+'.tmp')
         temp.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
-        os.replace(temp,self.cache_path)
+        replace_state(temp,self.cache_path)
 
     def select(self,path):
         with self.lock:

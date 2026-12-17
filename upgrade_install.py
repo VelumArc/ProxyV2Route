@@ -71,7 +71,16 @@ def start_companion(root,baseline=None):
 
 def verify_readiness(status,saved,baseline=None):
     expected=saved.get('ports',{});ports=status.get('ports',{})
-    if any(ports.get(slot)!=port for slot,port in expected.items()):raise RuntimeError('Existing route ports changed')
+    moved={slot:port for slot,port in expected.items() if ports.get(slot)!=port}
+    if moved:
+        # A live browser may still refer to its previous listener. Keep the
+        # strict upgrade gate for live routes and unexplained changes.
+        if ((baseline or {}).get('kind')!='offline-graph' or baseline.get('ports')!=expected
+                or status.get('relocated')!=moved
+                or len(set(ports.values()))!=len(ports)
+                or any(type(ports.get(s)) is not int or not 1024<=ports[s]<=65535
+                       or status.get('slots',{}).get(s,{}).get('port')!=ports[s] for s in moved)):
+            raise RuntimeError('Existing route ports changed')
     if set(ports)!=set(saved.get('buttons',{})):raise RuntimeError('Some existing bindings were not restored')
     if status.get('error') or not (status.get('running') if ports else status.get('idle')):
         raise RuntimeError('New companion core did not become ready')
@@ -81,7 +90,7 @@ def verify_readiness(status,saved,baseline=None):
     allowed=set((baseline or {}).get('invalid_slots',[]))
     if invalid-allowed:raise RuntimeError('A previously usable route regressed')
     return {'ok':True,'healthy':not invalid,'baselinePreserved':True,'bindings':len(ports),
-            'preexisting_invalid_slots':sorted(invalid)}
+            'preexisting_invalid_slots':sorted(invalid),'relocatedBindings':len(moved)}
 
 def _start_new(root,baseline=None):
     from multiprocessing.connection import Client
@@ -219,7 +228,7 @@ class Upgrade:
             if local:groups['local-imports']={'Remarks':'Imported nodes','PrevProfile':'','NextProfile':''}
             invalid=[]
             for slot,value in saved['buttons'].items():
-                try:routes.build_choice(value['route'],(gui,nodes,groups),value.get('predecessor','inherit'))
+                try:routes.build_choice(value['route'],(gui,nodes,groups),value.get('predecessor','inherit'),chain=value.get('chain'))
                 except (ValueError,KeyError,TypeError):invalid.append(slot)
             kind='offline-graph'
         return {'kind':kind,'invalid_slots':sorted(invalid),'ports':saved['ports'],

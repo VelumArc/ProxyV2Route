@@ -1,5 +1,15 @@
 /* Options-page density only. Keep toolbar popup sizing independent. */
-:root { --workspace-scale: .85; --workspace-max: 2259px; }
+:root { --workspace-scale: .85; --workspace-max: 2410px; }
+/* Follow the usable window, including split views and Windows display scaling. */
+@media (max-width: 1440px), (max-height: 820px) {
+  :root { --workspace-scale:.83; --workspace-gutter:clamp(16px,1.9vw,30px); --workspace-gap:18px; }
+}
+@media (min-width: 900px) and (max-height: 720px) {
+  :root { --workspace-scale:.80; --workspace-gutter:18px; --workspace-gap:14px; }
+}
+@media (max-width: 680px) {
+  :root { --workspace-scale: .9; --workspace-gutter:12px; --workspace-gap:12px; }
+}
 body { zoom: var(--workspace-scale); }
 .app-shell { min-height: calc(100vh / var(--workspace-scale)); min-height: calc(100dvh / var(--workspace-scale)); }
 
@@ -19,7 +29,7 @@ dialog {
   color-scheme: inherit;
 }
 dialog::backdrop { background: #2037616b; backdrop-filter: blur(6px); }
-:root[data-theme=dark] dialog::backdrop { background: #030b1cb3; }
+:root[data-theme=dark] dialog::backdrop { background: #090a0cc7; }
 dialog .modal-body { padding: 26px 28px; }
 dialog .modal-body h2 { margin: 0 0 18px; font-size: 24px; }
 dialog :is(input,textarea,select) { color: var(--text); background: var(--polish-field); border-color: var(--border); color-scheme: inherit; }
@@ -230,7 +240,7 @@ main { padding-bottom: 20px; }
 
 /* Compact tool launcher; external content exists only while its dialog is open. */
 body[data-page="ip-tools"]{--ip-readable:#385474;--ip-heading:#19365f}
-:root[data-theme="dark"] body[data-page="ip-tools"]{--ip-readable:#bed0e8;--ip-heading:#e1edff}
+:root[data-theme="dark"] body[data-page="ip-tools"]{--ip-readable:#ced0d4;--ip-heading:#f7f6f1}
 body[data-page="ip-tools"] #page-intro,.ip-tools-layout :is(.muted,.ip-small,.ip-disclosure,.ip-result-meta,.ip-report-source,.ip-notes summary){color:var(--ip-readable)}
 .ip-tools-layout .ip-report-field dt{color:var(--ip-readable)}
 .ip-side-column>.ip-links-card{padding:16px}
@@ -263,7 +273,7 @@ body[data-page="ip-tools"] #page-intro,.ip-tools-layout :is(.muted,.ip-small,.ip
 .ip-site-result{display:flex;justify-content:space-between;gap:10px;padding:16px;border:1px solid var(--border);border-radius:10px}
 .ip-site-result span{color:var(--ip-readable);font-size:14px}.ip-site-result[data-outcome="ok"] span{color:#158052}.ip-site-result[data-outcome="error"] span{color:var(--danger,#ba3652)}
 .ip-tool-controls select{width:110px}
-@media(prefers-color-scheme:dark){:root[data-theme="auto"] body[data-page="ip-tools"]{--ip-readable:#bed0e8;--ip-heading:#e1edff}}
+@media(prefers-color-scheme:dark){:root[data-theme="auto"] body[data-page="ip-tools"]{--ip-readable:#ced0d4;--ip-heading:#f7f6f1}}
 @media(max-width:600px){.ip-tool-dialog{width:calc(100vw - 16px);height:calc(100dvh - 16px);border-radius:12px}.ip-tool-header{padding:12px;gap:8px}.ip-tool-header h2{font-size:16px}.ip-tool-body:not(.ip-tool-frame-body){padding:16px}.ip-site-results{grid-template-columns:minmax(0,1fr)}.ip-site-result{padding:12px}}
 
 /* Caption and title/input keep the same reserved geometry in every name state. */
@@ -277,8 +287,8 @@ body[data-page="ip-tools"] #page-intro,.ip-tools-layout :is(.muted,.ip-small,.ip
 .editor-heading:not(.editing-name) .profile-name-row{grid-template-columns:fit-content(320px) max-content;column-gap:20px;justify-content:start}
 .editor-heading .profile-name-row .profile-name-input{color:#3b50d7;caret-color:currentColor}
 .editor-heading .profile-name-row .profile-name-input::selection{color:#fff;background:#3b50d7}
-:root[data-theme=dark] .editor-heading .profile-name-row .profile-name-input{color:#9ba7ff}
-@media(prefers-color-scheme:dark){:root[data-theme=auto] .editor-heading .profile-name-row .profile-name-input{color:#9ba7ff}}
+:root[data-theme=dark] .editor-heading .profile-name-row .profile-name-input{color:#ffe29b}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .editor-heading .profile-name-row .profile-name-input{color:#ffe29b}}
 .predecessor-panel>.predecessor-mode-field{grid-template-columns:minmax(0,1fr);gap:0}
 .predecessor-mode-field>select{font-weight:650}
 .editor-heading .profile-name-row h2,.editor-heading .profile-name-row .profile-name-input{grid-column:1;grid-row:1}
@@ -420,8 +430,8 @@ html:has(.ip-tool-dialog[open][data-expanded=true]){overflow:hidden}
 .has-proxy-sequence>.chain-exit-card>.proxy-edit-connector{height:0;border:0}
 .chain-exit-role{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;font-size:14px;font-weight:700;line-height:20px;color:#ac2451;background:linear-gradient(135deg,#fff9fb,#ffe0eb);border:1px solid #e8a0b8;padding:5px 11px;border-radius:10px;margin-left:6px;white-space:nowrap;box-shadow:0 2px 7px #b83b6414,inset 0 1px 0 #fff}.chain-exit-role svg{width:16px;height:16px;flex:none}.chain-test-status{font-size:12px;color:var(--muted);margin:6px 0}.chain-test-status:empty{display:none}
 .editor-panel[data-chain-state=error]{border-color:#df6078;box-shadow:0 0 0 2px #df607820}.editor-panel[data-chain-state=blocked]{opacity:.7}.editor-panel[data-chain-state=checking]{border-color:var(--accent)}
-:root[data-theme=dark] .chain-exit-role{background:linear-gradient(135deg,#472b42,#65334e);color:#ffd0df;border-color:#a75b7a;box-shadow:0 2px 7px #0002,inset 0 1px 0 #ffffff18}:root[data-theme=dark] .proxy-path-item[data-chain-state=error] .proxy-path-state{color:#ffabc2}:root[data-theme=dark] .proxy-path-item[data-chain-state=ok] .proxy-path-state{color:#6bd7aa}
-@media(prefers-color-scheme:dark){:root[data-theme=auto] .chain-exit-role{background:linear-gradient(135deg,#472b42,#65334e);color:#ffd0df;border-color:#a75b7a;box-shadow:0 2px 7px #0002,inset 0 1px 0 #ffffff18}:root[data-theme=auto] .proxy-path-item[data-chain-state=error] .proxy-path-state{color:#ffabc2}:root[data-theme=auto] .proxy-path-item[data-chain-state=ok] .proxy-path-state{color:#6bd7aa}}
+:root[data-theme=dark] .chain-exit-role{background:linear-gradient(135deg,#274247,#1e373f);color:#9be3ed;border-color:#39717b;box-shadow:0 2px 7px #0002,inset 0 1px 0 #ffffff18}:root[data-theme=dark] .proxy-path-item[data-chain-state=error] .proxy-path-state{color:#ff9999}:root[data-theme=dark] .proxy-path-item[data-chain-state=ok] .proxy-path-state{color:#6bd7aa}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .chain-exit-role{background:linear-gradient(135deg,#274247,#1e373f);color:#9be3ed;border-color:#39717b;box-shadow:0 2px 7px #0002,inset 0 1px 0 #ffffff18}:root[data-theme=auto] .proxy-path-item[data-chain-state=error] .proxy-path-state{color:#ff9999}:root[data-theme=auto] .proxy-path-item[data-chain-state=ok] .proxy-path-state{color:#6bd7aa}}
 /* Mode controls move together above the two-column editor. */
 .profile-chain-actions{display:flex;flex:0 1 auto;min-width:0}
 .profile-chain-actions .chain-mode-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;margin:0;padding:5px;border:1px solid var(--panel-edge);border-radius:15px;background:var(--accent-soft);box-shadow:inset 0 1px 0 var(--panel-highlight)}

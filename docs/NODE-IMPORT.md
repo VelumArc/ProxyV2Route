@@ -5,7 +5,7 @@ Open **Node Library → Import proxies**. The Windows companion and bundled Xray
 
 | Format / 格式 | Supported input / 支持内容 |
 | --- | --- |
-| VMess / VLESS | vmess:// Base64 JSON; vless:// UUID links. RAW/TCP, WS, gRPC, HTTPUpgrade, XHTTP and applicable TLS/Reality. VLESS URI uses encryption=none; other supported encryption requires Xray JSON. / 其他核心支持的加密参数使用 Xray JSON。 |
+| VMess / VLESS | vmess:// Base64 JSON; vless:// UUID links. RAW/TCP, WS, gRPC, HTTPUpgrade, mKCP, XHTTP and applicable TLS/Reality. VLESS URI uses encryption=none; other supported encryption requires Xray JSON. / 其他核心支持的加密参数使用 Xray JSON。 |
 | HTTP / HTTPS / SOCKS5 | URI with optional percent-encoded username/password. / 可带 URL 编码账号密码。 |
 | Trojan | trojan://password@host:port with supported TLS/Reality and transport parameters. / 支持对应的安全与传输参数。 |
 | Shadowsocks | SIP002 or legacy Base64 ss://; cipher checked by Xray. External plugins are not bundled. / 支持 SIP002 与旧 Base64，不含独立插件运行时。 |
@@ -29,6 +29,15 @@ URL-encode special characters in credentials. Each import accepts up to 500 prox
 
 SOCKS4 is available as a browser manual proxy without authentication; the bundled core uses SOCKS5. TUIC, AnyTLS, Naive and separate plugin runtimes are not bundled. Imports are node data, not full system configuration. Local file/external outbound references and unsupported account/security fields are rejected. Independent import support differs from v2rayN database-record compatibility; see [adapter scope](OUTBOUND-ADAPTER.md).
 SOCKS4 可作为无认证浏览器手动代理，随包核心使用 SOCKS5。不包含 TUIC、AnyTLS、Naive 或外部插件运行时。导入节点不接受完整系统配置、本地文件或外部线路引用；不支持的账密、安全字段明确报错。独立导入与 v2rayN 数据库记录适配是不同入口，范围见适配说明。
+
+## When a local node is unavailable / 本地节点不可用时
+
+| What you see / 情况 | What to do / 建议 |
+| --- | --- |
+| HY2 is unavailable / HY2 灰色 | Update the Windows companion and rescan. Check TLS, the certificate pin and any hopping settings. / 先更新 Windows 组件并重新扫描，再检查 TLS、证书指纹和端口跳跃参数。 |
+| Missing or duplicate pre-proxy / 分组前置缺失或重名 | Pick the intended pre-proxy explicitly. Choose the base route only if that is your intended connection. / 手动指定前置。只有确认无需前置才改用基础代理。 |
+| Unsupported record format / 来源格式无法读取 | If you have a compatible link or an independent Xray outbound, import it as a separate node. This copy does not track future changes in v2rayN. / 有兼容分享链接或独立 Xray 出站时可以单独导入。导入的副本不会随 v2rayN 更新。 |
+| Protocol unavailable in the bundled core / 随包核心不支持 | Start the target route in v2rayN and select **Follow v2rayN**. Converting the same node to JSON does not add a missing protocol. / 在 v2rayN 启用目标线路，再选择「跟随 v2rayN」。转换为 JSON 无法增加核心的协议支持。 |
 
 ## Subscriptions and groups / 订阅与分组
 

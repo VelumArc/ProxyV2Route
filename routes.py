@@ -1,8 +1,10 @@
 """Read-only v2rayN routes and non-secret shared settings."""
 import json
 import outbound_adapter
+import os
 import re
 import sqlite3
+import stat
 from contextlib import closing
 import unicodedata
 from pathlib import Path
@@ -98,6 +100,39 @@ def core_path():
     core = location()['core_path']
     if not core: raise route_error('NATIVE_CORE_MISSING','Xray core is unavailable; install the companion package / 缺少 Xray 核心，请安装配套本地组件')
     return Path(core)
+CUSTOM_OUTBOUND = re.compile(r'[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.(?:json|txt)', re.I)
+
+
+def read_custom_outbound(directory, node):
+    """Read the single Xray outbound v2rayN saved next to its database."""
+    from proxy_import_formats import validate_outbound
+    name = node.get('Address')
+    if node.get('CoreType') != 2 or not isinstance(name, str) or not CUSTOM_OUTBOUND.fullmatch(name):
+        return
+    limit = 256 * 1024
+    try:
+        path = directory / name
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_size > limit or
+                any(getattr(item, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+                    for item in (directory.lstat(), info))):
+            return
+        with path.open('rb') as source:
+            if not os.path.samestat(info, os.fstat(source.fileno())):
+                return
+            raw = source.read(limit + 1)
+        if len(raw) > limit:
+            return
+        value = outbound_adapter.object_value(raw.decode('utf-8-sig'), 'outbound')
+        value.pop('tag', None)  # The extension supplies its own routing tags.
+        if '{{' in json.dumps(value):
+            return
+        node['_outbound'] = validate_outbound(value)
+    except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError, RecursionError):
+        # One unavailable record must not prevent other routes from loading.
+        return
+
+
 def snapshot(root=None, discover=True):
     selected = root if root is not None else location()['selected'] if discover else None
     gui={'CoreBasicItem': {}, 'Inbound': []};nodes={};groups={}
@@ -106,8 +141,12 @@ def snapshot(root=None, discover=True):
         gui=json.loads((root/'guiConfigs/guiNConfig.json').read_text(encoding='utf-8-sig'))
         with closing(sqlite3.connect((root/'guiConfigs/guiNDB.db').as_uri()+'?mode=ro',uri=True)) as db:
             db.row_factory=sqlite3.Row
-            nodes={str(r['IndexId']):dict(r) for r in db.execute('SELECT * FROM ProfileItem')}
+            nodes={str(r['IndexId']):{k:r[k] for k in r.keys() if not k.startswith('_')}
+                   for r in db.execute('SELECT * FROM ProfileItem')}
             groups={str(r['Id']):dict(r) for r in db.execute('SELECT * FROM SubItem')}
+        for node in nodes.values():
+            if node.get('ConfigType') == 13:
+                read_custom_outbound(root / 'guiConfigs', node)
     library=library_store.read();local=library['nodes']
     if set(local)&set(nodes):raise route_error('NATIVE_NODE_ID_COLLISION','Node identifier collision / 节点标识冲突')
     nodes.update(local)
@@ -258,7 +297,7 @@ def catalog():
 
 def translate(n,tag,gui):
     """Compatibility entry point; compilation lives in the independent adapter."""
-    if n.get('_source')=='local' and isinstance(n.get('_outbound'),dict):
+    if (n.get('_source')=='local' or n.get('ConfigType')==13) and isinstance(n.get('_outbound'),dict):
         from proxy_import_formats import validate_outbound
         return {'tag':tag,**validate_outbound(n['_outbound'])}
     kind=n.get('ConfigType')

@@ -13,3 +13,19 @@
 .native-diagnostic{max-width:100%;margin-top:8px}
 .native-diagnostic summary{cursor:pointer}
 .native-diagnostic textarea{display:block;max-width:100%;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace;font-size:12px}
+
+/* Selection should start on content, never on controls that expand or drag. */
+:where(h1,h2,h3,h4,h5,h6,legend,summary,button,th,[role=button],[role=tab],
+  [role=option],[role=menuitem],[draggable=true],.brand,.nav-item,.sidebar nav,
+  .editor-panel-header,.profile-name-caption,.profile-name-label,.profile-proxy-type-label,
+  .field-label,.chain-hop-header,.nl-panel-header,.nl-group-grip,.drag-grip,
+  .ip-tool-title,.ip-tool-heading,.nl-dialog-title,.folder-picker-title,
+  .popup-selected-label,.popup-footer-label,.policy-heading,.panel-icon) {
+  -webkit-user-select:none;
+  user-select:none;
+}
+:where(button,.brand,.nav-item,.panel-icon) img { -webkit-user-drag:none; }
+:where(input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true],code,pre) {
+  -webkit-user-select:text;
+  user-select:text;
+}

@@ -7,6 +7,7 @@ import base64
 from copy import deepcopy
 import ipaddress
 import json
+import math
 import re
 from urllib.parse import urlsplit, parse_qsl, unquote
 
@@ -136,16 +137,30 @@ def validate_outbound(value):
         if depth>18:fail('Proxy JSON is too deeply nested','代理 JSON 嵌套过深')
         if isinstance(obj,dict):
             for key,item in obj.items():
-                if key.lower().endswith(('file','filepath')) or key in ('dir','dialerProxy','outboundTag','interface','masterKeyLog'):
+                if key.lower().endswith(('file','filepath')) or key.lower() in ('dir','dialerproxy','outboundtag','interface','masterkeylog'):
                     fail('File and external route references are not allowed in imports','导入不接受本地文件或外部线路引用')
                 inspect(item,depth+1)
         elif isinstance(obj,list):
             if len(obj)>512:fail('Proxy JSON array is too large','代理 JSON 数组过大')
             for item in obj:inspect(item,depth+1)
         elif isinstance(obj,str):api().text(obj,'JSON value',32768)
-        elif obj is not None and type(obj) not in (bool,int,float):fail('Invalid JSON value','JSON 值无效')
+        elif (isinstance(obj,float) and not math.isfinite(obj)) or (obj is not None and type(obj) not in (bool,int,float)):
+            fail('Invalid JSON value','JSON 值无效')
     inspect(result)
-    endpoint(result)
+    address,_=endpoint(result)
+    security=stream.get('security') or 'none'
+    if security not in ('none','tls','reality'):
+        fail('Unsupported transport security','传输安全配置尚未支持')
+    if stream.get('tlsSettings',{}).get('allowInsecure') not in (None,False):
+        fail('Certificate verification must remain enabled','必须保留证书验证')
+    if protocol=='vless':
+        from outbound_adapter import require_vless_security
+        user=settings
+        if 'vnext' in settings:
+            users=settings['vnext'][0].get('users')
+            if not users:fail('Missing VLESS account','缺少 VLESS 账号')
+            user=users[0]
+        require_vless_security(address,user.get('encryption') or 'none',security)
     # A node is an outbound, never a system TUN. Force the userspace WG backend.
     if protocol=='wireguard':settings=result['settings'];settings['noKernelTun']=True
     return result
@@ -173,6 +188,7 @@ def tls(options, default=False):
 def transport(options, default_tls=False):
     network=options.get('type') or 'raw'
     if network=='tcp':network='raw'
+    if network=='mkcp':network='kcp'
     if network not in ('raw','ws','grpc','httpupgrade','xhttp','kcp'):
         fail('Unsupported transport','不支持此传输类型')
     applicable={'host':('ws','httpupgrade','xhttp'),'path':('ws','httpupgrade','xhttp'),
@@ -194,8 +210,8 @@ def transport(options, default_tls=False):
         detail={'serviceName':options.get('serviceName',''),'authority':options.get('authority',''),
             'multiMode':options.get('mode')=='multi'}
     elif network=='kcp':
-        if options.get('seed'):detail['seed']=options['seed']
-        detail['header']={'type':options.get('headerType') or 'none'}
+        from outbound_adapter import kcp_transport
+        result.update(kcp_transport({'KcpSeed':options.get('seed'),'KcpHeaderType':options.get('headerType')}))
     if detail:result[network+'Settings']=detail
     return result
 

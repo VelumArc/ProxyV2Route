@@ -2,39 +2,46 @@
   <img src="docs/brand-icon.png" alt="Proxy V2Route Logo" width="100" height="100">
 </p>
 <h1 align="center">Proxy V2Route</h1>
-<p align="center"><strong>Dein Browser. Deine eigene Route.</strong></p>
-<p align="center">Verwalte Proxy-Profile, Knoten und Verbindungstests für deinen Browser an einem Ort.</p>
+<p align="center"><strong>Eine eigene Route für den Browser</strong><br>Wechsle Profile und lege Routen für einzelne Websites fest, ohne die Hauptroute von v2rayN zu ändern.</p>
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <strong>Deutsch</strong></p>
 <p align="center"><a href="https://velumarc.github.io/ProxyV2Route/?lang=en">Website (Chinesisch/Englisch)</a> · <a href="INSTALL.md">Installation</a> · <a href="SOURCES.md#source-map">Quellcode-Übersicht</a> · <a href="https://github.com/VelumArc/ProxyV2Route/issues">Problem melden</a></p>
 
----
+## In drei Schritten starten
 
 **Erweiterungen in den Stores 1.2.75** · Chrome / Firefox　 **Windows-Komponente und lokale Testversionen 1.2.76**
 
-Die neue Komponente liest unterstützte HY2-, WireGuard- und MASQUE-Knoten aus v2rayN. Die Testversion der Erweiterung zeigt das Ausgangsland und übernimmt den Basisknoten als Ausgang für eine neue Proxy-Kette.
+| Schritt | Anleitung |
+| --- | --- |
+| · Erweiterung | **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
+| **02** · Windows-Komponente | **[Windows-Komponente für Knotenverbindungen installieren](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Eine Installation für Chrome und Firefox enthält Python, Xray und MTR. v2rayN ist optional. |
+| · Profil | **Verbindung prüfen, importieren und verbinden.** Öffne die Einstellungen der Erweiterung und prüfe die Verbindung erneut. Sobald die Komponente verbunden ist, importiere deine Knoten oder Abonnements, erstelle ein Profil und wende es an. Prüfe anschließend die Ausgangs-IP in den IP-Werkzeugen. |
 
-**Voraussetzungen:** Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
-
-## In drei Schritten starten
-
-1. **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/).
-2. **[Windows-Komponente für Knotenverbindungen installieren](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)**　Eine Installation für Chrome und Firefox enthält Python, Xray und MTR. v2rayN ist optional.
-3. **Verbindung prüfen, importieren und verbinden.** Öffne die Einstellungen der Erweiterung und prüfe die Verbindung erneut. Sobald die Komponente verbunden ist, importiere deine Knoten oder Abonnements, erstelle ein Profil und wende es an. Prüfe anschließend die Ausgangs-IP in den IP-Werkzeugen.
+**Voraussetzungen** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 
 > Der Windows-Installer ist derzeit nicht codesigniert. Dieses Projekt stellt keine Proxy-Server oder Abonnements bereit. [Komplettpaket und Quellcode](https://github.com/VelumArc/ProxyV2Route/releases/latest)
 
-[![Profilansicht von Proxy V2Route](docs/assets/workspace-en.png)](docs/assets/workspace-en.png)
+### Neuerungen
 
-<sub>Tatsächliche englische Oberfläche mit fiktiven Demo-Profilen, ohne persönliche Knotendaten. Klicke auf das Bild für die volle Größe.</sub>
+- Die Komponente liest kompatible HY2-, WireGuard- und MASQUE-Knoten sowie einzelne unterstützte Xray-Ausgänge. Ist ein lokaler Port belegt, sucht sie einen freien Port.
+- Die Vorschau der Erweiterung übernimmt den Basisausgang und bietet den Download der Komponente in den Einstellungen an. Land oder Region der bestätigten Ausgangs-IP werden lokal ermittelt.
+
+[Kompatibilität](docs/OUTBOUND-ADAPTER.md) · [Knoten und Abonnements](docs/NODE-IMPORT.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dark/workspace-en.png">
+  <img src="docs/assets/workspace-en.png" alt="Profilansicht von Proxy V2Route" width="1280">
+</picture>
+
+<sub>Vorschau von 1.2.76 auf Englisch mit fiktiven Profilen.</sub> [Hell](docs/assets/workspace-en.png) · [Dunkel](docs/assets/dark/workspace-en.png)
 
 ## Funktionen
 
-- **Profile:** Knotenverbindungen, manuelle HTTP(S)/SOCKS-Proxys, automatische Regeln und PAC; mit Direktverbindung, System-Proxy oder dem laufenden v2rayN-Endpunkt.
-- **Routingregeln:** Ordne Domains, Wildcard-Domains, IP-Adressen oder IP:Port-Paare einem Knoten oder vorhandenen Profil zu; trenne mehrere Adressen in einer Zeile durch Kommas.
-- **Knoten und Abonnements:** importieren, suchen, ausblenden, gruppieren und sortieren; regelmäßige Abonnement-Aktualisierungen sind optional.
-- **Vorgeschaltete Proxys und Ketten:** Basis-, vorgeschalteter Proxy- und Kettenmodus behalten getrennte Einstellungen. Jeder bietet Latenztests für einzelne Pfadabschnitte und eine Stoppfunktion.
-- **Netzwerkdiagnose:** Knotenmessungen, Ausgangs-IP, Download/Upload, Ping, TCPing, MTR und Erreichbarkeit von Websites.
-- **Oberfläche und Umzug:** 55 Sprach-/Regionsoptionen, helle/dunkle Designs und Profilexport mit Knoten und Routen. Einige Übersetzungen der Oberfläche sind maschinell erstellt und noch nicht manuell geprüft.
+- **Profile** · Knotenverbindungen, manuelle HTTP(S)/SOCKS-Proxys, automatische Regeln und PAC. Mit Direktverbindung, System-Proxy oder dem laufenden v2rayN-Endpunkt.
+- **Routingregeln** · Ordne Domains, Wildcard-Domains, IP-Adressen oder IP:Port-Paare einem Knoten oder vorhandenen Profil zu. Trenne mehrere Adressen in einer Zeile durch Kommas.
+- **Knoten und Abonnements** · importieren, suchen, ausblenden, gruppieren und sortieren. Regelmäßige Abonnement-Aktualisierungen sind optional.
+- **Vorgeschaltete Proxys und Ketten** · Basis-, vorgeschalteter Proxy- und Kettenmodus behalten getrennte Einstellungen. Jeder bietet Latenztests für einzelne Pfadabschnitte und eine Stoppfunktion.
+- **Netzwerkdiagnose** · Knotenmessungen, Ausgangs-IP, Download/Upload, Ping, TCPing, MTR und Erreichbarkeit von Websites.
+- **Oberfläche und Umzug** · 55 Sprach-/Regionsoptionen, helle/dunkle Designs und Profilexport mit Knoten und Routen. Einige Übersetzungen der Oberfläche sind maschinell erstellt und noch nicht manuell geprüft.
 
 Direktverbindung und System-Proxy verwenden dieselben gespeicherten Regeln wie ihre Schaltflächen in der Symbolleiste. Zuerst gelten Ausnahmen, dann die erste passende Proxyregel und zuletzt die Standardroute des Profils.
 
@@ -46,6 +53,6 @@ Direktverbindung und System-Proxy verwenden dieselben gespeicherten Regeln wie i
 
 Einstellungen und Zugangsdaten der Knoten bleiben auf deinem Gerät und werden nicht an den Entwickler gesendet. Netzwerkwerkzeuge kontaktieren ihre jeweiligen Anbieter. Beim Öffnen des Popups oder IP-Bereichs und nach einem erfolgreichen Routenwechsel erfolgen begrenzte Prüfungen der Ausgangs-IP über ipify. Profilsicherungen enthalten Zugangsdaten und sind **nicht verschlüsselt**. Bewahre sie sicher auf. Testergebnisse garantieren keinen Zugriff auf Websites, Konten oder regionale Dienste.
 
-[Datenschutz](docs/PRIVACY.md) · [Browser-Berechtigungen](docs/PERMISSIONS.md) · [Probleme melden](https://github.com/VelumArc/ProxyV2Route/issues). Nenne die Version und die Schritte zur Reproduktion. Entferne Zugangsdaten und persönliche Informationen; vertrauliche Meldungen bitte an **1313333@gmail.com**.
+[Datenschutz](docs/PRIVACY.md) · [Browser-Berechtigungen](docs/PERMISSIONS.md) · [Probleme melden](https://github.com/VelumArc/ProxyV2Route/issues). Nenne die Version und die Schritte zur Reproduktion. Entferne Zugangsdaten und persönliche Informationen. Vertrauliche Meldungen bitte an **1313333@gmail.com**.
 
-Der Projektcode steht unter [GPL-3.0-or-later](LICENSE-GPL-3.0.txt). Komponenten Dritter behalten ihre Lizenzen und Urheberhinweise; siehe [SOURCES.md](SOURCES.md) und die mitgelieferten Hinweise.
+Der Projektcode steht unter [GPL-3.0-or-later](LICENSE-GPL-3.0.txt). Komponenten Dritter behalten ihre Lizenzen und Urheberhinweise. Siehe [SOURCES.md](SOURCES.md) und die mitgelieferten Hinweise.

@@ -9,8 +9,9 @@ import hashlib
 import json
 from multiprocessing.connection import Client, Listener
 import os
+from windows_state import replace_state
 from pathlib import Path
-import socket
+import local_ports
 import sqlite3
 import subprocess as S
 import sys
@@ -22,11 +23,7 @@ import discovery
 
 ROOT=Path(__file__).resolve().parent
 PRIVATE=ROOT/'private'
-# Fresh portable installations allocate every missing entrance dynamically.
-# Persisted mappings, including legacy ph/default, are never reassigned.
-PORTS={}
-NEW_PORT_START=20080
-NEW_PORT_END=65535
+# Windows selects new ports. A healthy persisted mapping is always preferred.
 PIPE=r'\\.\pipe\V2Route-'+hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]
 NO_WINDOW=0x08000000
 kernel=C.WinDLL('kernel32',use_last_error=True)
@@ -39,7 +36,7 @@ kernel.CloseHandle.argtypes=[W.HANDLE]
 def atomic_json(path,value):
     temp=path.with_suffix('.tmp')
     temp.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
-    os.replace(temp,path)
+    replace_state(temp,path)
 
 def secure_storage():
     PRIVATE.mkdir(exist_ok=True)
@@ -68,28 +65,20 @@ def _rename_dialers(value,mapping):
         for item in value:_rename_dialers(item,mapping)
 
 def allocate_ports(settings):
-    """Allocate only missing mappings; never reassign an existing binding."""
+    """Complete missing bindings without mutating the caller's snapshot."""
     result=copy.deepcopy(settings)
     ports=result.setdefault('ports',{})
-    for slot,port in PORTS.items():
-        if slot in result['buttons'] and slot not in ports:
-            if port in ports.values():raise ValueError('旧线路的固定端口已被其他绑定占用')
-            ports[slot]=port
     reserved=set(ports.values())
-    next_port=NEW_PORT_START
     for slot in result['buttons']:
-        if slot in ports:continue
-        while next_port<=NEW_PORT_END:
-            port=next_port;next_port+=1
-            if port in reserved:continue
-            try:
-                with socket.socket() as probe:
-                    probe.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
-                    probe.bind(('127.0.0.1',port))
-            except OSError:continue
-            ports[slot]=port;reserved.add(port);break
-        else:raise ValueError('没有可用的本地线路端口，请释放端口后重试')
+        if slot not in ports:
+            ports[slot]=local_ports.allocate(reserved)
+            reserved.add(ports[slot])
     return result
+
+class PortConflict(RuntimeError):
+    def __init__(self,ports):
+        super().__init__('Local listener conflict / 本地端口被占用，请稍后重试')
+        self.ports=set(ports)
 
 def build_multi(settings=None,allow_invalid=False,strict_slots=None,location=None):
     settings=routes.normalize_settings(settings or routes.load_settings())
@@ -135,7 +124,7 @@ class Controller:
     def __init__(self):
         self.lock=threading.RLock();self.child=None;self.config=None;self.config_core=None;self.slots={};self.error='';self.stopping=False
         saved=routes.load_settings()
-        self.ports={**{s:p for s,p in PORTS.items() if s in saved['buttons']},**saved.get('ports',{})}
+        self.ports=dict(saved.get('ports',{}));self.relocated={}
         self.job=kernel.CreateJobObjectW(None,None)
         limits=ExtendedLimits();limits.basic.flags=0x2000
         if not self.job or not kernel.SetInformationJobObject(self.job,9,C.byref(limits),C.sizeof(limits)):raise C.WinError(C.get_last_error())
@@ -162,7 +151,7 @@ class Controller:
                 if issue:slots[slot].update(ok=False,error=issue)
             healthy=(running or idle) and not issue and all(slots[s].get('ok',False) for s in self.ports)
             return {'ok':healthy,'running':running,'pid':self.child.pid if self.child else None,
-              'helper_pid':os.getpid(),'ports':dict(self.ports),'slots':slots,'error':issue,'idle':idle}
+              'helper_pid':os.getpid(),'ports':dict(self.ports),'relocated':dict(self.relocated) if self.ports else {},'slots':slots,'error':issue,'idle':idle}
     def combined(self):
         with self.lock:return {'ok':True,'status':self.status(),'catalog':routes.catalog(),'capabilities':{'explicitChains':True,'chainProbe':True,'bulkReleaseSlots':True}}
     def validate(self,config,core):
@@ -179,13 +168,11 @@ class Controller:
         if not kernel.AssignProcessToJobObject(self.job,W.HANDLE(int(child._handle))):
             child.terminate();child.wait(timeout=5);raise RuntimeError('无法安全管理线路核心')
         self.child=child
+        expected={item['port'] for item in config['inbounds']}
         for _ in range(60):
             if child.poll() is not None:raise RuntimeError('线路核心启动失败，请查看 private/core.log')
-            try:
-                for port in (item['port'] for item in config['inbounds']):
-                    with socket.create_connection(('127.0.0.1',port),timeout=.15):pass
-                return
-            except OSError:time.sleep(.05)
+            if expected<=local_ports.owned_listeners(child.pid) and child.poll() is None:return
+            time.sleep(.05)
         self.stop_child();raise RuntimeError('线路核心启动超时')
     def apply(self,config,slots,core=None):
         if not config['inbounds']:
@@ -194,26 +181,47 @@ class Controller:
         if self.config==config and self.config_core==core and self.status()['running']:
             self.slots=slots;self.error='';return
         self.validate(config,core)
-        occupied_by_us=set(self.ports.values()) if self.child is not None and self.child.poll() is None else set()
-        bound=[]
-        try:
-            for port in (item['port'] for item in config['inbounds']):
-                if port in occupied_by_us:continue
-                probe=socket.socket();bound.append(probe)
-                probe.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1);probe.bind(('127.0.0.1',port))
-        finally:
-            for probe in bound:probe.close()
-        old=self.config;old_slots=self.slots;old_core=self.config_core
+        running=self.child is not None and self.child.poll() is None
+        ours=set(self.ports.values()) if running else set()
+        requested={entry['port'] for entry in config['inbounds']}
+        busy=local_ports.conflicts(requested-ours)
+        if busy:raise PortConflict(busy)
+        old=self.config if running else None;old_slots=self.slots;old_core=self.config_core
         self.stop_child()
         try:self.start_child(config,core)
         except Exception:
             self.stop_child()
-            if old:
+            # The OS may grant the port to a different program between our
+            # exclusive check and Xray's bind. Retry only a confirmed conflict.
+            busy=local_ports.conflicts(requested)
+            if old and not busy.intersection(ours):
                 try:self.start_child(old,old_core)
                 except Exception:self.error='新核心和原核心均未能恢复';raise
             self.slots=old_slots
+            if busy:raise PortConflict(busy) from None
             raise
         self.config=config;self.config_core=core;self.slots=slots;self.ports={slot:state['port'] for slot,state in slots.items()};self.error=''
+    def activate(self,candidate,location,strict_slots=None):
+        """Resolve conflicts and rebuild every route guard before each attempt."""
+        ports=candidate['ports']
+        reserved=set(ports.values())
+        for attempt in range(local_ports.RETRIES):
+            config,slots=build_multi(candidate,allow_invalid=True,strict_slots=strict_slots,location=location)
+            try:
+                self.apply(config,slots,location['core_path'])
+                return
+            except PortConflict as exc:
+                if attempt+1>=local_ports.RETRIES:raise
+                for slot,port in ports.items():
+                    if port in exc.ports:
+                        ports[slot]=local_ports.allocate(reserved)
+                        reserved.add(ports[slot])
+    def save_bindings(self,previous,candidate):
+        atomic_json(routes.SETTINGS,candidate)
+        # The upgrade verifier needs evidence if an offline port was taken
+        # between installations. Never accept a browser-supplied substitute.
+        self.relocated={slot:self.relocated.get(slot,old) for slot,old in previous['ports'].items()
+            if slot in candidate['ports'] and candidate['ports'][slot]!=self.relocated.get(slot,old)}
     def release_slot(self,value):
         with self.lock:
             if not isinstance(value,dict) or set(value) not in ({'id'},{'ids'}):
@@ -227,10 +235,9 @@ class Controller:
                 'buttons':{k:v for k,v in old['buttons'].items() if k not in ids},
                 'ports':{k:v for k,v in old['ports'].items() if k not in ids}})
             location=routes.location()
-            config,slots=build_multi(candidate,allow_invalid=True,location=location)
             old_config=copy.deepcopy(self.config);old_slots=copy.deepcopy(self.slots);old_core=self.config_core;old_ports=dict(self.ports)
             try:
-                self.apply(config,slots,location['core_path']);atomic_json(routes.SETTINGS,candidate)
+                self.activate(candidate,location);self.save_bindings(old,candidate)
             except Exception:
                 if old_config:self.apply(old_config,old_slots,old_core)
                 else:self.stop_child();self.config=None;self.config_core=None;self.slots=old_slots;self.ports=old_ports
@@ -275,9 +282,10 @@ class Controller:
             try:
                 old=routes.load_settings();settings=allocate_ports(old)
                 location=routes.location()
-                config,slots=build_multi(settings,allow_invalid=True,location=location)
-                self.apply(config,slots,location['core_path'])
-                if settings!=old:atomic_json(routes.SETTINGS,settings)
+                self.activate(settings,location)
+                if settings!=old:
+                    settings['revision']+=1
+                    self.save_bindings(old,settings)
             except Exception as exc:
                 if self.config!=old_config or self.config_core!=old_core:
                     if old_config:
@@ -299,13 +307,12 @@ class Controller:
             candidate=allocate_ports(candidate)
             changed={slot for slot,item in candidate['buttons'].items() if slot not in old['buttons'] or item['route']!=old['buttons'][slot]['route'] or item.get('predecessor','inherit')!=old['buttons'][slot].get('predecessor','inherit') or item.get('chain')!=old['buttons'][slot].get('chain')}
             location=routes.location()
-            config,slots=build_multi(candidate,allow_invalid=True,strict_slots=changed,location=location)
             old_config=copy.deepcopy(self.config);old_slots=copy.deepcopy(self.slots)
             old_runtime_ports=dict(self.ports);old_core=self.config_core
             candidate['revision']+=1
             try:
-                self.apply(config,slots,location['core_path'])
-                atomic_json(routes.SETTINGS,candidate)
+                self.activate(candidate,location,changed)
+                self.save_bindings(old,candidate)
             except Exception:
                 if old_config and (self.config!=old_config or self.config_core!=old_core):self.apply(old_config,old_slots,old_core)
                 elif old_config is None:
