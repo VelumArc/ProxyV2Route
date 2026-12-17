@@ -12,9 +12,9 @@
 
 | 操作 | 说明 |
 | --- | --- |
-| · 安装扩展 | **安装浏览器扩展。** 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) 或 [Firefox 附加组件商店](https://addons.mozilla.org/firefox/addon/proxy-v2route/) 安装。 |
+| **01** · 安装扩展 | **安装浏览器扩展。** 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) 或 [Firefox 附加组件商店](https://addons.mozilla.org/firefox/addon/proxy-v2route/) 安装。 |
 | **02** · Windows 必备组件 | **[安装 Windows 组件（节点代理必备）](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Chrome 与 Firefox 共用一份。安装器自带 Python、Xray 和 MTR，无需安装 v2rayN。 |
-| · 应用情景 | **检查连接，导入并使用。** 打开扩展「设置」，点击「重新检查」。连接成功后导入自己的节点或订阅，创建情景并点击「应用情景」，再到 IP 工具确认出口。 |
+| **03** · 应用情景 | **检查连接，导入并使用。** 打开扩展「设置」，点击「重新检查」。连接成功后导入自己的节点或订阅，创建情景并点击「应用情景」，再到 IP 工具确认出口。 |
 
 **环境要求** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 

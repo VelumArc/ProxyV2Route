@@ -12,9 +12,9 @@
 
 | 步驟 | 說明 |
 | --- | --- |
-| · 安裝擴充套件 | **安裝瀏覽器擴充套件。** 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) 或 [Firefox 附加元件商店](https://addons.mozilla.org/firefox/addon/proxy-v2route/) 安裝。 |
+| **01** · 安裝擴充套件 | **安裝瀏覽器擴充套件。** 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) 或 [Firefox 附加元件商店](https://addons.mozilla.org/firefox/addon/proxy-v2route/) 安裝。 |
 | **02** · Windows 必備元件 | **[安裝 Windows 元件（節點代理必備）](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Chrome 與 Firefox 共用一份。安裝程式內含 Python、Xray 和 MTR，無須安裝 v2rayN。 |
-| · 套用情境 | **檢查連線，匯入並使用。** 開啟擴充套件「設定」，點選「重新檢測」。連線成功後匯入自己的節點或訂閱，建立情境並點選「套用情境」，再到 IP 工具確認出口。 |
+| **03** · 套用情境 | **檢查連線，匯入並使用。** 開啟擴充套件「設定」，點選「重新檢查」。連線成功後匯入自己的節點或訂閱，建立情境並點選「套用情境」，再到 IP 工具確認出口。 |
 
 **環境需求** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 

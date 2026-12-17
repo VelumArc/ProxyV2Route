@@ -12,9 +12,9 @@
 
 | Step | Instructions |
 | --- | --- |
-| · Add the extension | **Install the browser extension.** Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
+| **01** · Add the extension | **Install the browser extension.** Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
 | **02** · Windows companion | **[Install the Windows companion for node routes](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** One installation serves Chrome and Firefox. It includes Python, Xray and MTR. v2rayN is optional. |
-| · Apply a profile | **Check the connection, import and connect.** Open extension **Settings** and click **Check again**. Once connected, import your own nodes or subscriptions, create a profile and click **Apply profile**, then check the exit IP in IP Tools. |
+| **03** · Apply a profile | **Check the connection, import and connect.** Open extension **Settings** and click **Check again**. Once connected, import your own nodes or subscriptions, create a profile and click **Apply profile**, then check the exit IP in IP Tools. |
 
 **Requirements** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 

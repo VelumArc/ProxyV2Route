@@ -12,9 +12,9 @@
 
 | Schritt | Anleitung |
 | --- | --- |
-| · Erweiterung | **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
+| **01** · Erweiterung | **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
 | **02** · Windows-Komponente | **[Windows-Komponente für Knotenverbindungen installieren](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Eine Installation für Chrome und Firefox enthält Python, Xray und MTR. v2rayN ist optional. |
-| · Profil | **Verbindung prüfen, importieren und verbinden.** Öffne die Einstellungen der Erweiterung und prüfe die Verbindung erneut. Sobald die Komponente verbunden ist, importiere deine Knoten oder Abonnements, erstelle ein Profil und wende es an. Prüfe anschließend die Ausgangs-IP in den IP-Werkzeugen. |
+| **03** · Profil | **Verbindung prüfen, importieren und verbinden.** Öffne die Einstellungen der Erweiterung und prüfe die Verbindung erneut. Sobald die Komponente verbunden ist, importiere deine Knoten oder Abonnements, erstelle ein Profil und wende es an. Prüfe anschließend die Ausgangs-IP in den IP-Werkzeugen. |
 
 **Voraussetzungen** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 

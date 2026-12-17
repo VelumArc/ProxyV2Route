@@ -12,9 +12,9 @@
 
 | Paso | Instrucciones |
 | --- | --- |
-| · Extensión | **Instala la extensión del navegador.** Descárgala desde [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) o [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
+| **01** · Extensión | **Instala la extensión del navegador.** Descárgala desde [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) o [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
 | **02** · Componente de Windows | **[Instala el componente de Windows para las rutas con nodos](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Una sola instalación sirve para Chrome y Firefox. Incluye Python, Xray y MTR. v2rayN es opcional. |
-| · Perfil | **Comprueba la conexión, importa y conecta.** Abre la configuración de la extensión y vuelve a comprobar la conexión. Una vez conectado el componente, importa tus nodos o suscripciones, crea un perfil y aplícalo. Comprueba después la IP de salida en las herramientas IP. |
+| **03** · Perfil | **Comprueba la conexión, importa y conecta.** Abre la configuración de la extensión y vuelve a comprobar la conexión. Una vez conectado el componente, importa tus nodos o suscripciones, crea un perfil y aplícalo. Comprueba después la IP de salida en las herramientas IP. |
 
 **Requisitos** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 

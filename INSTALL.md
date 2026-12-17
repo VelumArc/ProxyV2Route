@@ -96,7 +96,7 @@ If GitHub is unreachable, download on another device, check the digest and copy 
 
 **还要安装 v2rayN 或 MTR 吗？** 不需要。Windows 包已包含本地组件、Python、Xray 和网络诊断。v2rayN 仅用于可选节点来源或“跟随”模式。
 
-**“重新检测”会更新核心吗？** 不会。它检查本机组件及固定版本核心的存在和校验状态，不查询上游最新版本。“安装/修复”恢复固定核心；更新请安装新版配套包。
+**“重新检查”会更新核心吗？** 不会。它检查本机组件及固定版本核心的存在和校验状态，不查询上游最新版本。“安装／修复核心”恢复固定核心；更新请安装新版配套包。
 
 <a id="en-install"></a>
 
@@ -155,4 +155,4 @@ Switch to Direct or System before running `uninstall.cmd` to unregister the comp
 
 **Do I need v2rayN or MTR?** No. The Windows package includes the companion, Python, Xray and network diagnostics. v2rayN is only an optional node source or Follow endpoint.
 
-**Does Check again update the core?** No. It checks the local companion and the presence and checksum status of the pinned core, without querying the latest upstream release. Install/repair restores that pinned core; use a newer companion package to update.
+**Does “Check again” update the core?** No. It checks the local companion and the presence and checksum status of the pinned core, without querying the latest upstream release. Install / repair core restores that pinned core; use a newer companion package to update.

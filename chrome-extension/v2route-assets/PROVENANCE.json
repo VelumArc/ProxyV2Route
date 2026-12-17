@@ -13,7 +13,7 @@
     "license": "GPL-3.0-or-later"
   },
   "source_svg_count": 267,
-  "subset_note": "Packaged subset matches the UI country-code allowlist; unused subdivision and unknown flags are omitted. Original SVGs and MIT license are unchanged.",
+  "subset_note": "Packaged subset matches the UI country-code allowlist; unused subdivision and unknown flags are omitted. The source tree retains the original SVGs and MIT license. Browser packages omit inter-element whitespace where this reduces size without changing the artwork.",
   "excluded_source_flags": [
     "es-ct.svg",
     "es-ga.svg",
