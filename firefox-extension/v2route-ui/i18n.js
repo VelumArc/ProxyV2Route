@@ -47,7 +47,7 @@
     ipPublicSource:"Source: Ping0 public page",
     ipPublicOriginal:"Open Ping0 page ↗",
     ipPublicPartial:"Only fields provided on the public page are shown, in their original language. Classifications and shared-user estimates are from Ping0.",
-    setupTitle:'Connect Proxy V2Route',setupIntro:"Install the Windows companion to use v2rayN routes or your own imported nodes.",setupStepOne:"Extract the matching complete Windows package to a permanent folder.",setupStepTwo:"Open V2Route-Setup.exe and click Install.",setupStepThree:"Return here and check the connection. Choose the v2rayN folder if needed.",setupCheck:"Check connection",downloadCompanion:"Installation guide ↗",setupDownloadNote:"Use the matching local Windows package, or follow the guide to build it from current source.",chooseFolder:'Choose v2rayN folder…',
+    setupTitle:"Required companion for proxy nodes",setupIntro:"The companion is open source. You can review the code with AI and scan the installer with antivirus software. The Windows installer is unsigned.",setupStepOne:"Download installer",setupStepTwo:"Checksum verified. Open the downloaded installer, confirm installation and return here for an automatic connection check.",setupStepThree:"Can’t download here? Use the installer link below on another device, then copy the file to this PC and run it.",setupCheck:"Check connection",downloadCompanion:"Installation guide ↗",setupDownloadNote:"Download or verification failed. Try again or install offline using the link below.",chooseFolder:'Choose v2rayN folder…',
     rescanDone:'Local nodes rescanned',
     grouping:'Group nodes',groupByCountry:'By country',unknownCountry:'Other / Unknown',ungrouped:'Ungrouped',adjustNodeFilters:'Try another group, source or search, or show hidden nodes.',rescanLocal:'Rescan v2rayN nodes',showHidden:'Show hidden nodes',hideNode:'Hide',restoreNode:'Restore',hiddenNode:'Hidden',hideNodeHelp:'Hide only from this browser’s node library. v2rayN and existing profiles are unchanged.',
     ipContextTimeout:'Reading the current profile timed out. Try again.', ipStaleResult:'The current profile changed. This result may be outdated; check again.',
@@ -140,7 +140,7 @@
     ipPublicSource:"来源：Ping0 公开网页",
     ipPublicOriginal:"打开 Ping0 原网页 ↗",
     ipPublicPartial:"只显示公开网页实际提供的字段，保留原文。类型、风控与共用人数估算均来自 Ping0。",
-    setupTitle:'开始使用 Proxy V2Route',setupIntro:"安装 Windows 本地组件，即可使用 v2rayN 线路或自有导入节点。",setupStepOne:"将配套完整 Windows 包解压到长期保留的文件夹。",setupStepTwo:"打开 V2Route-Setup.exe，点击“安装”。",setupStepThree:"回到这里检查连接，必要时选择 v2rayN 文件夹。",setupCheck:"检查连接",downloadCompanion:"安装说明 ↗",setupDownloadNote:"使用配套的本地 Windows 包，或按说明从当前源码构建。",chooseFolder:'选择 v2rayN 文件夹…',
+    setupTitle:"节点代理必备组件",setupIntro:"组件开源，支持用 AI 审查源码，也可用安全软件扫描安装包。Windows 安装器未签名。",setupStepOne:"下载安装器",setupStepTwo:"校验通过。请打开下载的安装器，确认安装后返回此页，扩展会自动检测连接。",setupStepThree:"无法下载？可在其他设备下载下方安装器，复制到本机运行。",setupCheck:"检查连接",downloadCompanion:"安装说明 ↗",setupDownloadNote:"下载或校验未完成。请重试，或使用下方的离线安装方式。",chooseFolder:'选择 v2rayN 文件夹…',
     rescanDone:'本地节点已重新扫描',
     grouping:'节点分组',groupByCountry:'按国家分组',unknownCountry:'其他 / 未知地区',ungrouped:'未分组',adjustNodeFilters:'请调整分组、来源或搜索条件，也可显示已隐藏的节点。',rescanLocal:'重新扫描 V2rayN 节点',showHidden:'显示隐藏节点',hideNode:'隐藏',restoreNode:'恢复显示',hiddenNode:'已隐藏',hideNodeHelp:'仅在当前浏览器的节点库隐藏，不修改 v2rayN 或已有情景。',
     ipContextTimeout:'读取当前情景超时，请重试。', ipStaleResult:'当前情景已变化，结果可能已过期，请重新检测。',
@@ -194,8 +194,8 @@
   Object.assign(zh,{ipToolsBrief:'第三方检测结果仅供参考。',ipReportBrief:'结果随出口 IP 变化，仅供参考。',toolPingPe:'IP被墙检测',toolTargetIP:'目标 IP',toolOpenPingPe:'打开官网检测',toolInvalidIP:'请输入有效的 IPv4 或 IPv6 地址。',toolInvalidPort:'请输入 1–65535 的 TCP 端口。',toolExternalFailed:'无法打开网站，请重试。',ipBrowserReading:'正在通过浏览器读取 Ping0…',ipVerifyBrowser:'打开验证页面',ipQualityPrivacy:'点击后才运行工具，服务商会接收常规连接信息。网站连通测试点击开始后发送不带凭据的请求。关闭即停止本地测试；外部标签页由浏览器管理。'});
   Object.assign(en,{policyCenter:'Privacy, declaration & FAQ',policyCenterIntro:'Local data handling, test limits and common answers.',policyPrivacyTitle:'Privacy policy',policyPrivacySummary:'Profiles and credentials stay on this device. Popup checks and diagnostics contact their stated providers. No advertising or behavioral analytics.',policyDeclarationTitle:'Use and measurement statement',policyDeclarationSummary:'This extension is a local route manager, not a proxy or VPN provider. Measurements are reference samples affected by network, proxy and provider conditions.',policyFaqTitle:'FAQ',policyFaqSummary:'The Windows companion is required for local nodes and MTR. Latency can differ between browser, system and public probes. Stop a test or clear local data from Settings.',policyDetailsLink:'Read full details ↗',thirdPartyNotice:'Open-source notices ↗'});
   Object.assign(zh,{policyCenter:'隐私、声明与常见问题',policyCenterIntro:'查看本地数据处理、检测边界和常见答案。',policyPrivacyTitle:'隐私政策',policyPrivacySummary:'情景和凭据保存在本机。弹窗连接检查和诊断会访问已说明的服务商；不做广告或行为分析。',policyDeclarationTitle:'使用与检测声明',policyDeclarationSummary:'本扩展是本地线路管理器，不提供代理或 VPN 服务。检测结果是参考样本，会受网络、代理和服务商条件影响。',policyFaqTitle:'常见问题',policyFaqSummary:'本地节点和 MTR 需要 Windows 配套组件。浏览器、本机系统和公共探针的延迟可能不同。可在设置中停止检测或清理本地数据。',policyDetailsLink:'查看完整说明 ↗',thirdPartyNotice:'查看开源声明 ↗'});
-  Object.assign(en,{"columnResizeHelp": "Drag to resize; double-click to reset; use arrow keys to adjust", "columnResize": "Resize column", "typeDescription_node": "Connect through a proxy node", "typeDescription_manual": "Enter proxy settings manually", "typeDescription_auto": "Select a node using rules", "typeDescription_pac": "Route traffic using PAC rules", "appDescription": "Manage independent browser proxy routes, nodes, domain rules and connection checks. Node routes require the Windows companion.", "core_title": "Proxy core", "core_checking": "Checking the local component…", "core_ready": "Xray is ready", "core_missing": "Proxy core is missing", "core_external": "Custom core: not verified", "core_corrupt": "Xray checksum mismatch — repair required", "core_unreadable": "Core file could not be checked", "core_intro": "The complete Windows package includes Xray. v2rayN is optional.", "core_verify": "Check again", "core_install": "Install / repair core", "core_installing": "Downloading and verifying…", "core_done": "Core verified and ready", "core_help": "Repair uses a pinned official Xray release and verifies its checksum. Existing connections stay running.", "core_absent": "Install the local component once, then return here to check the core.", "core_download": "Installation guide", "core_absentHelp": "Use the matching Windows package or follow the guide to build it from source, then run setup.", "core_failed": "Core operation failed. Try again or use the complete Windows package.", "core_version": "Version"});
-  Object.assign(zh,{"columnResizeHelp": "拖动调整列宽；双击恢复默认；方向键微调", "columnResize": "调整列宽", "typeDescription_node": "按节点连接代理", "typeDescription_manual": "手动填写代理参数", "typeDescription_auto": "按规则自动选择节点", "typeDescription_pac": "使用 PAC 规则进行代理", "appDescription": "独立管理浏览器代理线路、节点、域名规则与连接检查。节点线路需要 Windows 配套组件。", "core_title": "代理核心", "core_checking": "正在检查本地组件…", "core_ready": "Xray 核心已就绪", "core_missing": "缺少代理核心", "core_external": "自定义核心未验证", "core_corrupt": "Xray 校验失败，请修复核心", "core_unreadable": "无法校验核心文件", "core_intro": "Windows 完整包已包含 Xray，无需安装 v2rayN。", "core_verify": "重新检查", "core_install": "安装／修复核心", "core_installing": "正在下载并校验…", "core_done": "核心已校验，可正常使用", "core_help": "修复使用固定版本的官方 Xray 并校验文件，当前连接保持运行。", "core_absent": "请先安装一次本地组件，再返回检查核心。", "core_download": "安装说明", "core_absentHelp": "使用配套 Windows 包，或按说明从源码构建，然后运行安装器。", "core_failed": "操作失败，可重试或使用 Windows 完整包。", "core_version": "版本"});
+  Object.assign(en,{"columnResizeHelp": "Drag to resize; double-click to reset; use arrow keys to adjust", "columnResize": "Resize column", "typeDescription_node": "Connect through a proxy node", "typeDescription_manual": "Enter proxy settings manually", "typeDescription_auto": "Select a node using rules", "typeDescription_pac": "Route traffic using PAC rules", "appDescription": "Manage independent browser proxy routes, nodes, domain rules and connection checks. Node routes require the Windows companion.", "core_title": "Proxy core", "core_checking": "Checking the local component…", "core_ready": "Xray is ready", "core_missing": "Proxy core is missing", "core_external": "Custom core: not verified", "core_corrupt": "Xray checksum mismatch — repair required", "core_unreadable": "Core file could not be checked", "core_intro": "The complete Windows package includes Xray. v2rayN is optional.", "core_verify": "Check again", "core_install": "Install / repair core", "core_installing": "Downloading and verifying…", "core_done": "Core verified and ready", "core_help": "Repair uses a pinned official Xray release and verifies its checksum. Existing connections stay running.", "core_absent": "Install the local component once, then return here to check the core.", "core_download": "Installation guide", "core_absentHelp":"Can’t download here? Use the installer link below on another device, then copy the file to this PC and run it.", "core_failed": "Core operation failed. Try again or use the complete Windows package.", "core_version": "Version"});
+  Object.assign(zh,{"columnResizeHelp": "拖动调整列宽；双击恢复默认；方向键微调", "columnResize": "调整列宽", "typeDescription_node": "按节点连接代理", "typeDescription_manual": "手动填写代理参数", "typeDescription_auto": "按规则自动选择节点", "typeDescription_pac": "使用 PAC 规则进行代理", "appDescription": "独立管理浏览器代理线路、节点、域名规则与连接检查。节点线路需要 Windows 配套组件。", "core_title": "代理核心", "core_checking": "正在检查本地组件…", "core_ready": "Xray 核心已就绪", "core_missing": "缺少代理核心", "core_external": "自定义核心未验证", "core_corrupt": "Xray 校验失败，请修复核心", "core_unreadable": "无法校验核心文件", "core_intro": "Windows 完整包已包含 Xray，无需安装 v2rayN。", "core_verify": "重新检查", "core_install": "安装／修复核心", "core_installing": "正在下载并校验…", "core_done": "核心已校验，可正常使用", "core_help": "修复使用固定版本的官方 Xray 并校验文件，当前连接保持运行。", "core_absent": "请先安装一次本地组件，再返回检查核心。", "core_download": "安装说明", "core_absentHelp":"无法下载？可在其他设备下载下方安装器，复制到本机运行。", "core_failed": "操作失败，可重试或使用 Windows 完整包。", "core_version": "版本"});
   // Stable-code localized messages (public copy, bundled at build time).
   Object.assign(en,{
   "error_ACTIVE_PROFILE_DELETE": "Switch to another profile before deleting",
@@ -299,7 +299,7 @@
   "error_NATIVE_GROUP_ID_COLLISION": "Group identifiers conflict.",
   "error_NATIVE_GROUP_ORDER": "Invalid group order.",
   "error_NATIVE_NODE_ID_COLLISION": "Node identifiers conflict.",
-  "error_NATIVE_PREDECESSOR_AMBIGUOUS": "The predecessor name is missing or duplicated. Select a specific predecessor node.",
+  "error_NATIVE_PREDECESSOR_AMBIGUOUS": "Multiple nodes have this name. Select a specific pre-proxy or use the base route.",
   "error_NATIVE_PREDECESSOR_CYCLE": "The predecessor chain contains a cycle or exceeds six nodes.",
   "error_NATIVE_PREDECESSOR_INVALID": "Select a valid predecessor proxy.",
   "error_NATIVE_PREDECESSOR_MISSING": "The selected predecessor no longer exists. Select another node.",
@@ -312,9 +312,9 @@
   "error_NATIVE_SETTINGS_REVISION": "Invalid settings revision.",
   "error_NATIVE_SUCCESSOR_UNSUPPORTED": "This group uses a successor proxy that is not supported.",
   "error_NATIVE_UNSUPPORTED_CUSTOM": "This custom outbound record format is not supported.",
-  "error_NATIVE_UNSUPPORTED_HYSTERIA2": "This Hysteria2 node record format is not supported.",
-  "error_NATIVE_UNSUPPORTED_TUIC": "This version does not integrate the sing-box core required for TUIC.",
-  "error_NATIVE_UNSUPPORTED_TYPE": "This route type is not supported.",
+  "error_NATIVE_UNSUPPORTED_HYSTERIA2": "Update the Windows companion to scan Hysteria 2 nodes, then rescan v2rayN.",
+  "error_NATIVE_UNSUPPORTED_TUIC": "The bundled core does not support TUIC. Use Follow v2rayN to use its active route.",
+  "error_NATIVE_UNSUPPORTED_TYPE": "This item cannot be selected as a standalone node.",
   "error_NATIVE_V2RAYN_PORT": "The local v2rayN port is invalid.",
   "error_NATIVE_V2RAYN_UNAVAILABLE": "v2rayN is unavailable. Select an imported node.",
   "error_NETWORK_FAILED": "The network request failed. Check the connection and try again.",
@@ -496,7 +496,7 @@
   "error_NATIVE_GROUP_ID_COLLISION": "分组标识冲突",
   "error_NATIVE_GROUP_ORDER": "分组排序格式不正确",
   "error_NATIVE_NODE_ID_COLLISION": "节点标识冲突",
-  "error_NATIVE_PREDECESSOR_AMBIGUOUS": "前置代理名称不存在或重名，请在前置设置中指定节点",
+  "error_NATIVE_PREDECESSOR_AMBIGUOUS": "分组前置节点重名。请指定前置节点，或选择基础代理。",
   "error_NATIVE_PREDECESSOR_CYCLE": "前置代理循环或超过六层",
   "error_NATIVE_PREDECESSOR_INVALID": "请选择有效前置代理",
   "error_NATIVE_PREDECESSOR_MISSING": "指定的前置代理已不存在，请重新选择",
@@ -509,9 +509,9 @@
   "error_NATIVE_SETTINGS_REVISION": "设置版本不正确",
   "error_NATIVE_SUCCESSOR_UNSUPPORTED": "此分组包含尚未支持的后置代理",
   "error_NATIVE_UNSUPPORTED_CUSTOM": "不支持此自定义出站记录格式。",
-  "error_NATIVE_UNSUPPORTED_HYSTERIA2": "不支持此 Hysteria2 节点记录格式。",
-  "error_NATIVE_UNSUPPORTED_TUIC": "当前增强版尚未接入 TUIC 所需的 sing-box 核心",
-  "error_NATIVE_UNSUPPORTED_TYPE": "当前增强版尚未适配此线路类型",
+  "error_NATIVE_UNSUPPORTED_HYSTERIA2": "请更新 Windows 配套组件，再重新扫描 v2rayN 的 HY2 节点。",
+  "error_NATIVE_UNSUPPORTED_TUIC": "随包核心不支持 TUIC。可在 v2rayN 启用此线路，再选择“跟随 v2rayN”。",
+  "error_NATIVE_UNSUPPORTED_TYPE": "此类型不能作为独立节点使用。",
   "error_NATIVE_V2RAYN_PORT": "v2rayN 本地端口无效",
   "error_NATIVE_V2RAYN_UNAVAILABLE": "未找到 v2rayN，请选择导入节点",
   "error_NETWORK_FAILED": "网络请求失败，请检查连接后重试。",

@@ -498,19 +498,19 @@
     "message": "Sehemu zilizotolewa kwenye ukurasa wa umma pekee ndizo zinazoonyeshwa, katika lugha yao asilia. Uainishaji na makadirio ya watumiaji-shirikiwa ni kutoka Ping0."
   },
   "setupTitle": {
-    "message": "Unganisha Proxy V2Route"
+    "message": "Kipengele kinachohitajika kwa nodi za proksi"
   },
   "setupIntro": {
-    "message": "Sakinisha Windows mwandani ili kutumia v2rayN njia au nodi zako mwenyewe zilizoagizwa."
+    "message": "Msimbo wa chanzo ni wazi. Unaweza kuupitia kwa AI na kuchanganua kisakinishi kwa programu ya kuzuia virusi. Kisakinishi cha Windows hakina sahihi ya dijitali."
   },
   "setupStepOne": {
-    "message": "Toa kifurushi kamili cha Windows kinacholingana hadi kwenye folda ya kudumu."
+    "message": "Pakua kisakinishi"
   },
   "setupStepTwo": {
-    "message": "Fungua V2Route-Setup.exe na ubofye Sakinisha."
+    "message": "Faili imethibitishwa. Ifungue na uthibitishe usakinishaji. Muunganisho utakaguliwa kiotomatiki utakaporudi hapa."
   },
   "setupStepThree": {
-    "message": "Rudi hapa na uangalie muunganisho. Chagua folda v2rayN ikihitajika."
+    "message": "Imeshindikana kupakua? Tumia kiungo kilicho hapa chini kwenye kifaa kingine, nakili faili kwenye Kompyuta hii kisha uiendeshe."
   },
   "setupCheck": {
     "message": "Angalia muunganisho"
@@ -519,7 +519,7 @@
     "message": "Mwongozo wa usakinishaji ↗"
   },
   "setupDownloadNote": {
-    "message": "Tumia kifurushi cha ndani cha Windows kinacholingana, au fuata mwongozo ili kukiunda kutoka kwa chanzo cha sasa."
+    "message": "Upakuaji au uthibitishaji umeshindikana. Jaribu tena au sakinisha nje ya mtandao."
   },
   "chooseFolder": {
     "message": "Chagua v2rayN folda..."
@@ -1542,7 +1542,7 @@
     "message": "Mwongozo wa usakinishaji"
   },
   "core_absentHelp": {
-    "message": "Tumia kifurushi kinacholingana Windows au fuata mwongozo ili kukiunda kutoka kwa chanzo, kisha endesha usanidi."
+    "message": "Imeshindikana kupakua? Tumia kiungo kilicho hapa chini kwenye kifaa kingine, nakili faili kwenye Kompyuta hii kisha uiendeshe."
   },
   "core_failed": {
     "message": "Operesheni kuu imeshindwa. Jaribu tena au utumie kifurushi kamili cha Windows."

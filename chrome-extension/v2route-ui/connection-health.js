@@ -5,7 +5,7 @@
   else root.V2RHealth=api;
 })(globalThis,function(){
   'use strict';
-  function create({inspect,probe,onChange,clock=()=>Date.now(),timer=setTimeout,clear=clearTimeout}){
+  function create({inspect,probe,onChange,onVerified,clock=()=>Date.now(),timer=setTimeout,clear=clearTimeout}){
     let generation=0,controller=null,closed=false,pending=false;
     let value={status:'unknown',code:'UNVERIFIED',checkedAt:null};
     const emit=next=>{value=next;if(!closed)onChange({...value});};
@@ -30,11 +30,14 @@
       try{
         const before=await boundedInspect(abort.signal);if(!live())return;
         if(before.status!=='ready'){emit({...before,checkedAt:clock()});return;}
-        await probe(abort.signal);if(!live())return;
+        const observation=await probe(abort.signal);if(!live())return;
         const after=await boundedInspect(abort.signal);if(!live())return;
         if(after.status!=='ready'){emit({...after,checkedAt:clock()});return;}
         if(before.token!==after.token||before.profile!==after.profile){emit({status:'unknown',code:'CHANGED',checkedAt:null});return;}
         emit({status:'ok',code:'OK',checkedAt:clock(),limited:after.limited,profile:after.profile});
+        // Never put the IP in status or make health depend on optional UI.
+        if(onVerified&&after.exitRevision&&before.exitRevision===after.exitRevision)
+          void Promise.resolve().then(()=>live()&&onVerified(observation,after,live)).catch(()=>{});
         // Keep the last verified observation for this popup session. Route and
         // network events invalidate it; reopening starts a fresh finite check.
       }catch(e){if(live()&&e?.code!=='CANCELLED')emit({status:'error',code:e?.code==='BACKGROUND'?'BACKGROUND':e?.code==='TIMEOUT'?'TIMEOUT':'NETWORK',checkedAt:clock()});}

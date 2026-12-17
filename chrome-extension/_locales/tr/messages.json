@@ -498,19 +498,19 @@
     "message": "Yalnızca genel sayfada sağlanan alanlar orijinal dillerinde gösterilir. Sınıflandırmalar ve paylaşılan kullanıcı tahminleri Ping0'den alınmıştır."
   },
   "setupTitle": {
-    "message": "Bağlan Proxy V2Route"
+    "message": "Proxy düğümleri için gerekli bileşen"
   },
   "setupIntro": {
-    "message": "v2rayN rotalarını veya kendi içe aktarılan düğümlerinizi kullanmak için Windows tamamlayıcısını yükleyin."
+    "message": "Kaynak kod açıktır. Kodu yapay zekâyla inceleyebilir, yükleyiciyi antivirüsle tarayabilirsiniz. Windows yükleyicisi imzasızdır."
   },
   "setupStepOne": {
-    "message": "Eşleşen tam Windows paketini kalıcı bir klasöre çıkarın."
+    "message": "Yükleyiciyi indir"
   },
   "setupStepTwo": {
-    "message": "V2Route-Setup.exe'i açın ve Yükle'ye tıklayın."
+    "message": "Sağlama toplamı doğrulandı. Dosyayı açıp kurulumu onaylayın. Geri döndüğünüzde bağlantı otomatik olarak denetlenir."
   },
   "setupStepThree": {
-    "message": "Buraya dönün ve bağlantıyı kontrol edin. Gerekirse v2rayN klasörünü seçin."
+    "message": "İndiremiyorsanız aşağıdaki bağlantıyı başka bir cihazda kullanın, dosyayı bu bilgisayara kopyalayıp çalıştırın."
   },
   "setupCheck": {
     "message": "Bağlantıyı kontrol edin"
@@ -519,7 +519,7 @@
     "message": "Kurulum kılavuzu ↗"
   },
   "setupDownloadNote": {
-    "message": "Eşleşen yerel Windows paketini kullanın veya mevcut kaynaktan oluşturmak için kılavuzu izleyin."
+    "message": "İndirme veya doğrulama başarısız. Tekrar deneyin ya da çevrimdışı kurun."
   },
   "chooseFolder": {
     "message": "v2rayN klasörünü seçin…"
@@ -1542,7 +1542,7 @@
     "message": "Kurulum kılavuzu"
   },
   "core_absentHelp": {
-    "message": "Eşleşen Windows paketini kullanın veya bu paketi kaynaktan oluşturmak için kılavuzu izleyin, ardından kurulumu çalıştırın."
+    "message": "İndiremiyorsanız aşağıdaki bağlantıyı başka bir cihazda kullanın, dosyayı bu bilgisayara kopyalayıp çalıştırın."
   },
   "core_failed": {
     "message": "Çekirdek işlemi başarısız oldu. Tekrar deneyin veya Windows paketinin tamamını kullanın."

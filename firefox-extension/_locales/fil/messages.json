@@ -498,19 +498,19 @@
     "message": "Tanging ang mga field na ibinigay sa pampublikong pahina ang ipinapakita, sa kanilang orihinal na wika. Ang mga klasipikasyon at pagtatantya ng shared-user ay mula sa Ping0."
   },
   "setupTitle": {
-    "message": "Kumonekta Proxy V2Route"
+    "message": "Kinakailangang bahagi para sa mga proxy node"
   },
   "setupIntro": {
-    "message": "I-install ang Windows kasama upang magamit ang v2rayN mga ruta o ang iyong sariling mga na-import na node."
+    "message": "Bukas ang source code. Puwedeng suriin ang code gamit ang AI at i-scan ang installer gamit ang antivirus. Walang digital na lagda ang installer para sa Windows."
   },
   "setupStepOne": {
-    "message": "I-extract ang katugmang kumpletong Windows na pakete sa isang permanenteng folder."
+    "message": "I-download ang installer"
   },
   "setupStepTwo": {
-    "message": "Buksan ang V2Route-Setup.exe at i-click ang I-install."
+    "message": "Tugma ang checksum. Buksan ang file at kumpirmahin ang pag-install. Awtomatikong susuriin ang koneksyon pagbalik mo rito."
   },
   "setupStepThree": {
-    "message": "Bumalik dito at tingnan ang koneksyon. Piliin ang v2rayN folder kung kinakailangan."
+    "message": "Kung hindi ma-download, gamitin ang link sa ibaba sa ibang device, kopyahin ang file sa PC na ito at patakbuhin ito."
   },
   "setupCheck": {
     "message": "Suriin ang koneksyon"
@@ -519,7 +519,7 @@
     "message": "Gabay sa pag-install ↗"
   },
   "setupDownloadNote": {
-    "message": "Gamitin ang tumutugmang lokal na Windows na pakete, o sundin ang gabay upang buuin ito mula sa kasalukuyang pinagmulan."
+    "message": "Hindi nagtagumpay ang pag-download o pag-verify. Subukan ulit o mag-install nang offline."
   },
   "chooseFolder": {
     "message": "Piliin ang v2rayN folder..."
@@ -1542,7 +1542,7 @@
     "message": "Gabay sa pag-install"
   },
   "core_absentHelp": {
-    "message": "Gamitin ang katugmang Windows na pakete o sundin ang gabay upang buuin ito mula sa pinagmulan, pagkatapos ay patakbuhin ang setup."
+    "message": "Kung hindi ma-download, gamitin ang link sa ibaba sa ibang device, kopyahin ang file sa PC na ito at patakbuhin ito."
   },
   "core_failed": {
     "message": "Nabigo ang pangunahing operasyon. Subukang muli o gamitin ang kumpletong Windows package."

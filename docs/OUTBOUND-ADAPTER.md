@@ -7,7 +7,8 @@
 ## Structure / 结构
 
 - `normalize_record()` produces the internal `Node`, `Transport` and `Security` models. / 将外部记录转换为内部节点、传输及安全模型。
-- Protocol compilers support VMess, VLESS, Shadowsocks, HTTP(S), SOCKS5 and Trojan v2rayN records. Independent imports additionally support Hysteria2, WireGuard and MASQUE; see NODE-IMPORT.md. / 记录转换支持 VMess、VLESS、Shadowsocks、HTTP(S)、SOCKS5、Trojan；独立导入另支持 Hysteria2、WireGuard、MASQUE，见节点导入说明。
+- Supported v2rayN records include VMess, VLESS, Shadowsocks, HTTP(S), SOCKS5, Trojan, Hysteria 2 (HY2), userspace WireGuard and MASQUE. See [node imports](NODE-IMPORT.md) for share links and standalone formats.
+- 扫描支持以上九类协议。单条节点仍需通过参数、传输与证书校验。独立导入格式见[节点导入](NODE-IMPORT.md)。
 - Transport builders support RAW/TCP, WebSocket, HTTPUpgrade, gRPC and XHTTP, with separate TLS and Reality builders. / 支持 RAW/TCP、WebSocket、HTTPUpgrade、gRPC、XHTTP，TLS 与 Reality 单独生成。
 - `routes.build_choice()` assembles supported group predecessor chains, including the XHTTP download leg. / 组装支持的分组前置链，包括 XHTTP 下载侧前置。
 
@@ -20,11 +21,16 @@ Credentials enter the private core configuration, not the browser catalog. Defau
 - Explicit `Sni` takes precedence. If absent, the saved HTTP authority is used as a TLS server-name compatibility fallback; otherwise Xray uses its endpoint-domain fallback. Node addresses are not inferred from country names. / 显式 `Sni` 优先，否则以已保存的 HTTP authority 兼容作为 TLS 服务器名，再由 Xray 使用地址域名回退；不会按国家名猜测节点地址。
 - Supported gRPC keepalive and application fields use validated numeric or boolean values, including `0` and `False`. / 支持的 gRPC 保活与应用字段验证数字、布尔类型，保留 `0` 与 `False`。
 - XHTTP `extra` supports the pinned core’s documented top-level, multiplexing and supported download TLS/Reality/socket fields. Unknown fields, custom `h2Params` and unsupported nested internals are rejected. Xray `-test` also validates generated configurations before startup. / XHTTP `extra` 支持固定核心的顶层、复用及规定的下载侧字段；未知字段、自定义 `h2Params` 和不支持的嵌套结构会报错，启动前另由 Xray 校验配置。
-- Full-node extra/final-mask/custom-certificate settings, disabled certificate verification, node-local Mux and nonzero legacy VMess AlterId are unsupported. / 不支持整节点额外配置、final-mask、自定义证书、关闭证书校验、节点 Mux 或非零旧 VMess AlterId。
+- Arbitrary extra and final-mask settings, custom certificate files, disabled certificate checks, per-node Mux and nonzero legacy VMess AlterId are unsupported. The adapter builds HY2 masks from validated fields. A legacy insecure flag is ignored only with a valid, enforced SHA-256 pin.
+- 不接受任意额外配置、任意 final-mask、自定义证书文件、跳过证书校验、节点 Mux 或非零旧 VMess AlterId。仅按已校验字段生成 HY2 混淆和端口跳跃设置。遇到旧版跳过校验标记时，仅在有合法且强制执行的 SHA-256 指纹时忽略该标记。
 - TLS `echConfigList` is preserved; `echForceQuery` is not emitted because it is absent from the pinned core schema. / 保留 TLS `echConfigList`，固定核心结构不存在的 `echForceQuery` 不输出。
-- Hysteria2/TUIC v2rayN database records are outside this adapter. Independent Hysteria2 links and core JSON use a separate importer. Unsupported nodes remain visible with an explanation. / 数据库记录适配器未覆盖 Hysteria2/TUIC；独立 Hysteria2 链接及核心 JSON 使用单独导入流程；不支持的节点仍显示原因。
+- Unresolved predecessors are separate from unsupported nodes. Repair the group reference, select a predecessor or explicitly disable inheritance for that profile. A chain has to support every hop. The adapter never chooses between duplicate names or switches protocols silently.
+- 分组前置缺失或重名时，可修正引用、指定前置，或在确认路径后为当前情景取消前置。链式代理要求每一跳都兼容。不会按重名猜测节点，也不会静默改协议。
+- TUIC and policy groups are not standalone Xray nodes here. Use Follow only when v2rayN already runs the intended path. / TUIC、策略组等无法作为当前核心的独立节点使用，可在 v2rayN 运行目标线路后选择「跟随」。
 
 ## References and provenance / 参考与来源
+
+- [Hysteria 2](https://xtls.github.io/config/outbounds/hysteria.html), [FinalMask](https://xtls.github.io/config/transports/finalmask.html), [URI scheme](https://v2.hysteria.network/docs/developers/URI-Scheme/), [Mihomo HY2](https://wiki.metacubex.one/config/proxies/hysteria2/).
 
 An earlier translator referenced v2rayN 7.25.6 `V2rayOutboundService.cs`. Current dependency and source notices are in [SOURCES.md](https://github.com/VelumArc/ProxyV2Route/blob/main/SOURCES.md).
 

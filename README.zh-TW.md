@@ -9,17 +9,19 @@
 
 ---
 
-**已發布版本：**Chrome 擴充套件 1.2.74 · Firefox 擴充套件 1.2.74 · Windows 配套元件 1.2.74
+**商店擴充套件 1.2.75** · Chrome / Firefox　 **Windows 元件及本機測試版 1.2.76**
+
+新版元件支援掃描 v2rayN 的 HY2、WireGuard 和 MASQUE 節點。擴充套件測試版可顯示出口國旗，首次設定前置或鏈式代理時會沿用基礎代理的出口。
 
 **環境需求：**Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 
 ## 三步開始使用
 
 1. **安裝瀏覽器擴充套件。** 從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm)或 [Firefox 附加元件商店](https://addons.mozilla.org/firefox/addon/proxy-v2route/)安裝。
-2. **[安裝 Windows 配套元件——使用節點路線必需](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)。** 安裝程式已包含 Python、Xray 與 MTR 診斷，不必另裝；v2rayN 僅是選用的節點來源或「跟隨」入口。
+2. **[安裝 Windows 元件（節點代理必備）](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)**　Chrome 與 Firefox 共用一份。安裝程式內含 Python、Xray 和 MTR，無須安裝 v2rayN。
 3. **檢查連線，匯入並使用。** 開啟擴充套件「設定」，點選「重新檢測」；連線成功後匯入自己的節點或訂閱，建立情境並點選「套用情境」，再到 IP 工具確認出口。
 
-> Windows 安裝程式目前未經程式碼簽章。本專案不提供代理伺服器或訂閱。[完整套件與原始碼](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.74)
+> Windows 安裝程式目前未經程式碼簽章。本專案不提供代理伺服器或訂閱。[完整套件與原始碼](https://github.com/VelumArc/ProxyV2Route/releases/latest)
 
 [![Proxy V2Route 情境工作區](docs/assets/workspace-zh.png)](docs/assets/workspace-zh.png)
 

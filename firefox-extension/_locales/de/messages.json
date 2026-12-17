@@ -498,19 +498,19 @@
     "message": "Es werden nur die auf der öffentlichen Seite bereitgestellten Felder in ihrer Originalsprache angezeigt. Klassifizierungen und gemeinsame Benutzerschätzungen stammen aus Ping0."
   },
   "setupTitle": {
-    "message": "Verbinden Proxy V2Route"
+    "message": "Erforderliche Komponente für Proxy-Knoten"
   },
   "setupIntro": {
-    "message": "Installieren Sie den Begleiter Windows, um v2rayN Routen oder Ihre eigenen importierten Knoten zu verwenden."
+    "message": "Der Quellcode ist offen. Sie können ihn mit KI prüfen und die Installationsdatei mit einem Virenscanner untersuchen. Das Windows-Installationsprogramm ist nicht signiert."
   },
   "setupStepOne": {
-    "message": "Extrahieren Sie das passende vollständige Paket Windows in einen permanenten Ordner."
+    "message": "Installationsdatei herunterladen"
   },
   "setupStepTwo": {
-    "message": "Öffnen Sie V2Route-Setup.exe und klicken Sie auf „Installieren“."
+    "message": "Prüfsumme bestätigt. Öffnen Sie die Datei und bestätigen Sie die Installation. Bei Ihrer Rückkehr wird die Verbindung automatisch geprüft."
   },
   "setupStepThree": {
-    "message": "Kehren Sie hierher zurück und überprüfen Sie die Verbindung. Wählen Sie bei Bedarf den Ordner v2rayN."
+    "message": "Kein Download möglich? Laden Sie die Datei über den Link unten auf einem anderen Gerät herunter und führen Sie die Kopie auf diesem PC aus."
   },
   "setupCheck": {
     "message": "Verbindung prüfen"
@@ -519,7 +519,7 @@
     "message": "Installationsanleitung ↗"
   },
   "setupDownloadNote": {
-    "message": "Verwenden Sie das passende lokale Paket Windows oder folgen Sie der Anleitung, um es aus der aktuellen Quelle zu erstellen."
+    "message": "Download oder Prüfung fehlgeschlagen. Versuchen Sie es erneut oder installieren Sie die Komponente offline."
   },
   "chooseFolder": {
     "message": "Wählen Sie den Ordner v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Installationsanleitung"
   },
   "core_absentHelp": {
-    "message": "Verwenden Sie das passende Paket Windows oder folgen Sie der Anleitung, um es aus dem Quellcode zu erstellen, und führen Sie dann das Setup aus."
+    "message": "Kein Download möglich? Laden Sie die Datei über den Link unten auf einem anderen Gerät herunter und führen Sie die Kopie auf diesem PC aus."
   },
   "core_failed": {
     "message": "Der Kernvorgang ist fehlgeschlagen. Versuchen Sie es erneut oder verwenden Sie das Komplettpaket Windows."
@@ -1854,7 +1854,7 @@
     "message": "Knotenkennungen stehen im Konflikt."
   },
   "error_NATIVE_PREDECESSOR_AMBIGUOUS": {
-    "message": "Der Name des vorgeschalteten Proxys fehlt oder ist mehrfach vorhanden. Wählen Sie einen bestimmten vorgeschalteten Knoten."
+    "message": "Mehrere Knoten haben denselben Namen. Wählen Sie einen konkreten vorgeschalteten Proxy oder die Basisroute."
   },
   "error_NATIVE_PREDECESSOR_CYCLE": {
     "message": "Die Kette vorgeschalteter Proxys enthält einen Zyklus oder mehr als sechs Knoten."
@@ -1893,13 +1893,13 @@
     "message": "Dieses Datensatzformat für einen benutzerdefinierten Ausgang wird nicht unterstützt."
   },
   "error_NATIVE_UNSUPPORTED_HYSTERIA2": {
-    "message": "Dieses Datensatzformat für einen Hysteria2-Knoten wird nicht unterstützt."
+    "message": "Aktualisieren Sie die Windows-Komponente und suchen Sie erneut nach Hysteria-2-Knoten in v2rayN."
   },
   "error_NATIVE_UNSUPPORTED_TUIC": {
-    "message": "Diese Version integriert nicht den für TUIC erforderlichen sing-box-Kern."
+    "message": "Der enthaltene Kern unterstützt kein TUIC. Aktivieren Sie die Route in v2rayN und wählen Sie „v2rayN folgen“."
   },
   "error_NATIVE_UNSUPPORTED_TYPE": {
-    "message": "Dieser Routentyp wird nicht unterstützt."
+    "message": "Dieser Eintrag ist kein eigenständig nutzbarer Knoten."
   },
   "error_NATIVE_V2RAYN_PORT": {
     "message": "Der lokale v2rayN-Port ist ungültig."

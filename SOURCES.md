@@ -89,6 +89,18 @@ python prepare_source_bundle.py
 python pack_portable.py --output V2Route-local.zip --store-dir browser-packages
 ```
 
+## IP country data / 国家与地区数据
+
+[DB-IP Country Lite, December 2026](https://db-ip.com/db/download/ip-to-country-lite) © DB-IP.com · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Windows companion includes a compressed columnar conversion by Proxy V2Route. The extension queries it locally. / 由 Proxy V2Route 将地址段转换为压缩列式表，随 Windows 组件提供，在扩展本地查询。
+
+[Original compressed CSV](https://download.db-ip.com/free/dbip-country-lite-2026-12.csv.gz) · SHA-256 of the decompressed CSV / 解压后校验值 `e6737dffa9fa0b5586ae25ccfebfd8fcc3d81bcc85e842735d414495a1c50fa0`.
+
+The two tables under `assets/` are ready to package. To compare them with the source CSV, run the following command. Omit `--check` to rebuild both. / 源码已包括可直接打包的地址表。运行下方命令核对原始数据，去掉 `--check` 可重新生成两份表。
+
+```powershell
+python build_country.py dbip-country-lite-2026-12.csv.gz --check
+```
+
 ## 互操作参考 / Interoperability reference
 
 v2rayN 是可选节点来源。适配器开发参考了 v2rayN **7.25.6** 的 `V2rayOutboundService.cs`。

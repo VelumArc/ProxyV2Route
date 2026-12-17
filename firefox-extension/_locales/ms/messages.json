@@ -498,19 +498,19 @@
     "message": "Hanya medan yang disediakan pada halaman awam ditunjukkan, dalam bahasa asalnya. Klasifikasi dan anggaran pengguna dikongsi adalah daripada Ping0."
   },
   "setupTitle": {
-    "message": "Sambung Proxy V2Route"
+    "message": "Komponen wajib untuk nod proksi"
   },
   "setupIntro": {
-    "message": "Pasang pasangan Windows untuk menggunakan laluan v2rayN atau nod import anda sendiri."
+    "message": "Kod sumber terbuka. Anda boleh menyemak kod dengan AI dan mengimbas pemasang dengan antivirus. Pemasang Windows tidak ditandatangani secara digital."
   },
   "setupStepOne": {
-    "message": "Ekstrak pakej lengkap Windows padanan ke folder kekal."
+    "message": "Muat turun pemasang"
   },
   "setupStepTwo": {
-    "message": "Buka V2Route-Setup.exe dan klik Pasang."
+    "message": "Hasil tambah semak sepadan. Buka fail dan sahkan pemasangan. Sambungan akan diperiksa secara automatik apabila anda kembali."
   },
   "setupStepThree": {
-    "message": "Kembali ke sini dan semak sambungan. Pilih folder v2rayN jika perlu."
+    "message": "Jika muat turun gagal, gunakan pautan di bawah pada peranti lain, salin fail ke PC ini dan jalankannya."
   },
   "setupCheck": {
     "message": "Semak sambungan"
@@ -519,7 +519,7 @@
     "message": "Panduan pemasangan ↗"
   },
   "setupDownloadNote": {
-    "message": "Gunakan pakej Windows tempatan yang sepadan, atau ikut panduan untuk membinanya daripada sumber semasa."
+    "message": "Muat turun atau pengesahan gagal. Cuba lagi atau pasang di luar talian."
   },
   "chooseFolder": {
     "message": "Pilih folder v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Panduan pemasangan"
   },
   "core_absentHelp": {
-    "message": "Gunakan pakej Windows yang sepadan atau ikut panduan untuk membinanya daripada sumber, kemudian jalankan persediaan."
+    "message": "Jika muat turun gagal, gunakan pautan di bawah pada peranti lain, salin fail ke PC ini dan jalankannya."
   },
   "core_failed": {
     "message": "Operasi teras gagal. Cuba lagi atau gunakan pakej Windows yang lengkap."

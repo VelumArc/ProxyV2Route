@@ -498,19 +498,19 @@
     "message": "只顯示公開網頁實際提供的欄位，保留原文。類型、風控與共用人數估算均來自 Ping0。"
   },
   "setupTitle": {
-    "message": "開始使用 Proxy V2Route"
+    "message": "節點代理必備元件"
   },
   "setupIntro": {
-    "message": "安裝 Windows 本地元件，即可使用 v2rayN 線路或自有匯入節點。"
+    "message": "元件開放原始碼，可用 AI 審查程式碼，也可用防毒軟體掃描安裝檔。Windows 安裝程式未簽署。"
   },
   "setupStepOne": {
-    "message": "將配套完整 Windows 包解壓到長期保留的資料夾。"
+    "message": "下載安裝程式"
   },
   "setupStepTwo": {
-    "message": "開啟 V2Route-Setup.exe，點擊「安裝」。"
+    "message": "驗證通過。請開啟下載的安裝程式，確認安裝後回到此頁，擴充套件會自動偵測連線。"
   },
   "setupStepThree": {
-    "message": "回到這裡檢查連接，必要時選擇 v2rayN 資料夾。"
+    "message": "無法下載？可用其他裝置下載下方安裝程式，複製到這台電腦執行。"
   },
   "setupCheck": {
     "message": "檢查連接"
@@ -519,7 +519,7 @@
     "message": "安裝說明 ↗"
   },
   "setupDownloadNote": {
-    "message": "使用配套的本地 Windows 包，或按說明從目前原始碼建置。"
+    "message": "下載或驗證未完成。請重試或使用下方的離線安裝方式。"
   },
   "chooseFolder": {
     "message": "選擇 v2rayN 資料夾…"
@@ -1542,7 +1542,7 @@
     "message": "安裝說明"
   },
   "core_absentHelp": {
-    "message": "使用配套 Windows 套件，或依說明從原始碼建置，然後執行安裝程式。"
+    "message": "無法下載？可用其他裝置下載下方安裝程式，複製到這台電腦執行。"
   },
   "core_failed": {
     "message": "操作失敗，可重試或使用 Windows 完整套件。"
@@ -1854,7 +1854,7 @@
     "message": "節點識別碼衝突"
   },
   "error_NATIVE_PREDECESSOR_AMBIGUOUS": {
-    "message": "前置代理名稱不存在或重名，請在前置設定中指定節點"
+    "message": "群組前置節點重名。請指定前置節點，或選擇基礎代理。"
   },
   "error_NATIVE_PREDECESSOR_CYCLE": {
     "message": "前置代理循環或超過六層"
@@ -1893,13 +1893,13 @@
     "message": "不支援此自訂出站記錄格式。"
   },
   "error_NATIVE_UNSUPPORTED_HYSTERIA2": {
-    "message": "不支援此 Hysteria2 節點記錄格式。"
+    "message": "請更新 Windows 配套元件，再重新掃描 v2rayN 的 HY2 節點。"
   },
   "error_NATIVE_UNSUPPORTED_TUIC": {
-    "message": "此版本尚未整合 TUIC 所需的 sing-box 核心。"
+    "message": "隨附核心不支援 TUIC。可在 v2rayN 啟用此線路，再選擇「跟隨 v2rayN」。"
   },
   "error_NATIVE_UNSUPPORTED_TYPE": {
-    "message": "尚未支援此線路類型。"
+    "message": "此類型無法作為獨立節點使用。"
   },
   "error_NATIVE_V2RAYN_PORT": {
     "message": "v2rayN 的本地連接埠無效。"

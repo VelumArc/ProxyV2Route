@@ -498,19 +498,19 @@
     "message": "Endast fält på den offentliga sidan visas på originalspråket. Klassificeringar och uppskattningar av delade användare är från Ping0."
   },
   "setupTitle": {
-    "message": "Anslut Proxy V2Route"
+    "message": "Nödvändig komponent för proxynoder"
   },
   "setupIntro": {
-    "message": "Installera Windows-kompanjonen för att använda v2rayN-rutter eller dina egna importerade noder."
+    "message": "Källkoden är öppen. Du kan granska den med AI och skanna installationsfilen med antivirusprogram. Installationsfilen för Windows är inte signerad."
   },
   "setupStepOne": {
-    "message": "Extrahera det matchande kompletta Windows-paketet till en permanent mapp."
+    "message": "Hämta installationsfilen"
   },
   "setupStepTwo": {
-    "message": "Öppna V2Route-Setup.exe och klicka på Installera."
+    "message": "Kontrollsumman stämmer. Öppna filen och godkänn installationen. Anslutningen kontrolleras automatiskt när du kommer tillbaka."
   },
   "setupStepThree": {
-    "message": "Gå tillbaka hit och kontrollera anslutningen. Välj mappen v2rayN om det behövs."
+    "message": "Kan du inte hämta filen? Använd länken nedan på en annan enhet, kopiera filen till den här datorn och kör den."
   },
   "setupCheck": {
     "message": "Kontrollera anslutningen"
@@ -519,7 +519,7 @@
     "message": "Installationsguide ↗"
   },
   "setupDownloadNote": {
-    "message": "Använd det matchande lokala Windows-paketet, eller följ guiden för att bygga det från aktuell källa."
+    "message": "Hämtningen eller kontrollen misslyckades. Försök igen eller installera offline."
   },
   "chooseFolder": {
     "message": "Välj mappen v2rayN..."
@@ -1542,7 +1542,7 @@
     "message": "Installationsguide"
   },
   "core_absentHelp": {
-    "message": "Använd det matchande Windows-paketet eller följ guiden för att bygga det från källan, kör sedan installationen."
+    "message": "Kan du inte hämta filen? Använd länken nedan på en annan enhet, kopiera filen till den här datorn och kör den."
   },
   "core_failed": {
     "message": "Kärnoperationen misslyckades. Försök igen eller använd hela Windows-paketet."

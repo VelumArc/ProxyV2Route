@@ -498,19 +498,19 @@
     "message": "Apenas os campos fornecidos na página pública são apresentados, no seu idioma original. As classificações e estimativas partilhadas dos utilizadores são de Ping0."
   },
   "setupTitle": {
-    "message": "Ligar Proxy V2Route"
+    "message": "Componente necessário para nós de proxy"
   },
   "setupIntro": {
-    "message": "Instale o add-on Windows para utilizar as rotas v2rayN ou os seus próprios nós importados."
+    "message": "O código é aberto. Pode revê-lo com IA e analisar o instalador com um antivírus. O instalador do Windows não tem assinatura digital."
   },
   "setupStepOne": {
-    "message": "Extraia o pacote Windows completo correspondente para uma pasta permanente."
+    "message": "Transferir instalador"
   },
   "setupStepTwo": {
-    "message": "Abra V2Route-Setup.exe e clique em Instalar."
+    "message": "Integridade verificada. Abra o ficheiro e confirme a instalação. A ligação será verificada automaticamente quando regressar."
   },
   "setupStepThree": {
-    "message": "Volte aqui e verifique a ligação. Escolha a pasta v2rayN, se necessário."
+    "message": "Se não conseguir transferir o ficheiro, use a ligação abaixo noutro dispositivo, copie-o para este PC e execute-o."
   },
   "setupCheck": {
     "message": "Verifique a ligação"
@@ -519,7 +519,7 @@
     "message": "Guia de instalação ↗"
   },
   "setupDownloadNote": {
-    "message": "Utilize o pacote local Windows correspondente ou siga o guia para o construir a partir da fonte atual."
+    "message": "A transferência ou a verificação falhou. Tente novamente ou instale sem ligação à Internet."
   },
   "chooseFolder": {
     "message": "Escolha a pasta v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Guia de instalação"
   },
   "core_absentHelp": {
-    "message": "Utilize o pacote Windows correspondente ou siga o guia para o compilar a partir do código-fonte e execute a instalação."
+    "message": "Se não conseguir transferir o ficheiro, use a ligação abaixo noutro dispositivo, copie-o para este PC e execute-o."
   },
   "core_failed": {
     "message": "Falha na operação principal. Tente novamente ou utilize o pacote Windows completo."

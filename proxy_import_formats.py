@@ -217,6 +217,49 @@ def normalize_socks_uri(link):
     return link
 
 
+def hysteria_uri(u,address,options,label):
+    from outbound_adapter import certificate_pin, hysteria_mask
+    api().unknown_fields(options,{'sni','peer','insecure','allowInsecure','obfs','obfs-password',
+        'pinSHA256','alpn','mport','up','down','hopInterval','minPacketSize','maxPacketSize','ech'})
+    secret=credential(u.username+(':'+u.password if u.password is not None else '')) if u.username else ''
+    if not secret:fail('Hysteria 2 authentication is required','缺少 Hysteria 2 认证信息')
+    # URL.port rejects standard HY2 multi-port authorities. Inspect only the
+    # endpoint after userinfo, preserving bracketed IPv6 and escaped credentials.
+    endpoint=u.netloc.rsplit('@',1)[-1]
+    raw_port=endpoint.split(']',1)[-1].partition(':')[2]
+    multi=',' in raw_port or '-' in raw_port
+    if multi and 'mport' in options:fail('Duplicate port list','重复指定端口列表')
+    port=api().integer(re.split('[,-]',raw_port)[0] if raw_port else '443','port',1,65535)
+    pin=certificate_pin(options.get('pinSHA256'))
+    if pin:
+        for name in ('insecure','allowInsecure'):
+            if options.get(name) in ('true','True','1'):options.pop(name)
+    stream={'network':'hysteria',**tls(options,True),'hysteriaSettings':{'version':2,'auth':secret}}
+    if pin:stream['tlsSettings']['pinnedPeerCertSha256']=pin
+    if options.get('ech'):stream['tlsSettings']['echConfigList']=options['ech']
+    obfs=options.get('obfs')
+    if obfs not in (None,'','salamander','gecko') or bool(obfs)!=bool(options.get('obfs-password')):
+        fail('Invalid Hysteria obfuscation','Hysteria 混淆参数无效')
+    if obfs!='gecko' and ('minPacketSize' in options or 'maxPacketSize' in options):
+        fail('Packet sizes require Gecko','分片大小仅适用于 Gecko')
+    args={target:options[key] for key,target in (
+        ('up','UpMbps'),('down','DownMbps'),('mport','Ports'),('hopInterval','HopInterval'),
+        ('obfs-password','SalamanderPass')) if key in options}
+    if multi:args['Ports']=raw_port
+    if 'HopInterval' in args and not args.get('Ports'):
+        fail('A hop interval requires multiple ports','指定跳跃间隔需要提供端口列表')
+    if obfs=='gecko':
+        args.update(GeckoMinPacketSize=options.get('minPacketSize','512'),
+                    GeckoMaxPacketSize=options.get('maxPacketSize','1200'))
+    if args:
+        mask=hysteria_mask(args)
+        # Avoid changing saved node IDs for existing simple Salamander links.
+        if 'up' not in options and 'down' not in options and not args.get('Ports'):
+            mask.pop('quicParams')
+        stream['finalmask']=mask
+    return record({'protocol':'hysteria','settings':{'address':address,'port':port,'version':2},'streamSettings':stream},label)
+
+
 def parse_uri(link):
     # Scheme-less vendor account lines have a documented HTTP default.
     if '://' not in link:
@@ -234,10 +277,11 @@ def parse_uri(link):
     link=normalize_socks_uri(link)
     try:
         u=urlsplit(link);address=api().host(u.hostname)
-        port=api().integer(u.port if u.port is not None else (80 if scheme=='http' else 443 if scheme in ('https','trojan','hysteria2','hy2') else 0),'port',1,65535)
         options=pairs(u.query);label=unquote(u.fragment)
-        username,password=credential(u.username),credential(u.password)
         if u.path not in ('','/'):fail('Use a query parameter for transport paths','传输路径请放在链接参数中')
+        if scheme in ('hysteria2','hy2'):return hysteria_uri(u,address,options,label)
+        port=api().integer(u.port if u.port is not None else (80 if scheme=='http' else 443 if scheme in ('https','trojan') else 0),'port',1,65535)
+        username,password=credential(u.username),credential(u.password)
         if scheme in ('http','https','socks','socks5','socks5h'):
             api().unknown_fields(options,{'sni','peer','alpn','fp','security','insecure','allowInsecure'})
             if bool(username)!=bool(password):fail('Both username and password are required','账号和密码须同时填写')
@@ -250,19 +294,6 @@ def parse_uri(link):
             secret=credential((u.username or '')+(':'+u.password if u.password is not None else ''))
             if not secret:fail('Trojan password is required','缺少 Trojan 密码')
             return record({'protocol':'trojan','settings':{'address':address,'port':port,'password':secret},'streamSettings':transport(options,True)},label)
-        if scheme in ('hysteria2','hy2'):
-            api().unknown_fields(options,{'sni','peer','insecure','allowInsecure','obfs','obfs-password','pinSHA256','alpn','mport','up','down'})
-            secret=credential(u.username+(':'+u.password if u.password is not None else '')) if u.username else ''
-            stream={'network':'hysteria',**tls(options,True),'hysteriaSettings':{'version':2,'auth':secret}}
-            if options.get('pinSHA256'):stream['tlsSettings']['pinnedPeerCertSha256']=options['pinSHA256']
-            if options.get('obfs-password') and not options.get('obfs'):
-                fail('Obfuscation password requires an obfuscation method','混淆密码需要同时设置混淆方法')
-            if options.get('obfs'):
-                if options['obfs']!='salamander' or not options.get('obfs-password'):fail('Invalid Hysteria obfuscation','Hysteria 混淆参数无效')
-                stream['finalmask']={'udp':[{'type':'salamander','settings':{'password':options['obfs-password']}}]}
-            if options.get('mport') or options.get('up') or options.get('down'):
-                fail('Use Xray JSON for Hysteria port hopping or bandwidth settings','Hysteria 端口跳跃或带宽参数请使用 Xray JSON')
-            return record({'protocol':'hysteria','settings':{'address':address,'port':port,'version':2},'streamSettings':stream},label)
         if scheme in ('wireguard','wg'):
             api().unknown_fields(options,{'publickey','publicKey','presharedkey','preSharedKey','address','mtu','reserved','keepalive','allowedIPs'})
             peer={'publicKey':options.get('publickey') or options.get('publicKey',''),'endpoint':('['+address+']' if ':' in address else address)+':'+str(port)}
@@ -298,6 +329,40 @@ def parse_ss(link):
         'port':api().integer(u.port,'port',1,65535),'method':method,'password':password}},unquote(fragment))
 
 
+def hysteria_object(value, address, port, name):
+    """Normalize Clash HY2 records through the same path as share links."""
+    from urllib.parse import quote, urlencode
+    names={'sni':'sni','obfs':'obfs','obfs-password':'obfs-password','fingerprint':'pinSHA256',
+           'ports':'mport','hop-interval':'hopInterval','obfs-min-packet-size':'minPacketSize',
+           'obfs-max-packet-size':'maxPacketSize'}
+    api().unknown_fields(value,{'name','remarks','type','protocol','scheme','server','host','address',
+        'port','server_port','password','udp','alpn','skip-cert-verify','up','down',*names})
+    if value.get('skip-cert-verify'):
+        fail('Certificate verification must remain enabled','必须保留证书验证')
+    options={}
+    for key,target in names.items():
+        v=value.get(key)
+        if v in (None,''):continue
+        if key in ('ports','hop-interval','obfs-min-packet-size','obfs-max-packet-size') and type(v) is int:
+            v=str(v)
+        options[target]=api().text(v,key)
+    if value.get('alpn'):
+        alpn=value['alpn']
+        if not isinstance(alpn,list):fail('Invalid ALPN','ALPN 参数无效')
+        options['alpn']=','.join(api().text(v,'alpn') for v in alpn)
+    for field in ('up','down'):
+        if field not in value:continue
+        rate=re.fullmatch(r'([0-9]+)(?:\s*Mbps)?',str(value[field]).strip())
+        if not rate:fail('Use whole Mbps for Hysteria bandwidth','Hysteria 带宽请使用整数 Mbps')
+        options[field]=rate[1]
+    host=api().host(address)
+    if ':' in host:host='['+host+']'
+    secret=quote(api().text(value.get('password'),'password',8192),safe='')
+    port=api().integer(port,'port',1,65535)
+    label=api().text(name or str(value.get('type') or 'HY2').upper()+' proxy','name',200)
+    return parse_uri(f'hy2://{secret}@{host}:{port}?'+urlencode(options)+'#'+quote(label,safe=''))
+
+
 def parse_object(value):
     if not isinstance(value,dict):fail('Expected a proxy object','请提供代理对象')
     if 'protocol' in value and 'settings' in value:
@@ -308,6 +373,8 @@ def parse_object(value):
     address=value.get('server') or value.get('host') or value.get('address')
     port=value.get('port') or value.get('server_port')
     name=value.get('name') or value.get('remarks','')
+    if kind=='hysteria2':
+        return hysteria_object(value,address,port,name)
     if kind in ('http','https','socks5'):
         api().unknown_fields(value,{'type','protocol','scheme','server','host','address','port','server_port','username','password','user','pass','name','remarks','tls','sni','udp','skip-cert-verify'})
         from urllib.parse import quote,urlencode

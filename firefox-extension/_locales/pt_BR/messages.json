@@ -498,19 +498,19 @@
     "message": "Somente os campos fornecidos na página pública são mostrados, em seu idioma original. As classificações e estimativas de usuários compartilhados são de Ping0."
   },
   "setupTitle": {
-    "message": "Conectar Proxy V2Route"
+    "message": "Componente necessário para nós de proxy"
   },
   "setupIntro": {
-    "message": "Instale o complemento Windows para usar rotas v2rayN ou seus próprios nós importados."
+    "message": "O código é aberto. Você pode revisá-lo com IA e verificar o instalador com um antivírus. O instalador do Windows não tem assinatura digital."
   },
   "setupStepOne": {
-    "message": "Extraia o pacote Windows completo correspondente para uma pasta permanente."
+    "message": "Baixar instalador"
   },
   "setupStepTwo": {
-    "message": "Abra V2Route-Setup.exe e clique em Instalar."
+    "message": "Integridade verificada. Abra o arquivo e confirme a instalação. A conexão será verificada automaticamente quando você voltar."
   },
   "setupStepThree": {
-    "message": "Volte aqui e verifique a conexão. Escolha a pasta v2rayN, se necessário."
+    "message": "Não consegue baixar? Use o link abaixo em outro dispositivo, copie o arquivo para este PC e execute-o."
   },
   "setupCheck": {
     "message": "Verifique a conexão"
@@ -519,7 +519,7 @@
     "message": "Guia de instalação ↗"
   },
   "setupDownloadNote": {
-    "message": "Use o pacote local Windows correspondente ou siga o guia para construí-lo a partir da fonte atual."
+    "message": "Falha no download ou na verificação. Tente de novo ou instale offline."
   },
   "chooseFolder": {
     "message": "Escolha a pasta v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Guia de instalação"
   },
   "core_absentHelp": {
-    "message": "Use o pacote Windows correspondente ou siga o guia para compilá-lo a partir do código-fonte e execute a instalação."
+    "message": "Não consegue baixar? Use o link abaixo em outro dispositivo, copie o arquivo para este PC e execute-o."
   },
   "core_failed": {
     "message": "Falha na operação principal. Tente novamente ou use o pacote Windows completo."

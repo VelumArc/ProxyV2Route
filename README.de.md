@@ -9,17 +9,19 @@
 
 ---
 
-**Veröffentlichte Versionen:** Chrome-Erweiterung 1.2.74 · Firefox-Erweiterung 1.2.74 · Windows-Komponente 1.2.74
+**Erweiterungen in den Stores 1.2.75** · Chrome / Firefox　 **Windows-Komponente und lokale Testversionen 1.2.76**
+
+Die neue Komponente liest unterstützte HY2-, WireGuard- und MASQUE-Knoten aus v2rayN. Die Testversion der Erweiterung zeigt das Ausgangsland und übernimmt den Basisknoten als Ausgang für eine neue Proxy-Kette.
 
 **Voraussetzungen:** Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 
 ## In drei Schritten starten
 
 1. **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/).
-2. **[Windows-Begleitkomponente installieren — für Knotenverbindungen erforderlich](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion).** Python, Xray und MTR-Diagnose sind enthalten; eine separate Installation ist nicht nötig. v2rayN dient nur optional als Knotenquelle oder laufender Endpunkt.
+2. **[Windows-Komponente für Knotenverbindungen installieren](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)**　Eine Installation für Chrome und Firefox enthält Python, Xray und MTR. v2rayN ist optional.
 3. **Verbindung prüfen, importieren und verbinden.** Öffne die Einstellungen der Erweiterung und prüfe die Verbindung erneut. Sobald die Komponente verbunden ist, importiere deine Knoten oder Abonnements, erstelle ein Profil und wende es an. Prüfe anschließend die Ausgangs-IP in den IP-Werkzeugen.
 
-> Der Windows-Installer ist derzeit nicht codesigniert. Dieses Projekt stellt keine Proxy-Server oder Abonnements bereit. [Komplettpaket und Quellcode](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.74)
+> Der Windows-Installer ist derzeit nicht codesigniert. Dieses Projekt stellt keine Proxy-Server oder Abonnements bereit. [Komplettpaket und Quellcode](https://github.com/VelumArc/ProxyV2Route/releases/latest)
 
 [![Profilansicht von Proxy V2Route](docs/assets/workspace-en.png)](docs/assets/workspace-en.png)
 

@@ -498,19 +498,19 @@
     "message": "只显示公开网页实际提供的字段，保留原文。类型、风控与共用人数估算均来自 Ping0。"
   },
   "setupTitle": {
-    "message": "开始使用 Proxy V2Route"
+    "message": "节点代理必备组件"
   },
   "setupIntro": {
-    "message": "安装 Windows 本地组件，即可使用 v2rayN 线路或自有导入节点。"
+    "message": "组件开源，支持用 AI 审查源码，也可用安全软件扫描安装包。Windows 安装器未签名。"
   },
   "setupStepOne": {
-    "message": "将配套完整 Windows 包解压到长期保留的文件夹。"
+    "message": "下载安装器"
   },
   "setupStepTwo": {
-    "message": "打开 V2Route-Setup.exe，点击“安装”。"
+    "message": "校验通过。请打开下载的安装器，确认安装后返回此页，扩展会自动检测连接。"
   },
   "setupStepThree": {
-    "message": "回到这里检查连接，必要时选择 v2rayN 文件夹。"
+    "message": "无法下载？可在其他设备下载下方安装器，复制到本机运行。"
   },
   "setupCheck": {
     "message": "检查连接"
@@ -519,7 +519,7 @@
     "message": "安装说明 ↗"
   },
   "setupDownloadNote": {
-    "message": "使用配套的本地 Windows 包，或按说明从当前源码构建。"
+    "message": "下载或校验未完成。请重试，或使用下方的离线安装方式。"
   },
   "chooseFolder": {
     "message": "选择 v2rayN 文件夹…"
@@ -1542,7 +1542,7 @@
     "message": "安装说明"
   },
   "core_absentHelp": {
-    "message": "使用配套 Windows 包，或按说明从源码构建，然后运行安装器。"
+    "message": "无法下载？可在其他设备下载下方安装器，复制到本机运行。"
   },
   "core_failed": {
     "message": "操作失败，可重试或使用 Windows 完整包。"
@@ -1854,7 +1854,7 @@
     "message": "节点标识冲突"
   },
   "error_NATIVE_PREDECESSOR_AMBIGUOUS": {
-    "message": "前置代理名称不存在或重名，请在前置设置中指定节点"
+    "message": "分组前置节点重名。请指定前置节点，或选择基础代理。"
   },
   "error_NATIVE_PREDECESSOR_CYCLE": {
     "message": "前置代理循环或超过六层"
@@ -1893,13 +1893,13 @@
     "message": "不支持此自定义出站记录格式。"
   },
   "error_NATIVE_UNSUPPORTED_HYSTERIA2": {
-    "message": "不支持此 Hysteria2 节点记录格式。"
+    "message": "请更新 Windows 配套组件，再重新扫描 v2rayN 的 HY2 节点。"
   },
   "error_NATIVE_UNSUPPORTED_TUIC": {
-    "message": "当前增强版尚未接入 TUIC 所需的 sing-box 核心"
+    "message": "随包核心不支持 TUIC。可在 v2rayN 启用此线路，再选择“跟随 v2rayN”。"
   },
   "error_NATIVE_UNSUPPORTED_TYPE": {
-    "message": "当前增强版尚未适配此线路类型"
+    "message": "此类型不能作为独立节点使用。"
   },
   "error_NATIVE_V2RAYN_PORT": {
     "message": "v2rayN 本地端口无效"

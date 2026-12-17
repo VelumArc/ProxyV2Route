@@ -9,7 +9,7 @@ Open **Node Library → Import proxies**. The Windows companion and bundled Xray
 | HTTP / HTTPS / SOCKS5 | URI with optional percent-encoded username/password. / 可带 URL 编码账号密码。 |
 | Trojan | trojan://password@host:port with supported TLS/Reality and transport parameters. / 支持对应的安全与传输参数。 |
 | Shadowsocks | SIP002 or legacy Base64 ss://; cipher checked by Xray. External plugins are not bundled. / 支持 SIP002 与旧 Base64，不含独立插件运行时。 |
-| Hysteria2 | hysteria2:// or hy2://, TLS and optional Salamander. Unsupported port-hopping/bandwidth link options report errors. / 支持 TLS、Salamander，未适配的跳跃或带宽参数明确报错。 |
+| Hysteria 2 (HY2) | `hy2://`, `hysteria2://`, compatible Clash and Xray records. TLS, SHA-256 pins, Salamander or Gecko, multi-port hopping (minimum 5 seconds) and whole Mbps rates. / 支持分享链接、兼容的 Clash 与 Xray 配置、TLS 指纹、Salamander 或 Gecko、端口跳跃（至少 5 秒）和整数 Mbps 带宽。 |
 | WireGuard | wireguard:// / wg:// or Xray outbound JSON. Userspace, no system TUN. / 用户态核心，不创建系统 TUN。 |
 | MASQUE | Xray outbound JSON with protocol masque and corresponding transport/TLS. / 核心出站 JSON。 |
 | Account lines / 账密行 | host:port:user:password, user:password@host:port, or host:port defaults to HTTP; explicitly use socks5:// for SOCKS. / 无前缀默认 HTTP，SOCKS 请明确填写协议。 |

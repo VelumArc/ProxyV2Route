@@ -498,19 +498,19 @@
     "message": "Pokazane są tylko pola znajdujące się na stronie publicznej, w ich oryginalnym języku. Klasyfikacje i szacunki wspólnych użytkowników pochodzą z Ping0."
   },
   "setupTitle": {
-    "message": "Połącz Proxy V2Route"
+    "message": "Składnik wymagany dla węzłów proxy"
   },
   "setupIntro": {
-    "message": "Zainstaluj dodatek Windows, aby korzystać z tras v2rayN lub własnych zaimportowanych węzłów."
+    "message": "Kod jest otwarty. Możesz sprawdzić go za pomocą AI, a instalator przeskanować programem antywirusowym. Instalator dla Windows nie ma podpisu cyfrowego."
   },
   "setupStepOne": {
-    "message": "Wyodrębnij pasujący kompletny pakiet Windows do stałego folderu."
+    "message": "Pobierz instalator"
   },
   "setupStepTwo": {
-    "message": "Otwórz V2Route-Setup.exe i kliknij Zainstaluj."
+    "message": "Suma kontrolna jest zgodna. Otwórz plik i potwierdź instalację. Po powrocie połączenie zostanie sprawdzone automatycznie."
   },
   "setupStepThree": {
-    "message": "Wróć tutaj i sprawdź połączenie. W razie potrzeby wybierz folder v2rayN."
+    "message": "Jeśli pobieranie jest niemożliwe, użyj poniższego łącza na innym urządzeniu, skopiuj plik na ten komputer i uruchom go."
   },
   "setupCheck": {
     "message": "Sprawdź połączenie"
@@ -519,7 +519,7 @@
     "message": "Instrukcja instalacji ↗"
   },
   "setupDownloadNote": {
-    "message": "Użyj pasującego pakietu lokalnego Windows lub postępuj zgodnie z instrukcją, aby zbudować go z bieżącego źródła."
+    "message": "Pobieranie lub weryfikacja nie powiodły się. Spróbuj ponownie lub zainstaluj offline."
   },
   "chooseFolder": {
     "message": "Wybierz folder v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Instrukcja instalacji"
   },
   "core_absentHelp": {
-    "message": "Użyj pasującego pakietu Windows lub postępuj zgodnie z instrukcją, aby zbudować go ze źródła, a następnie uruchom instalację."
+    "message": "Jeśli pobieranie jest niemożliwe, użyj poniższego łącza na innym urządzeniu, skopiuj plik na ten komputer i uruchom go."
   },
   "core_failed": {
     "message": "Operacja podstawowa nie powiodła się. Spróbuj ponownie lub użyj pełnego pakietu Windows."

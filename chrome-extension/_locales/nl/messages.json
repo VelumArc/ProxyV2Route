@@ -498,19 +498,19 @@
     "message": "Alleen de velden op de openbare pagina worden in hun oorspronkelijke taal weergegeven. Classificaties en schattingen voor gedeelde gebruikers zijn afkomstig uit Ping0."
   },
   "setupTitle": {
-    "message": "Verbinden Proxy V2Route"
+    "message": "Vereist onderdeel voor proxynodes"
   },
   "setupIntro": {
-    "message": "Installeer de begeleidende Windows om v2rayN routes of uw eigen geïmporteerde knooppunten te gebruiken."
+    "message": "De broncode is openbaar. Je kunt de code met AI controleren en het installatiebestand met een virusscanner scannen. Het Windows-installatiebestand is niet ondertekend."
   },
   "setupStepOne": {
-    "message": "Pak het overeenkomende volledige pakket Windows uit naar een permanente map."
+    "message": "Installatiebestand downloaden"
   },
   "setupStepTwo": {
-    "message": "Open V2Route-Setup.exe en klik op Installeren."
+    "message": "Controlesom klopt. Open het bestand en bevestig de installatie. De verbinding wordt automatisch gecontroleerd zodra je terugkomt."
   },
   "setupStepThree": {
-    "message": "Keer hier terug en controleer de verbinding. Kies indien nodig de map v2rayN."
+    "message": "Lukt downloaden niet? Gebruik de link hieronder op een ander apparaat, kopieer het bestand naar deze pc en voer het uit."
   },
   "setupCheck": {
     "message": "Controleer de verbinding"
@@ -519,7 +519,7 @@
     "message": "Installatiehandleiding ↗"
   },
   "setupDownloadNote": {
-    "message": "Gebruik het overeenkomende lokale pakket Windows of volg de handleiding om het vanuit de huidige bron te bouwen."
+    "message": "Downloaden of verifiëren is mislukt. Probeer het opnieuw of installeer offline."
   },
   "chooseFolder": {
     "message": "Kies map v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Installatiehandleiding"
   },
   "core_absentHelp": {
-    "message": "Gebruik het overeenkomende pakket Windows of volg de handleiding om het vanaf de broncode te bouwen en voer vervolgens setup uit."
+    "message": "Lukt downloaden niet? Gebruik de link hieronder op een ander apparaat, kopieer het bestand naar deze pc en voer het uit."
   },
   "core_failed": {
     "message": "Kernbewerking mislukt. Probeer het opnieuw of gebruik het volledige Windows-pakket."

@@ -498,19 +498,19 @@
     "message": "Rodomi tik viešajame puslapyje pateikti laukai originalo kalba. Klasifikacijos ir bendro naudotojo įvertinimai yra iš Ping0."
   },
   "setupTitle": {
-    "message": "Prijunkite Proxy V2Route"
+    "message": "Įgaliotojo serverio mazgams būtinas komponentas"
   },
   "setupIntro": {
-    "message": "Įdiekite Windows kompanioną, kad galėtumėte naudoti v2rayN maršrutus arba savo importuotus mazgus."
+    "message": "Pirminis kodas atviras. Jį galima peržiūrėti pasitelkus DI, o diegimo failą patikrinti antivirusine programa. „Windows“ diegimo failas nepasirašytas."
   },
   "setupStepOne": {
-    "message": "Išskleiskite visą atitinkantį Windows paketą į nuolatinį aplanką."
+    "message": "Atsisiųsti diegimo failą"
   },
   "setupStepTwo": {
-    "message": "Atidarykite V2Route-Setup.exe ir spustelėkite Įdiegti."
+    "message": "Kontrolinė suma patvirtinta. Atverkite failą ir patvirtinkite diegimą. Grįžus ryšys bus patikrintas automatiškai."
   },
   "setupStepThree": {
-    "message": "Grįžkite čia ir patikrinkite ryšį. Jei reikia, pasirinkite aplanką v2rayN."
+    "message": "Jei atsisiųsti nepavyksta, naudokite toliau esančią nuorodą kitame įrenginyje, nukopijuokite failą į šį kompiuterį ir paleiskite."
   },
   "setupCheck": {
     "message": "Patikrinkite jungtį"
@@ -519,7 +519,7 @@
     "message": "Montavimo vadovas ↗"
   },
   "setupDownloadNote": {
-    "message": "Naudokite atitinkamą vietinį Windows paketą arba vadovaukitės vadovu, kad sukurtumėte jį iš dabartinio šaltinio."
+    "message": "Atsisiųsti arba patikrinti nepavyko. Bandykite dar kartą arba įdiekite neprisijungę."
   },
   "chooseFolder": {
     "message": "Pasirinkite v2rayN aplanką…"
@@ -1542,7 +1542,7 @@
     "message": "Montavimo vadovas"
   },
   "core_absentHelp": {
-    "message": "Naudokite atitinkamą Windows paketą arba vadovaukitės vadovu, kad sukurtumėte jį iš šaltinio, tada paleiskite sąranką."
+    "message": "Jei atsisiųsti nepavyksta, naudokite toliau esančią nuorodą kitame įrenginyje, nukopijuokite failą į šį kompiuterį ir paleiskite."
   },
   "core_failed": {
     "message": "Pagrindinė operacija nepavyko. Bandykite dar kartą arba naudokite visą Windows paketą."

@@ -98,7 +98,7 @@ def _clash(value):
     kind = value.get('type')
     if kind in ('ssr', 'tuic', 'anytls', 'snell', 'hysteria', 'naive'):
         raise FormatError('UNSUPPORTED_PROTOCOL')
-    if kind in ('http', 'https', 'socks', 'socks5', 'ss', 'shadowsocks'):
+    if kind in ('http', 'https', 'socks', 'socks5', 'ss', 'shadowsocks', 'hy2', 'hysteria2'):
         return formats.parse_object(value)
     shared = {'name', 'type', 'server', 'port', 'udp', 'network', 'tls', 'servername', 'sni',
               'client-fingerprint', 'alpn', 'skip-cert-verify', 'ws-opts', 'grpc-opts'}
@@ -148,12 +148,6 @@ def _clash(value):
     if kind == 'trojan':
         _fields(value, shared | {'password'})
         options['security'] = 'tls'
-        secret = node_import.text(value.get('password'), 'password', 8192)
-    elif kind in ('hysteria2', 'hy2'):
-        _fields(value, {'name', 'type', 'server', 'port', 'password', 'sni', 'skip-cert-verify', 'alpn', 'obfs', 'obfs-password', 'udp'})
-        options = {key: value[key] for key in ('sni', 'obfs', 'obfs-password') if value.get(key)}
-        if value.get('alpn'):
-            options['alpn'] = ','.join(value['alpn'])
         secret = node_import.text(value.get('password'), 'password', 8192)
     elif kind == 'wireguard':
         _fields(value, {'name', 'type', 'server', 'port', 'ip', 'ipv6', 'private-key', 'public-key', 'pre-shared-key', 'reserved', 'mtu', 'udp'})

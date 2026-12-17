@@ -19,14 +19,13 @@ PORT = 11809
 MODES = ('ph', 'default')
 BINDING_ID = re.compile(r'(?:ph|default|zo-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})')
 SETTINGS = Path(__file__).resolve().parent/'settings.json'
-PROTOCOLS = {1:'vmess',3:'shadowsocks',4:'socks',5:'vless',6:'trojan',10:'http'}
+PROTOCOLS = outbound_adapter.PROTOCOL_BY_ID
 # Display names are separate from the explicitly implemented translator map.
 CONFIG_TYPE_NAMES = {**PROTOCOLS,2:'Custom',7:'Hysteria2',8:'TUIC',9:'WireGuard',
     10:'HTTP',11:'AnyTLS',12:'Naive',13:'自定义出站',14:'MASQUE',
     101:'策略组',102:'代理链'}
 UNSUPPORTED_TYPE_MESSAGES = {
-    7:'不支持此 Hysteria2 节点记录格式。',
-    8:'当前增强版尚未接入 TUIC 所需的 sing-box 核心',
+    8:'随包核心不支持 TUIC，请选择跟随 v2rayN。',
     13:'不支持此自定义出站记录格式。',
 }
 
@@ -117,7 +116,26 @@ def snapshot(root=None, discover=True):
         groups[ident]={'Remarks':group['name'],'PrevProfile':'','NextProfile':'','_source':'local'}
     return gui,nodes,groups
 
-def build_choice(choice,data=None,predecessor='inherit',chain=None):
+def follow_port(gui):
+    inbound=gui.get('Inbound')
+    if not inbound:
+        raise route_error('NATIVE_V2RAYN_UNAVAILABLE','v2rayN is unavailable / 未找到 v2rayN')
+    port=inbound[0].get('LocalPort') if isinstance(inbound,list) and isinstance(inbound[0],dict) else None
+    if not re.fullmatch(r'[0-9]{1,5}',str(port)) or not 1<=int(port)<=65535:
+        raise route_error('NATIVE_V2RAYN_PORT','v2rayN 本地端口无效')
+    return int(port)
+
+def predecessor_index(nodes):
+    # Group references resolve only against v2rayN. Never borrow a local import
+    # with a matching display name, or guess between subscription duplicates.
+    by_id={};by_name={}
+    for node in nodes.values():
+        if node.get('_source')=='local':continue
+        by_id[str(node['IndexId'])]=node
+        by_name.setdefault(str(node.get('Remarks') or '').strip(),[]).append(node)
+    return by_id,by_name
+
+def build_choice(choice,data=None,predecessor='inherit',chain=None,*,index=None):
     gui,nodes,groups=data or snapshot()
     if chain is not None and choice!='follow':
         config,meta=explicit_chain.build(choice,(gui,nodes,groups),chain,translate)
@@ -127,9 +145,7 @@ def build_choice(choice,data=None,predecessor='inherit',chain=None):
     meta={'listen':f'127.0.0.1:{PORT}','chain':[],'chain_values':[]}
     if choice=='follow':
         if predecessor not in ('inherit','none'):raise route_error('NATIVE_FOLLOW_PREDECESSOR','跟随 v2rayN 时前置由 v2rayN 管理')
-        if not gui.get('Inbound'):raise route_error('NATIVE_V2RAYN_UNAVAILABLE','v2rayN is unavailable; select an imported node / 未找到 v2rayN，请选择导入节点')
-        port=int(gui['Inbound'][0]['LocalPort'])
-        if not 1<=port<=65535: raise route_error('NATIVE_V2RAYN_PORT','v2rayN 本地端口无效')
+        port=follow_port(gui)
         outbounds=[{'tag':'exit','protocol':'socks','settings':{'servers':[{'address':'127.0.0.1','port':port}]}}]
         meta['upstream_port']=port
     else:
@@ -139,30 +155,30 @@ def build_choice(choice,data=None,predecessor='inherit',chain=None):
         def inherited_parent(n,group):
             reference=str(group.get('PrevProfile') or '').strip() if group else ''
             if not reference:return None
-            # v2rayN group references belong to its own database. A separately
-            # imported same-name node must not create false ambiguity or hijack it.
-            external=[p for p in nodes.values() if p.get('_source')!='local']
-            by_id=[p for p in external if str(p['IndexId'])==reference]
-            matches=by_id or [p for p in external if str(p.get('Remarks') or '').strip()==reference]
-            if len(matches)!=1:raise route_error('NATIVE_PREDECESSOR_AMBIGUOUS','前置代理名称不存在或重名，请在前置设置中指定节点')
+            by_id,by_name=index if index is not None else predecessor_index(nodes)
+            if reference in by_id:return by_id[reference]
+            matches=by_name.get(reference,[])
+            if not matches:raise route_error('NATIVE_PREDECESSOR_MISSING','分组前置代理不存在，请重新选择')
+            if len(matches)!=1:raise route_error('NATIVE_PREDECESSOR_AMBIGUOUS','分组前置代理重名，请指定节点')
             return matches[0]
         def add(n,tag,override='inherit'):
             if n['IndexId'] in seen or len(seen)>=6: raise route_error('NATIVE_PREDECESSOR_CYCLE','前置代理循环或超过六层')
             seen.add(n['IndexId'])
             group=groups.get(str(n['Subid']))
-            if group and group['NextProfile']: raise route_error('NATIVE_SUCCESSOR_UNSUPPORTED','此分组包含尚未支持的后置代理')
+            ob=translate(n,tag,gui)
+            if group and group.get('NextProfile'): raise route_error('NATIVE_SUCCESSOR_UNSUPPORTED','此分组包含尚未支持的后置代理')
             if override=='none':parent=None
             elif override=='inherit':parent=inherited_parent(n,group)
             elif isinstance(override,str) and override.startswith('node:'):
                 parent=nodes.get(override[5:])
                 if parent is None:raise route_error('NATIVE_PREDECESSOR_MISSING','指定的前置代理已不存在，请重新选择')
             else:raise route_error('NATIVE_PREDECESSOR_SETTINGS','前置代理设置无效')
-            ob=translate(n,tag,gui);outbounds.append(ob)
+            outbounds.append(ob)
             if parent:
                 pretag=f'pre-{len(seen)}'
                 explicit_chain.own_sockets(ob.setdefault('streamSettings',{}),pretag)
                 add(parent,pretag)
-            meta['chain'].append(n['Remarks'])
+            meta['chain'].append(n.get('Remarks') or '未命名节点')
             meta['chain_values'].append('node:'+str(n['IndexId']))
         add(node,'exit',predecessor)
     return {'log':{'loglevel':'error','access':'none'},'inbounds':[{'tag':'chrome','listen':'127.0.0.1','port':PORT,
@@ -183,10 +199,13 @@ def catalog():
         data=snapshot(discover=False);gui,nodes,groups=data
         read_error='v2rayN configuration is unreadable / v2rayN 配置暂时无法读取'
     settings=load_settings();positions={g:i for i,g in enumerate(settings.get('group_order',[]))}
-    items=[{'value':'follow','label':'Follow v2rayN / 跟随 v2rayN','group':'Quick actions / 快捷选项','group_id':'follow','supported':bool(gui.get('Inbound')),'chain':[],
+    index=predecessor_index(nodes)
+    reason='';code=''
+    try:follow_port(gui)
+    except ValueError as exc:reason=str(exc);code=exc.code
+    items=[{'value':'follow','label':'Follow v2rayN / 跟随 v2rayN','group':'Quick actions / 快捷选项','group_id':'follow','supported':not code,'chain':[],
       'source':'v2rayn','country':None,'suggested_label':'Follow v2rayN',
-      'reason':'' if gui.get('Inbound') else 'v2rayN is unavailable / 未找到 v2rayN',
-      'reasonCode':'' if gui.get('Inbound') else 'NATIVE_V2RAYN_UNAVAILABLE','reasonParams':{}}]
+      'reason':reason,'reasonCode':code,'reasonParams':{}}]
     for ident,n in nodes.items():
         if node_import.is_notice_label(n.get('Remarks')):
             continue
@@ -207,7 +226,9 @@ def catalog():
         if n.get('_source')=='local':
             item.update(origin_kind='subscription' if n.get('_subscription') else 'manual',
                         subscription_id=n.get('_subscription'),stale=bool(n.get('_subscription_stale')))
-        try: _,meta=build_choice(item['value'],data);item['chain']=meta['chain'];item['chain_values']=meta['chain_values']
+        try:
+            _,meta=build_choice(item['value'],data,index=index)
+            item.update(chain=meta['chain'],chain_values=meta['chain_values'],chain_supported=True)
         except (ValueError,KeyError,TypeError) as exc:
             info=error_info(exc)
             code=info['error_code'] if info['error_code']!='COMPANION_OPERATION_FAILED' else 'NATIVE_ROUTE_UNAVAILABLE'
@@ -215,11 +236,12 @@ def catalog():
             try:
                 # A broken inherited predecessor must not make an otherwise
                 # supported endpoint impossible to select with an override.
-                build_choice(item['value'],data,'none')
-                item['override_supported']=True
-            except (ValueError,KeyError,TypeError):pass
-        try:translate(n,'chain-check',gui);item['chain_supported']=True
-        except (ValueError,KeyError,TypeError):item['chain_supported']=False
+                build_choice(item['value'],data,'none',index=index)
+                item.update(override_supported=True,chain_supported=True)
+            except (ValueError,KeyError,TypeError):
+                # Explicit chains replace the group path, including successors.
+                try:translate(n,'chain-check',gui);item['chain_supported']=True
+                except (ValueError,KeyError,TypeError):item['chain_supported']=False
         items.append(item)
     items[1:]=sorted(items[1:],key=lambda n:(positions.get(n['group_id'],1001),n['group'].casefold(),n['label'].casefold(),n['value']))
     public_groups={ident:{'id':ident,'name':group.get('Remarks') or '未分组',
@@ -240,6 +262,6 @@ def translate(n,tag,gui):
         from proxy_import_formats import validate_outbound
         return {'tag':tag,**validate_outbound(n['_outbound'])}
     kind=n.get('ConfigType')
-    if kind not in PROTOCOLS:
-        raise route_error({7:'NATIVE_UNSUPPORTED_HYSTERIA2',8:'NATIVE_UNSUPPORTED_TUIC',13:'NATIVE_UNSUPPORTED_CUSTOM'}.get(kind,'NATIVE_UNSUPPORTED_TYPE'),UNSUPPORTED_TYPE_MESSAGES.get(kind,'当前增强版尚未适配此线路类型'))
+    if type(kind) is not int or kind not in PROTOCOLS:
+        raise route_error({8:'NATIVE_UNSUPPORTED_TUIC',13:'NATIVE_UNSUPPORTED_CUSTOM'}.get(kind,'NATIVE_UNSUPPORTED_TYPE'),UNSUPPORTED_TYPE_MESSAGES.get(kind,'该类型无法作为独立节点使用，请选择跟随 v2rayN。'))
     return outbound_adapter.compile_record(n,tag,gui)

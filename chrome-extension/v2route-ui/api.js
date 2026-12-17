@@ -146,9 +146,28 @@
     if (route?.label_key) return uiText(route.label_key,route.label||'');
     return String(route && (route.label || route.name) || '').replace(/^(?:[\u{1F1E6}-\u{1F1FF}]{2}\s*)+/u, '').trim();
   }
-  const routeReason=route=>route?.reasonCode?errorText({code:route.reasonCode,params:route.reasonParams,details:route.reason}):uiText('unavailable','Unavailable');
-  const routeProtocol=route=>route?.protocol_key?uiText(route.protocol_key,route.protocol||''):route?.protocol||'';
+  function routeProtocol(route){
+    if(route?.protocol_key)return uiText(route.protocol_key,route.protocol||'');
+    const protocol=route?.protocol||'';
+    return ({hysteria:'Hysteria2',hysteria2:'Hysteria2',hy2:'Hysteria2',wireguard:'WireGuard',masque:'MASQUE'})[protocol.toLowerCase()]||protocol;
+  }
+  function routeSearch(route){
+    const protocol=routeProtocol(route);
+    return [routeLabel(route),route.suggested_label,protocol,protocol==='Hysteria2'?'HY2 Hysteria 2':''].filter(Boolean).join(' ').toLocaleLowerCase();
+  }
+  function routeReason(route){
+    const code=route?.reasonCode,field=route?.reasonParams?.field;
+    const message=code?errorText({code,params:route.reasonParams}):uiText('unavailable','Unavailable');
+    if(code==='NATIVE_ROUTE_UNAVAILABLE'&&field){
+      const detail=field==='public VLESS without transport security'?'VLESS · TLS / REALITY':field;
+      return uiText('unavailable','Unavailable')+' · '+detail;
+    }
+    if(code==='NATIVE_UNSUPPORTED_TYPE'||code==='NATIVE_UNSUPPORTED_CUSTOM'){
+      return [routeProtocol(route),message,uiText('follow','Follow v2rayN')].filter(Boolean).join(' · ');
+    }
+    return message;
+  }
   const routeGroup=route=>route?.group_key?uiText(route.group_key,route.group||''):route?.group_id==='local-imports'?uiText('imported','Imported'):route?.group||'';
-  root.V2R = {rpc, read, readProfileState, clone, popupProfiles, prefsGet, prefsSet, profiles, groups, move, routeIcon, profileIcon, routeLabel,routeReason,routeProtocol,routeGroup,uiError,errorText,diagnosticText,diagnostic};
+  root.V2R = {rpc, read, readProfileState, clone, popupProfiles, prefsGet, prefsSet, profiles, groups, move, routeIcon, profileIcon, routeLabel,routeReason,routeProtocol,routeSearch,routeGroup,uiError,errorText,diagnosticText,diagnostic};
   if (typeof module === 'object') module.exports = root.V2R;
 })(typeof globalThis === 'object' ? globalThis : this);

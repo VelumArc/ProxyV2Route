@@ -6,10 +6,25 @@
     const modeNames={simple:'base',predecessor:'predecessor',custom:'chain'},views={base:'simple',predecessor:'predecessor',chain:'custom'};
     const memory=modeMemory||{version:1,active:modeNames[draft?.view]||(Array.isArray(initial)?'chain':getLegacyPredecessor()==='none'?'base':'predecessor'),base:{route:getRoute()},predecessor:{route:getRoute(),predecessor:draft?.predecessor??getLegacyPredecessor()},chain:{route:getRoute(),chain:draft?.items||initial||[]}};
     let view=views[memory.active],custom=view==='custom',items=memory.chain.chain.map(value=>({id:crypto.randomUUID(),value})),pickers=[],generation=0,testing=false,stopping=false,destroyed=false;
-    function remember(){const active=modeNames[view];memory.active=active;memory[active]={route:getRoute(),...(custom?{chain:items.map(item=>item.value)}:view==='predecessor'?{predecessor:getLegacyPredecessor()}:{})};}
+    function remember(){
+      const active=modeNames[view],route=getRoute();
+      if(active==='base'&&route.startsWith('node:')&&route!==memory.base.route){
+        // Only untouched exits track a new base. Keep independent choices and
+        // configured paths, including IDs temporarily absent from the catalog.
+        const previous=memory.base.route,pre=memory.predecessor,chain=memory.chain;
+        if(pre.route===previous&&pre.predecessor==='none')pre.route=route;
+        if(chain.route===previous&&!chain.chain.length)chain.route=route;
+      }
+      memory.active=active;
+      memory[active]={route,...(custom?{chain:items.map(item=>item.value)}:view==='predecessor'?{predecessor:getLegacyPredecessor()}:{})};
+    }
     function useMode(next){
       if(view===next)return;remember();view=next;custom=view==='custom';memory.active=modeNames[view];const saved=memory[memory.active];
-      setRoute(saved.route);setLegacyPredecessor(view==='predecessor'?saved.predecessor:'none');
+      // Older profiles may still contain the initial follow/empty placeholder.
+      const placeholder=!saved.route||saved.route==='follow'&&(custom||saved.predecessor==='none');
+      const reuse=view!=='simple'&&placeholder&&memory.base.route.startsWith('node:');
+      setRoute(reuse?memory.base.route:saved.route);
+      setLegacyPredecessor(view==='predecessor'?saved.predecessor:'none');
       if(custom)items=saved.chain.map(value=>({id:crypto.randomUUID(),value}));
     }
     const shell=el('section','chain-editor'),bar=el('div','chain-toolbar'),title=el('h3','',t('chainTitle')),base=el('button','button subtle chain-mode-base',t('chainBase')),pre=el('button','button subtle chain-mode-pre',t('predecessor')),multi=el('button','button subtle chain-mode-multi',t('chainTitle')),add=el('button','button subtle',t('chainAdd')),test=el('button','button subtle',t('chainTest')),stop=el('button','button subtle',t('netStop')),status=el('p','chain-test-status'),list=el('div','chain-hops');

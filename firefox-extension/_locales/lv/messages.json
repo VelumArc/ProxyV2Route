@@ -498,19 +498,19 @@
     "message": "Tiek rādīti tikai publiskajā lapā norādītie lauki to oriģinālvalodā. Klasifikācijas un koplietoto lietotāju aprēķini ir no Ping0."
   },
   "setupTitle": {
-    "message": "Savienot Proxy V2Route"
+    "message": "Starpniekservera mezgliem nepieciešamais komponents"
   },
   "setupIntro": {
-    "message": "Instalējiet Windows pavadoni, lai izmantotu v2rayN maršrutus vai savus importētos mezglus."
+    "message": "Pirmkods ir atvērts. To var pārskatīt ar MI, bet instalēšanas failu pārbaudīt ar pretvīrusu programmu. Windows instalēšanas fails nav parakstīts."
   },
   "setupStepOne": {
-    "message": "Izvelciet atbilstošo pilno Windows pakotni pastāvīgā mapē."
+    "message": "Lejupielādēt instalēšanas failu"
   },
   "setupStepTwo": {
-    "message": "Atveriet V2Route-Setup.exe un noklikšķiniet uz Instalēt."
+    "message": "Kontrolsumma ir pārbaudīta. Atveriet failu un apstipriniet instalēšanu. Kad atgriezīsieties, savienojums tiks pārbaudīts automātiski."
   },
   "setupStepThree": {
-    "message": "Atgriezieties šeit un pārbaudiet savienojumu. Ja nepieciešams, izvēlieties mapi v2rayN."
+    "message": "Ja lejupielāde nedarbojas, izmantojiet šo saiti citā ierīcē, kopējiet failu šajā datorā un palaidiet to."
   },
   "setupCheck": {
     "message": "Pārbaudiet savienojumu"
@@ -519,7 +519,7 @@
     "message": "Uzstādīšanas rokasgrāmata ↗"
   },
   "setupDownloadNote": {
-    "message": "Izmantojiet atbilstošo vietējo Windows pakotni vai izpildiet norādījumus, lai izveidotu to no pašreizējā avota."
+    "message": "Lejupielāde vai pārbaude neizdevās. Mēģiniet vēlreiz vai instalējiet bezsaistē."
   },
   "chooseFolder": {
     "message": "Izvēlieties v2rayN mapi…"
@@ -1542,7 +1542,7 @@
     "message": "Uzstādīšanas rokasgrāmata"
   },
   "core_absentHelp": {
-    "message": "Izmantojiet atbilstošo Windows pakotni vai izpildiet norādījumus, lai izveidotu to no avota, un pēc tam palaidiet iestatīšanu."
+    "message": "Ja lejupielāde nedarbojas, izmantojiet šo saiti citā ierīcē, kopējiet failu šajā datorā un palaidiet to."
   },
   "core_failed": {
     "message": "Pamatdarbība neizdevās. Mēģiniet vēlreiz vai izmantojiet visu Windows pakotni."

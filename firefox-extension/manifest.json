@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Proxy V2Route",
-  "version": "1.2.74",
+  "version": "1.2.76",
   "description": "__MSG_appDescription__",
   "default_locale": "en",
   "icons": {
@@ -68,7 +68,9 @@
     }
   },
   "optional_host_permissions": [
-    "https://ping0.cc/*"
+    "https://ping0.cc/*",
+    "https://api.github.com/*",
+    "https://release-assets.githubusercontent.com/*"
   ],
   "optional_permissions": [
     "scripting"

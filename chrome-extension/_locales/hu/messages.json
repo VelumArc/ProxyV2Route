@@ -498,19 +498,19 @@
     "message": "Csak a nyilvános oldalon megadott mezők jelennek meg eredeti nyelvükön. Az osztályozások és a megosztott felhasználói becslések a Ping0-tól származnak."
   },
   "setupTitle": {
-    "message": "Csatlakozás Proxy V2Route"
+    "message": "A proxycsomópontokhoz szükséges összetevő"
   },
   "setupIntro": {
-    "message": "Telepítse a Windows kísérőt a v2rayN útvonalak vagy a saját importált csomópontok használatához."
+    "message": "A forráskód nyílt. MI-vel átvizsgálhatja a kódot és vírusirtóval ellenőrizheti a telepítőt. A Windows-telepítő nincs digitálisan aláírva."
   },
   "setupStepOne": {
-    "message": "Bontsa ki a megfelelő teljes Windows csomagot egy állandó mappába."
+    "message": "Telepítő letöltése"
   },
   "setupStepTwo": {
-    "message": "Nyissa meg a V2Route-Setup.exe elemet, és kattintson a Telepítés gombra."
+    "message": "Az ellenőrző összeg egyezik. Nyissa meg a fájlt és erősítse meg a telepítést. Visszatéréskor a kapcsolat ellenőrzése automatikus."
   },
   "setupStepThree": {
-    "message": "Térjen vissza ide, és ellenőrizze a kapcsolatot. Ha szükséges, válassza ki a v2rayN mappát."
+    "message": "Ha a letöltés nem működik, használja az alábbi linket egy másik eszközön, másolja a fájlt erre a gépre és futtassa."
   },
   "setupCheck": {
     "message": "Ellenőrizze a csatlakozást"
@@ -519,7 +519,7 @@
     "message": "Telepítési útmutató ↗"
   },
   "setupDownloadNote": {
-    "message": "Használja a megfelelő helyi Windows csomagot, vagy kövesse az útmutatót az aktuális forrásból való összeállításához."
+    "message": "A letöltés vagy az ellenőrzés sikertelen. Próbálja újra vagy telepítse offline."
   },
   "chooseFolder": {
     "message": "Válassza a v2rayN mappát…"
@@ -1542,7 +1542,7 @@
     "message": "Telepítési útmutató"
   },
   "core_absentHelp": {
-    "message": "Használja a megfelelő Windows csomagot, vagy kövesse az útmutatót a forrásból való összeállításhoz, majd futtassa a telepítést."
+    "message": "Ha a letöltés nem működik, használja az alábbi linket egy másik eszközön, másolja a fájlt erre a gépre és futtassa."
   },
   "core_failed": {
     "message": "Az alapművelet meghiúsult. Próbálja újra, vagy használja a teljes Windows csomagot."

@@ -498,19 +498,19 @@
     "message": "公開ページに提供されているフィールドのみが元の言語で表示されます。分類と共有ユーザーの推定値は Ping0 からのものです。"
   },
   "setupTitle": {
-    "message": "接続 Proxy V2Route"
+    "message": "ノードプロキシに必要なコンポーネント"
   },
   "setupIntro": {
-    "message": "v2rayN ルートまたは独自のインポートされたノードを使用するには、Windows コンパニオンをインストールします。"
+    "message": "ソースコードは公開されており、AI によるコードレビューやウイルス対策ソフトでの検査が可能です。Windows インストーラーは未署名です。"
   },
   "setupStepOne": {
-    "message": "一致する完全な Windows パッケージを永続フォルダーに抽出します。"
+    "message": "インストーラーをダウンロード"
   },
   "setupStepTwo": {
-    "message": "V2Route-Setup.exe を開き、[インストール] をクリックします。"
+    "message": "検証が完了しました。ダウンロードしたファイルを開いてインストールしてください。このページに戻ると自動的に接続を確認します。"
   },
   "setupStepThree": {
-    "message": "ここに戻って接続を確認してください。必要に応じて、v2rayN フォルダーを選択します。"
+    "message": "ダウンロードできない場合は、別の端末で下のリンクから入手し、この PC にコピーして実行してください。"
   },
   "setupCheck": {
     "message": "接続を確認してください"
@@ -519,7 +519,7 @@
     "message": "インストールガイド ↗"
   },
   "setupDownloadNote": {
-    "message": "一致するローカル Windows パッケージを使用するか、ガイドに従って現在のソースからビルドします。"
+    "message": "ダウンロードまたは検証に失敗しました。再試行するか、下のリンクからオフラインでインストールしてください。"
   },
   "chooseFolder": {
     "message": "v2rayN フォルダーを選択してください…"
@@ -1542,7 +1542,7 @@
     "message": "インストールガイド"
   },
   "core_absentHelp": {
-    "message": "一致する Windows パッケージを使用するか、ガイドに従ってソースからビルドし、セットアップを実行します。"
+    "message": "ダウンロードできない場合は、別の端末で下のリンクから入手し、この PC にコピーして実行してください。"
   },
   "core_failed": {
     "message": "コア操作が失敗しました。もう一度試すか、完全な Windows パッケージを使用してください。"
@@ -1854,7 +1854,7 @@
     "message": "ノードIDが競合しています。"
   },
   "error_NATIVE_PREDECESSOR_AMBIGUOUS": {
-    "message": "前段プロキシの名前が存在しないか重複しています。特定の前段ノードを選択してください。"
+    "message": "同名のノードが複数あります。前段ノードを指定するか、基本プロキシを選択してください。"
   },
   "error_NATIVE_PREDECESSOR_CYCLE": {
     "message": "前段チェーンが循環しているか、ノード数が6を超えています。"
@@ -1893,13 +1893,13 @@
     "message": "このカスタムアウトバウンドのレコード形式には対応していません。"
   },
   "error_NATIVE_UNSUPPORTED_HYSTERIA2": {
-    "message": "このHysteria2ノードのレコード形式には対応していません。"
+    "message": "Windows コンポーネントを更新し、v2rayN の Hysteria 2 ノードを再スキャンしてください。"
   },
   "error_NATIVE_UNSUPPORTED_TUIC": {
-    "message": "このバージョンにはTUICに必要なsing-boxコアが統合されていません。"
+    "message": "同梱のコアは TUIC に対応していません。v2rayN で経路を有効にし、v2rayN に追従する設定を選択してください。"
   },
   "error_NATIVE_UNSUPPORTED_TYPE": {
-    "message": "このルートの種類には対応していません。"
+    "message": "この項目は単独のノードとして使用できません。"
   },
   "error_NATIVE_V2RAYN_PORT": {
     "message": "v2rayNのローカルポートが無効です。"

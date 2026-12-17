@@ -123,7 +123,20 @@
     return {...value,language,theme};
   }
   function render(keepLibrary=false){if(page!=='settings')activeCore=null;const retained=keepLibrary&&page==='nodes'&&activeLibrary;if(!retained){activeLibrary?.destroy();activeLibrary=null;}V2RIPPanel.stop(page!=='ip-tools');picker?.destroy();picker=null;activeEditor?.destroy?.();activeEditor=null;applyTheme();renderNav();document.body.dataset.page=page;$('page-title').textContent=t(page);const pageIcon=el('span','page-title-icon');pageIcon.append(uiIcon(page));$('page-title').prepend(pageIcon);$('page-intro').textContent=t(page==='profiles'?'profileIntro':page==='nodes'?'nodesIntro':page==='ip-tools'?'ipIntro':'settingsIntro');$('page-intro').title=$('page-intro').textContent;$('header-actions').replaceChildren();
-    const banner=$('native-banner');banner.hidden=!!native||page==='ip-tools';if(!native&&page!=='ip-tools'){banner.className='native-banner';banner.replaceChildren(el('strong','',nativeError&&nativeError.code!=='COMPANION_UNAVAILABLE'?V2R.errorText(nativeError):t('nativeMissing')),el('p','',t('nativeHelp')),mark(button(t('retry'),()=>action('native-retry',async message=>{await reload();if(!native)message.error(nativeError||V2R.uiError('nativeMissing'));else message.clear();}),'button subtle'),'native-retry'));if(nativeError)banner.append(V2R.diagnostic(nativeError,'getState'));}
+    const banner=$('native-banner');
+    banner.hidden=!!native||page==='ip-tools';
+    if(!banner.hidden){
+      banner.className='native-banner';
+      banner.replaceChildren(el('strong','',nativeError&&nativeError.code!=='COMPANION_UNAVAILABLE'?V2R.errorText(nativeError):t('nativeMissing')));
+      if(page!=='settings'){
+        const retry=mark(button(t('retry'),()=>action('native-retry',async message=>{
+          await reload();if(!native)message.error(nativeError||V2R.uiError('nativeMissing'));else message.clear();
+        }),'button subtle'),'native-retry');
+        const guide=el('a','button primary',t('setupTitle'));guide.href='#settings';
+        banner.append(el('p','',t('nativeHelp')),retry,guide);
+      }
+      if(nativeError)banner.append(V2R.diagnostic(nativeError,'getState'));
+    }
     if(retained){activeLibrary.translate();return;}
     $('content').replaceChildren();if(page==='profiles')renderProfiles();else if(page==='nodes')renderNodes();else if(page==='ip-tools')V2RIPPanel.render($('content'));else renderSettings();
     if(data.state.proxyNotControllable)report({key:'externalControl'},'error');V2RFeedback.refresh();
@@ -163,7 +176,7 @@
   function predecessorControl(host,initial,onChange,context={}){
     let value=initial??'inherit',nodeValue=value.startsWith('node:')?value:'',prePicker=null;
     // The header mode buttons own visibility; predecessor fields stay expanded.
-    function refresh(){panel.hidden=false;}
+    function refresh(){panel.hidden=false;if(prePicker&&native)prePicker.update(preCatalog(),nodeValue||'unselected');}
     const section=el('section','editor-panel predecessor-section proxy-row'),head=panelHeading(t('predecessor'),'route');head.title=t('preIntro');
     const panel=el('div','predecessor-panel');const mode=select([['inherit',t('preInherit')],['none',t('preNone')],['node',t('preSpecific')]],(value===''||value.startsWith('node:'))?'node':value),nodeHost=el('div'),nodeField=field(t('preNode'),nodeHost),help=el('p','panel-info',t('preHelp'));help.prepend(uiIcon('info'));nodeField.classList.add('predecessor-node-field');const modeField=el('div','field predecessor-mode-field');mode.setAttribute('aria-label',t('preMode'));modeField.append(mode);panel.append(modeField,nodeField,help);section.append(head,panel);host.append(section);
     function preCatalog(){return {...native.catalog,routes:native.catalog.routes.filter(r=>r.value!=='follow'&&r.value!=='manual')};}
@@ -175,7 +188,7 @@
     picker?.destroy();picker=null;activeEditor?.destroy?.();activeEditor=null;container.replaceChildren();
     const builtin=!!p.builtin&&['direct','system'].includes(p.name),initialType=builtin?p.name:isNew?'node':p.profileType==='SwitchProfile'?'auto':p.profileType==='PacProfile'?'pac':p._zeroRouteSlot&&!p._v2routeManual?'node':'manual';
     const initialRules=()=>clone(p.rules||[]).map(r=>({pattern:r.condition?.pattern||'',type:r.condition?.conditionType||'HostWildcardCondition',target:r.route||'profile:'+r.profileName}));
-    const manual=p._v2routeManual,initialRoute=p._zeroRouteChoice||'follow',initialPredecessor=p._zeroRoutePredecessor||(isNew?'none':'inherit');
+    const manual=p._v2routeManual,initialRoute=p._zeroRouteChoice||'follow',initialPredecessor=p._zeroRoutePredecessor??(isNew?'none':'inherit');
     const nodeModes=clone(p._v2routeNodeModes||{version:1,active:Array.isArray(p._zeroRouteChain)?'chain':initialPredecessor==='none'?'base':'predecessor',base:{route:initialRoute},predecessor:{route:initialRoute,predecessor:initialPredecessor},chain:{route:initialRoute,chain:clone(p._zeroRouteChain||[])}});
     let type=initialType,saving=false,preControl=null,chainControl=null,defaultControl=null,chainDraft=null,rulePickers=[],baseline='',saveButton=null,applyButton=null,controls={},drafts={
       node:{route:initialRoute,predecessor:initialPredecessor,chain:p._zeroRouteChain===undefined?undefined:clone(p._zeroRouteChain),modes:nodeModes,rules:initialRules(),bypass:(p.bypassList||[]).map(x=>typeof x==='string'?x:x.pattern||'').join('\n')},
@@ -217,7 +230,10 @@
       if(!saveButton||!applyButton)return;
       const dirty=snapshot()!==baseline;
       if(isNew&&creating){creating.snapshot=draftState();onDraftChange?.();}
-      const incomplete=type==='node'&&Array.isArray(drafts.node.chain)&&(drafts.node.route==='follow'||drafts.node.chain.some(value=>!/^node:[A-Za-z0-9_-]{1,128}$/.test(value)));
+      const node=drafts.node;
+      const incomplete=type==='node'&&(Array.isArray(node.chain)
+        ?node.route==='follow'||node.chain.some(value=>!/^node:[A-Za-z0-9_-]{1,128}$/.test(value))
+        :!node.predecessor);
       const saved=!isNew&&!dirty;
       const applied=saved&&current()===p.name&&data.state.currentProfileApplied&&data.state.availableProfiles?.[p.name]?.revision===p.revision;
       saveButton.disabled=saving||incomplete||saved;
@@ -247,7 +263,7 @@
         const metadata=el('p','route-source'),chain=el('p','chain'),routeMeta=el('div','route-selection-meta');routeMeta.append(metadata,chain);line.append(routeMeta);
         function targetCatalog(){return{...native.catalog,routes:native.catalog.routes.map(r=>(d.chain!==undefined?r.chain_supported:(r.override_supported&&d.predecessor&&d.predecessor!=='inherit'))?{...r,supported:true,reason:''}:r)};}
         function describe(){const route=native?.catalog.routes.find(r=>r.value===d.route);metadata.textContent=route?t('source')+': '+t(route.source==='local'?'imported':'v2rayn'):'';if(Array.isArray(d.chain)){const names=[...d.chain,d.route].map(value=>{const item=native?.catalog.routes.find(r=>r.value===value);return item?routeLabel(item):t(value?'routeMissing':'chainChooseNode');});chain.textContent=t('chain')+': '+names.join(' → ');return;}if(route?.value==='follow'){chain.textContent=d.predecessor?.startsWith('node:')?t('preFollowInvalid'):t('followChainHelp');return;}if(route?.supported===false&&d.predecessor==='inherit'){chain.textContent=V2R.routeReason(route)||t('preNeedsFix');return;}let names=route?.chain?.length?route.chain.slice():route?[routeLabel(route)]:[];if(d.predecessor==='none')names=route?[routeLabel(route)]:[];else if(d.predecessor?.startsWith('node:')){const before=native?.catalog.routes.find(r=>r.value===d.predecessor);names=[...(before?.chain?.length?before.chain:before?[routeLabel(before)]:[t('routeMissing')]),...(route?[routeLabel(route)]:[])];}chain.textContent=names.length?t('chain')+': '+names.join(' → '):'';}
-        function catalogChanged(){if(!routeField.isConnected)return;chainControl?.refresh();picker?.update(targetCatalog(),d.route);describe();}
+        function catalogChanged(){if(!routeField.isConnected)return;preControl?.refresh();chainControl?.refresh();picker?.update(targetCatalog(),d.route);describe();}
         function legacyChain(){
           const route=native.catalog.routes.find(r=>r.value===d.route);
           if(!route||d.route==='follow'||!d.predecessor)return null;
@@ -346,9 +362,9 @@
       onChange:route=>onChange(route.value),onRefresh:async()=>{native=await rpc('zeroRouteGetState',[exclude]);onCatalogChange(control);return ruleTargetCatalog();},
       onOrder:async(order,revision)=>{native=await rpc('zeroRouteReorder',[{revision,groups:order}]);onCatalogChange(control);return ruleTargetCatalog();},onError:()=>{}});return control;
   }
-  function showCreate(route='follow'){
+  function showCreate(route='follow',configurePredecessor=false){
     if(busy||preferencePending)return;V2RFeedback.clear();
-    creating={profile:{name:'',profileType:'FixedProfile',color:'#269eab',_zeroRouteChoice:route},snapshot:null};page='profiles';if(location.hash!=='#profiles')history.pushState(null,'','#profiles');render();document.querySelector('.profile-name-input')?.focus();
+    creating={profile:{name:'',profileType:'FixedProfile',color:'#269eab',_zeroRouteChoice:route,...(configurePredecessor?{_zeroRoutePredecessor:''}:{})},snapshot:null};page='profiles';if(location.hash!=='#profiles')history.pushState(null,'','#profiles');render();document.querySelector('.profile-name-input')?.focus();
   }
   function renderNodes(){
     activeLibrary=V2RNodeLibrary.mount($('content'),{catalog:native?.catalog,actions:$('header-actions'),getPrefs:()=>prefs,savePrefs:savePreferences,onCreate:showCreate,onRescan:()=>action('rescan-local',rescanLocal),onCatalog:catalog=>{if(native)native={...native,catalog};}});
@@ -362,7 +378,12 @@
   }
   function renderSettings(){
     const grid=el('div','settings-grid');$('content').append(grid);
-    if(!native){const setup=card(t('setupTitle'),t('setupIntro'));setup.classList.add('setup-card');const steps=el('ol','setup-steps');for(const text of [t('setupStepOne'),t('setupStepTwo'),t('setupStepThree')])steps.append(el('li','',text));setup.append(steps);const links=el('div','setup-actions'),download=el('a','button subtle',t('downloadCompanion'));download.href='https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md';download.target='_blank';download.rel='noopener noreferrer';links.append(mark(button(t('setupCheck'),()=>action('setup-check',async message=>{await reload();if(!native)message.error(nativeError||V2R.uiError('nativeMissing'));else message.clear();}),'button primary'),'setup-check'),download);setup.append(links,el('p','muted',t('setupDownloadNote')));grid.append(setup);}
+    if(!native?.capabilities?.exitCountries){
+      const check=mark(button(t('setupCheck'),()=>action('setup-check',async message=>{
+        await reload();if(!native)message.error(nativeError||V2R.uiError('nativeMissing'));else message.clear();
+      }),'button subtle'),'setup-check');
+      V2RSetup.mount($('content'),check);$('content').append(grid);
+    }else V2RSetup.connected();
     const host=card(t('localComponent'),t('pathsHelp')),status=el('div','component-status');status.append(el('span','local-dot'+(native?'':' offline')),el('strong','',native?(native.status?.running?t('ready'):t('connectedIdle')):nativeError&&nativeError.code!=='COMPANION_UNAVAILABLE'?V2R.errorText(nativeError):t('nativeMissing')));host.classList.add('companion-settings');host.querySelector('h2').append(status);
     if(native){const discoveryActions=el('div','setup-actions');discoveryActions.append(mark(button(t('chooseFolder'),async()=>{const selected=await V2RFolderPicker.open({path:rootPath.value.trim(),rpc});if(selected!==null)rootPath.value=selected;},'button subtle'),'choose-folder'),mark(button(t('rescanLocal'),()=>action('rescan-local',rescanLocal),'button subtle'),'rescan-local'));host.append(discoveryActions);}
     const pathSettings=native?.hostSettings||native?.catalog?.hostSettings||{},rootPath=input(pathSettings.v2raynRoot||''),corePath=input(pathSettings.corePath||'');rootPath.placeholder=corePath.placeholder=t('optionalPath');const saveActions=el('div','settings-save-actions');
@@ -404,6 +425,20 @@
   chrome.storage?.onChanged?.addListener((changes,area)=>{if(area==='local'&&changes.v2routeModel)void refreshProfileState();});
   chrome.proxy?.settings?.onChange?.addListener(refreshProfileState);
   window.addEventListener('unhandledrejection',event=>{report({error:event.reason},'error');});
+  // Only after a requested download and only while viewing Settings. The
+  // lightweight host check never starts the routing service or changes a draft.
+  let checkingInstall=false;
+  function checkOnReturn(){
+    if(page!=='settings'||busy||checkingInstall||!V2RSetup.awaitingReturn()||document.hidden)return;
+    checkingInstall=true;
+    chrome.runtime.sendNativeMessage('local.v2route',{command:'companionInfo'},response=>{
+      checkingInstall=false;
+      if(chrome.runtime.lastError||!response?.ok||page!=='settings'||busy||!V2RSetup.awaitingReturn())return;
+      if(!document.querySelector('.companion-settings input:focus'))void perform(reload);
+    });
+  }
+  window.addEventListener('focus',checkOnReturn);
+  document.addEventListener('visibilitychange',checkOnReturn);
   async function init(){prefs=explicitPreferences(await V2R.prefsGet());try{await I18n.load(prefs.language);}catch(_){prefs.language='en';}applyTheme();const hash=location.hash.slice(1);page=['profiles','nodes','ip-tools','settings'].includes(hash)?hash:'profiles';report({key:'loading'},'');await reload();report('');}
   init().catch(error=>{render();report({error},'error');});
 })();

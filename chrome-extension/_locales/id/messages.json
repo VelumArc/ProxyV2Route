@@ -498,19 +498,19 @@
     "message": "Hanya kolom yang tersedia di halaman publik yang ditampilkan, dalam bahasa aslinya. Klasifikasi dan perkiraan pengguna bersama berasal dari Ping0."
   },
   "setupTitle": {
-    "message": "Hubungkan Proxy V2Route"
+    "message": "Komponen wajib untuk node proksi"
   },
   "setupIntro": {
-    "message": "Instal pendamping Windows untuk menggunakan rute v2rayN atau node yang Anda impor sendiri."
+    "message": "Kode sumber terbuka. Anda dapat meninjaunya dengan AI dan memindai penginstal dengan antivirus. Penginstal Windows tidak ditandatangani secara digital."
   },
   "setupStepOne": {
-    "message": "Ekstrak paket lengkap Windows yang cocok ke folder permanen."
+    "message": "Unduh penginstal"
   },
   "setupStepTwo": {
-    "message": "Buka V2Route-Setup.exe dan klik Instal."
+    "message": "Checksum cocok. Buka berkas dan konfirmasi penginstalan. Koneksi akan diperiksa otomatis saat Anda kembali."
   },
   "setupStepThree": {
-    "message": "Kembali ke sini dan periksa koneksinya. Pilih folder v2rayN jika diperlukan."
+    "message": "Jika tidak bisa mengunduh, gunakan tautan di bawah pada perangkat lain, lalu salin berkas ke PC ini dan jalankan."
   },
   "setupCheck": {
     "message": "Periksa koneksi"
@@ -519,7 +519,7 @@
     "message": "Panduan instalasi ↗"
   },
   "setupDownloadNote": {
-    "message": "Gunakan paket lokal Windows yang cocok, atau ikuti panduan untuk membuatnya dari sumber saat ini."
+    "message": "Pengunduhan atau verifikasi gagal. Coba lagi atau instal secara luring."
   },
   "chooseFolder": {
     "message": "Pilih folder v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Panduan instalasi"
   },
   "core_absentHelp": {
-    "message": "Gunakan paket Windows yang cocok atau ikuti panduan untuk membuatnya dari sumber, lalu jalankan pengaturan."
+    "message": "Jika tidak bisa mengunduh, gunakan tautan di bawah pada perangkat lain, lalu salin berkas ke PC ini dan jalankan."
   },
   "core_failed": {
     "message": "Operasi inti gagal. Coba lagi atau gunakan paket lengkap Windows."

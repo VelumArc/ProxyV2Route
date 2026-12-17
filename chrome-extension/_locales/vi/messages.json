@@ -498,19 +498,19 @@
     "message": "Chỉ các trường được cung cấp trên trang công khai mới được hiển thị bằng ngôn ngữ gốc của chúng. Phân loại và ước tính người dùng chia sẻ là từ Ping0."
   },
   "setupTitle": {
-    "message": "Kết nối Proxy V2Route"
+    "message": "Thành phần bắt buộc cho nút proxy"
   },
   "setupIntro": {
-    "message": "Cài đặt đồng hành Windows để sử dụng các tuyến v2rayN hoặc các nút đã nhập của riêng bạn."
+    "message": "Mã nguồn được công khai. Bạn có thể dùng AI để đánh giá mã và phần mềm diệt vi-rút để quét trình cài đặt. Trình cài đặt Windows chưa được ký số."
   },
   "setupStepOne": {
-    "message": "Trích xuất gói Windows hoàn chỉnh phù hợp vào một thư mục cố định."
+    "message": "Tải trình cài đặt"
   },
   "setupStepTwo": {
-    "message": "Mở V2Route-Setup.exe và nhấp vào Cài đặt."
+    "message": "Đã xác minh tổng kiểm tra. Mở tệp và xác nhận cài đặt. Kết nối sẽ tự động được kiểm tra khi bạn quay lại."
   },
   "setupStepThree": {
-    "message": "Quay lại đây và kiểm tra kết nối. Chọn thư mục v2rayN nếu cần."
+    "message": "Nếu không tải được, hãy dùng liên kết bên dưới trên thiết bị khác, sao chép tệp sang máy tính này rồi chạy tệp."
   },
   "setupCheck": {
     "message": "Kiểm tra kết nối"
@@ -519,7 +519,7 @@
     "message": "Hướng dẫn cài đặt ↗"
   },
   "setupDownloadNote": {
-    "message": "Sử dụng gói Windows cục bộ phù hợp hoặc làm theo hướng dẫn để xây dựng gói từ nguồn hiện tại."
+    "message": "Tải xuống hoặc xác minh không thành công. Hãy thử lại hoặc cài đặt ngoại tuyến."
   },
   "chooseFolder": {
     "message": "Chọn thư mục v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Hướng dẫn cài đặt"
   },
   "core_absentHelp": {
-    "message": "Sử dụng gói Windows phù hợp hoặc làm theo hướng dẫn để xây dựng gói từ nguồn, sau đó chạy thiết lập."
+    "message": "Nếu không tải được, hãy dùng liên kết bên dưới trên thiết bị khác, sao chép tệp sang máy tính này rồi chạy tệp."
   },
   "core_failed": {
     "message": "Hoạt động cốt lõi không thành công. Hãy thử lại hoặc sử dụng gói Windows hoàn chỉnh."

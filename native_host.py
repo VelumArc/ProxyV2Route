@@ -10,7 +10,7 @@ import time
 
 ROOT=Path(__file__).resolve().parent
 MAX_FRAME=1024*1024
-COMMANDS={'status','getState','ensure','configure','reorder','importLinks','removeNode','hostSettings','releaseSlot','rescan','chooseV2Folder','folderBrowse','networkTest','chainProbe','coreStatus','installCore','systemProxy'}
+COMMANDS={'status','getState','ensure','configure','reorder','importLinks','removeNode','hostSettings','releaseSlot','rescan','chooseV2Folder','folderBrowse','networkTest','chainProbe','coreStatus','installCore','systemProxy','countryTable','companionInfo'}
 MEASURE_COMMANDS={'nodeMeasureStart','nodeMeasurePoll','nodeMeasureCancel'}
 LIBRARY_COMMANDS={'subscriptionState','libraryGroups','libraryImport','subscriptionSave','subscriptionRemove','subscriptionContext','subscriptionRefresh'}
 BUNDLE_COMMANDS={'profileBundleExport','profileBundleImport','profileBundleRollback'}
@@ -57,7 +57,7 @@ def validate_message(value):
     if not isinstance(value,dict) or set(value)-{'command','settings'}:raise ValueError('无效的控制消息')
     command=value.get('command')
     if not isinstance(command,str) or command not in COMMANDS:raise ValueError('不支持的控制命令')
-    if command in MEASURE_COMMANDS|LIBRARY_COMMANDS|BUNDLE_COMMANDS or command in ('configure','reorder','importLinks','removeNode','hostSettings','releaseSlot','networkTest','chainProbe','folderBrowse'):
+    if command in MEASURE_COMMANDS|LIBRARY_COMMANDS|BUNDLE_COMMANDS or command in ('configure','reorder','importLinks','removeNode','hostSettings','releaseSlot','networkTest','chainProbe','folderBrowse','countryTable'):
         if not isinstance(value.get('settings'),dict):raise ValueError('缺少有效设置')
     elif value.get('settings') is not None:raise ValueError('此命令不接受设置参数')
     if command=='importLinks' and isinstance(value['settings'].get('text'),str):
@@ -92,6 +92,7 @@ def request_backend(command,settings=None):
     result=_request_backend(command,settings)
     catalog=result.get('catalog') if isinstance(result,dict) else None
     if isinstance(catalog,dict) and isinstance(catalog.get('routes'),list):
+        result.setdefault('capabilities', {})['exitCountries'] = True
         # A warm route service can still have the old catalog code loaded.
         # Filter its public reply without restarting it or modifying its nodes.
         from node_import import is_notice_label
@@ -121,6 +122,18 @@ def _request_backend(command,settings=None):
     raise RuntimeError('V2Route companion startup timed out / V2Route 本地组件启动超时')
 def handle(value,session=None):
     command,settings=validate_message(value)
+    if command=='companionInfo':
+        return {'ok':True,'version':json.loads((ROOT/'product.json').read_bytes())['version']}
+    if command=='countryTable':
+        # Static, local data only. Never accept IPs or file paths. This read
+        # must not start the route service or acquire its configuration lock.
+        import base64
+        family=settings.get('family')
+        if set(settings)!={'family'} or type(family) is not int or family not in (4,6):
+            raise ValueError('Invalid address family')
+        path=ROOT/'assets'/f'ip-country-{family}.zlib'
+        if path.stat().st_size>750000:raise ValueError('Country table is too large')
+        return {'ok':True,'result':base64.b64encode(path.read_bytes()).decode('ascii')}
     if command in BUNDLE_COMMANDS:
         import profile_bundle
         return {'ok':True,'result':profile_bundle.handle(command,settings)}

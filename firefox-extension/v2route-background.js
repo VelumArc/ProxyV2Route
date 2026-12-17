@@ -331,12 +331,17 @@ function createController(api, firefox=false){
   }finally{clearTimeout(timeout);}
  }
  async function indicator(p){if(!p)return;try{await call(api.action,'setTitle',{title:'Proxy V2Route · '+p.name});await call(api.action,'setBadgeText',{text:p.profileType==='DirectProfile'?'D':p.profileType==='SystemProfile'?'S':''});}catch(_){}}
- async function requireProxyPermission(){if(firefox&&!await call(api.extension,'isAllowedIncognitoAccess'))throw error("FIREFOX_PRIVATE_ACCESS_REQUIRED",'Allow V2Route in private windows in extension details before changing proxy settings','请先在扩展详情允许 V2Route 在隐私窗口运行');}
+ async function requireProxyPermission(){
+  if(firefox&&!await call(api.extension,'isAllowedIncognitoAccess'))throw error("FIREFOX_PRIVATE_ACCESS_REQUIRED",'Allow V2Route in private windows in extension details before changing proxy settings','请先在扩展详情允许 V2Route 在隐私窗口运行');
+  const control=await call(api.proxy.settings,'get',{});
+  if(['not_controllable','controlled_by_other_extensions'].includes(control?.levelOfControl))throw error("PROXY_CONTROL_UNAVAILABLE",'Another extension or policy controls the proxy','其他扩展或策略控制了代理设置');
+  return control;
+ }
  async function setBrowser(name,snapshot,profiles){
   const p=profile(name,profiles);if(!p)throw error("PROFILE_NOT_FOUND",'Profile not found','情景不存在');
   let nextBlob=null;
-  await requireProxyPermission();
-  const control=await call(api.proxy.settings,'get',{});if(control?.levelOfControl==='not_controllable'||control?.levelOfControl==='controlled_by_other_extensions')throw error("PROXY_CONTROL_UNAVAILABLE",'Another extension or policy controls the proxy','其他扩展或策略控制了代理设置');
+  // Recheck after native setup in case proxy ownership changed meanwhile.
+  const control=await requireProxyPermission();
   let value;
   if(nativeBuiltin(p)&&p.profileType==='DirectProfile')value=firefox?{proxyType:'none'}:{mode:'direct'};
   else if(nativeBuiltin(p)&&p.profileType==='SystemProfile')value=firefox?{proxyType:'system'}:{mode:'system'};
@@ -529,6 +534,9 @@ function createController(api, firefox=false){
   if(model.zeroRouteError)return {...result,status:'error',code:'APPLY_FAILED'};
   const code=browserProxyStatus(name,p,runtime.profiles,current);
   if(code!=='READY')return {...result,status:code==='UNVERIFIED'?'unknown':'error',code};
+  // A saved edit may still have an older route applied. Do not attribute
+  // that IP (or a destination-dependent policy) to the saved exit.
+  if(!model.appliedRoute&&Library.checksDefaultExit(p))result.exitRevision=p.revision;
   // Return only a fingerprint; PAC data can include private manual endpoints.
   const bytes=new TextEncoder().encode(JSON.stringify([name,current?.value||{},runtime.profiles]));
   const digest=await crypto.subtle.digest('SHA-256',bytes);
@@ -990,11 +998,25 @@ function createController(api, firefox=false){
  function run(message){if(library.methods.has(message?.method)||['v2routeChainProbe','v2routeClearToolCache','v2routeWaitToolCache','v2routeBrowseV2Folder'].includes(message?.method))return dispatch(message);return enqueue(()=>dispatch(message));}
  function attach(){api.runtime.onMessage.addListener((message,sender,respond)=>{if(sender.id!==api.runtime.id)return false;if(library.methods.has(message?.method)&&!String(sender.url||'').startsWith(api.runtime.getURL('v2route-ui/')))return false;run(message).then(result=>respond({result}),e=>respond({error:serializeError(e)}));return true;});
   library.attach();
-  const restore=()=>enqueue(()=>{browserTransaction.collectRetired=true;const live=effectiveRoute();return live.name==='system'&&nativeBuiltin(profile('system',live.profiles))?undefined:apply(live.name,true);},async e=>{
+  const delays=[750,2000,5000];
+  let retry=null;
+  const restore=(attempt=0,failedModel=null)=>enqueue(()=>{
+   // A later user edit or successful startup supersedes an outstanding retry.
+   if(failedModel&&failedModel!==model)return;
+   if(retry!==null){clearTimeout(retry);retry=null;}
+   browserTransaction.collectRetired=true;
+   const live=effectiveRoute();
+   return live.name==='system'&&nativeBuiltin(profile('system',live.profiles))?undefined:apply(live.name,true);
+  },async e=>{
    // Restoration, its selection decision and failure handling occupy one queue
    // entry, so a subsequent user selection always runs after the entire restore.
    await persist({...model,zeroRouteError:e.message,zeroRouteErrorInfo:serializeError(e)});
    if(e.code==='URL_PATH_RULE_UNSUPPORTED')return;
+   // Only retry the startup handshake, never a write or a rejected route.
+   if(e.code==='COMPANION_UNAVAILABLE'&&['getState','ensure'].includes(e.params?.command)&&attempt<delays.length){
+    const failed=model;
+    retry=setTimeout(()=>{void restore(attempt+1,failed).catch(()=>{});},delays[attempt]);
+   }
    if(firefox){let nextBlob=null;try{
     const control=await call(api.proxy.settings,'get',{});
     if(['not_controllable','controlled_by_other_extensions'].includes(control?.levelOfControl)||!await call(api.extension,'isAllowedIncognitoAccess'))return;

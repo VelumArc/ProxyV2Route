@@ -8,9 +8,9 @@ Proxy V2Route 对用户数据的使用遵守 [Chrome Web Store 用户数据政�
 
 ## Local storage / 本地保存
 
-Profiles and preferences stay in the browser; imported nodes and their credentials stay in the local companion. These records are not sent to the developer. Browser traffic follows the applied browser proxy. No analytics or result history is collected by the extension.
+Profiles and preferences stay in the browser; imported nodes and their credentials stay in the local companion. These records are not sent to the developer. Browser traffic follows the applied browser proxy. The extension collects no analytics.
 
-情景和界面偏好保存在浏览器中；导入节点及其账密保存在本机组件中，不上传给开发者。浏览器流量经过所选代理；扩展不收集统计，也不保留检测历史。
+情景和界面偏好保存在浏览器中；导入节点及其账密保存在本机组件中，不上传给开发者。浏览器流量经过所选代理；扩展不收集统计数据。
 
 ## Profile backups / 情景备份
 
@@ -18,7 +18,17 @@ Export profiles includes the selected nodes' runtime configurations, credentials
 
 导出情景会将所用节点的运行配置、账号密钥及完整前置链路写入本地下载的 JSON，也包含从本地客户端扫描的节点。导入后保存到目标电脑的私有节点库，并重新分配本地端口。不包含未使用节点、订阅链接和令牌、本机安装路径或检测历史。备份包含各情景最近保存的线路、策略匹配地址及所引用的节点；基础、前置和链式模式中未启用的已保存配置保留在当前浏览器，不包含在可迁移备份中。备份文件未加密，请妥善保管，仅向可信接收者提供。
 
+## Windows installer / Windows 安装器
+
+Only clicking Download installer requests access to api.github.com and release-assets.githubusercontent.com. GitHub receives the usual network information. The in-page download omits credentials and referrer, verifies the published SHA-256 and leaves execution to you. You may decline and install manually.
+
+仅在点击「下载安装器」时申请访问 api.github.com 和 release-assets.githubusercontent.com。GitHub 接收常规联网信息。页内下载不携带登录凭据和来源页，校验公布的 SHA-256 后由你运行文件。可拒绝并手动安装。
+
 ## Exit IP and external tools / 出口 IP 与外部工具
+
+The popup uses the existing ipify result and a local country table from the Windows companion. Only the address family is requested. No IP is sent to the companion or DB-IP for this lookup. Browser session storage may cache the public table and, for up to 30 minutes of display, a country code, timestamp and profile revision. Flags are approximate. The check never delays saving or switching.
+
+弹窗复用 ipify 检测结果，在浏览器内查表。向 Windows 组件只请求 IPv4 或 IPv6 地址表，查询时不会把 IP 发给组件或 DB-IP。浏览器会话内可以缓存公开地址表、国家或地区代码、时间与情景修订标识。国旗仅供参考，缓存结果最多沿用 30 分钟，保存和切换不等待查询。
 
 Opening the popup or IP workspace, successfully switching routes, or requesting status triggers bounded exit-IP checks through ipify. Ping0 reports require optional site access. Firefox also requires the optional locationInfo data permission for IP-based location in these reports; this is not device geolocation access. IP tools pre-fill the current browser exit IP; Globalping sends the displayed target to up to three probes in the selected region only after Start, including a China option. Probe availability varies; ICMP loss alone does not establish filtering. Domain checks use GreatFire. FAST.com is a separate embedded speed provider. Each provider receives normal connection data and handles it under its own privacy policy.
 

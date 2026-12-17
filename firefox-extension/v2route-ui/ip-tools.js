@@ -38,7 +38,7 @@
     if (typeof value !== 'string' || value.length < 2 || value.length > 45) return null;
     if (!value.includes(':')) {
       const octets = ipv4(value);
-      return octets ? { ip: octets.join('.'), version: 4 } : null;
+      return octets ? { ip: octets.join('.'), version: 4, bytes:octets } : null;
     }
     if (!/^[\da-fA-F:.]+$/.test(value)) return null;
     let source = value;
@@ -65,7 +65,7 @@
     }
     const texts = groups.map(n => n.toString(16));
     const ip = bestStart < 0 ? texts.join(':') : texts.slice(0, bestStart).join(':') + '::' + texts.slice(bestStart + bestLength).join(':');
-    return { ip, version: 6 };
+    return { ip, version: 6, bytes:groups.flatMap(n=>[n>>8,n&255]) };
   }
   function nonce() {
     if (root.crypto && typeof root.crypto.getRandomValues === 'function') {
@@ -332,5 +332,5 @@
     if (!parsed) throw failure('BAD_OPTIONS');
     return 'https://ping0.cc/ip/' + encodeURIComponent(parsed.ip);
   }
-  return Object.freeze({ PROVIDERS, runCheck, runPublicReport, parsePublicReport, runDownload, qualityURL });
+  return Object.freeze({ PROVIDERS, addressBytes:value=>address(value)?.bytes, runCheck, runPublicReport, parsePublicReport, runDownload, qualityURL });
 });

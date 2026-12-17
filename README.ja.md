@@ -9,17 +9,19 @@
 
 ---
 
-**公開バージョン：**Chrome 拡張機能 1.2.74 · Firefox 拡張機能 1.2.74 · Windows 連携コンポーネント 1.2.74
+**ストア版拡張機能 1.2.75** · Chrome / Firefox　 **Windows コンポーネントとローカルテスト版 1.2.76**
+
+新しいコンポーネントでは v2rayN の対応する HY2、WireGuard、MASQUE ノードを読み込めます。拡張機能のテスト版は出口の国旗を表示し、前段やチェーンの初期出口に基本プロキシのノードを引き継ぎます。
 
 **動作環境：**Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 
 ## 3 ステップで使い始める
 
 1. **ブラウザー拡張機能をインストール。** [Chrome ウェブストア](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm)または [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/)からインストールできます。
-2. **[Windows 連携コンポーネントをインストール — ノード経由の接続に必須](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)。** Python、Xray、MTR 診断が含まれ、別途インストールする必要はありません。v2rayN は任意のノード取得元、または追従先として使えます。
+2. **[ノード接続に必要な Windows コンポーネントをインストール](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)**　Chrome と Firefox で共用できます。Python、Xray、MTR は同梱されており、v2rayN は任意です。
 3. **接続を確認してインポート・適用。** 拡張機能の設定で接続を再確認します。接続できたら自分のノードやサブスクリプションをインポートし、プロファイルを作成して適用します。最後に IP ツールで出口 IP を確認します。
 
-> Windows インストーラーは現在未署名です。このプロジェクトはプロキシサーバーやサブスクリプションを提供しません。[完全パッケージとソースコード](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.74)
+> Windows インストーラーは現在未署名です。このプロジェクトはプロキシサーバーやサブスクリプションを提供しません。[完全パッケージとソースコード](https://github.com/VelumArc/ProxyV2Route/releases/latest)
 
 [![Proxy V2Route のプロファイル画面](docs/assets/workspace-en.png)](docs/assets/workspace-en.png)
 

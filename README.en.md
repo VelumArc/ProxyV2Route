@@ -9,17 +9,19 @@
 
 ---
 
-**Published versions:** Chrome extension 1.2.74 · Firefox extension 1.2.74 · Windows companion 1.2.74
+**Store extensions 1.2.75** · Chrome / Firefox　 **Windows companion and local builds 1.2.76**
+
+The new companion reads supported HY2, WireGuard and MASQUE nodes from v2rayN. The extension preview shows exit flags and carries the basic exit into a new predecessor or chain configuration.
 
 **Requirements:** Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 
 ## Get started in three steps
 
 1. **Install the browser extension.** Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/).
-2. **[Install the Windows companion — required for node routes](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion).** The installer includes Python, Xray and MTR diagnostics; no separate installation is needed. v2rayN is only an optional node source or Follow endpoint.
+2. **[Install the Windows companion for node routes](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)**　One installation serves Chrome and Firefox. It includes Python, Xray and MTR. v2rayN is optional.
 3. **Check the connection, import and connect.** Open extension **Settings** and click **Check again**. Once connected, import your own nodes or subscriptions, create a profile and click **Apply profile**, then check the exit IP in IP Tools.
 
-> The Windows installer is currently unsigned. This project does not provide proxy servers or subscriptions. [Complete package and source](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.74)
+> The Windows installer is currently unsigned. This project does not provide proxy servers or subscriptions. [Complete package and source](https://github.com/VelumArc/ProxyV2Route/releases/latest)
 
 [![Proxy V2Route profiles workspace](docs/assets/workspace-en.png)](docs/assets/workspace-en.png)
 

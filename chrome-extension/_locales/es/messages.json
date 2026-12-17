@@ -498,19 +498,19 @@
     "message": "Sólo se muestran los campos proporcionados en la página pública, en su idioma original. Las clasificaciones y estimaciones de usuarios compartidos provienen de Ping0."
   },
   "setupTitle": {
-    "message": "Conectar Proxy V2Route"
+    "message": "Componente necesario para nodos proxy"
   },
   "setupIntro": {
-    "message": "Instale el complemento Windows para usar rutas v2rayN o sus propios nodos importados."
+    "message": "El código es abierto. Puedes revisarlo con IA y analizar el instalador con un antivirus. El instalador para Windows no está firmado."
   },
   "setupStepOne": {
-    "message": "Extraiga el paquete Windows completo coincidente a una carpeta permanente."
+    "message": "Descargar instalador"
   },
   "setupStepTwo": {
-    "message": "Abra V2Route-Setup.exe y haga clic en Instalar."
+    "message": "Suma de verificación correcta. Abre el instalador y confirma la instalación. Al volver aquí se comprobará la conexión automáticamente."
   },
   "setupStepThree": {
-    "message": "Regrese aquí y verifique la conexión. Elija la carpeta v2rayN si es necesario."
+    "message": "Si no puedes descargarlo, usa el enlace de abajo en otro dispositivo, copia el archivo a este equipo y ejecútalo."
   },
   "setupCheck": {
     "message": "Verificar conexión"
@@ -519,7 +519,7 @@
     "message": "Guía de instalación ↗"
   },
   "setupDownloadNote": {
-    "message": "Utilice el paquete local Windows correspondiente o siga la guía para compilarlo a partir del código fuente actual."
+    "message": "Falló la descarga o la verificación. Inténtalo de nuevo o usa la instalación sin conexión."
   },
   "chooseFolder": {
     "message": "Elija la carpeta v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Guía de instalación"
   },
   "core_absentHelp": {
-    "message": "Utilice el paquete Windows correspondiente o siga la guía para compilarlo desde el código fuente y luego ejecute la instalación."
+    "message": "Si no puedes descargarlo, usa el enlace de abajo en otro dispositivo, copia el archivo a este equipo y ejecútalo."
   },
   "core_failed": {
     "message": "Falló la operación principal. Inténtelo de nuevo o utilice el paquete completo Windows."
@@ -1854,7 +1854,7 @@
     "message": "Los identificadores de nodos están en conflicto."
   },
   "error_NATIVE_PREDECESSOR_AMBIGUOUS": {
-    "message": "El nombre del predecesor no existe o está duplicado. Seleccione un nodo predecesor concreto."
+    "message": "Hay varios nodos con el mismo nombre. Elige un proxy previo concreto o usa la ruta básica."
   },
   "error_NATIVE_PREDECESSOR_CYCLE": {
     "message": "La cadena de predecesores contiene un ciclo o supera los seis nodos."
@@ -1893,13 +1893,13 @@
     "message": "Este formato de registro de salida personalizada no es compatible."
   },
   "error_NATIVE_UNSUPPORTED_HYSTERIA2": {
-    "message": "Este formato de registro de nodo Hysteria2 no es compatible."
+    "message": "Actualiza el componente de Windows y vuelve a buscar nodos Hysteria 2 en v2rayN."
   },
   "error_NATIVE_UNSUPPORTED_TUIC": {
-    "message": "Esta versión no integra el núcleo sing-box necesario para TUIC."
+    "message": "El núcleo incluido no admite TUIC. Activa la ruta en v2rayN y elige seguir v2rayN."
   },
   "error_NATIVE_UNSUPPORTED_TYPE": {
-    "message": "Este tipo de ruta no es compatible."
+    "message": "Este elemento no se puede usar como nodo independiente."
   },
   "error_NATIVE_V2RAYN_PORT": {
     "message": "El puerto local de v2rayN no es válido."

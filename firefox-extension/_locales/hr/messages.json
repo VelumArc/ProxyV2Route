@@ -498,19 +498,19 @@
     "message": "Prikazana su samo polja navedena na javnoj stranici, na izvornom jeziku. Klasifikacije i procjene koje dijele korisnici su iz Ping0."
   },
   "setupTitle": {
-    "message": "Poveži Proxy V2Route"
+    "message": "Obavezna komponenta za proxy čvorove"
   },
   "setupIntro": {
-    "message": "Instalirajte Windows pratitelja za korištenje v2rayN ruta ili vlastitih uvezenih čvorova."
+    "message": "Izvorni je kod otvoren. Možete ga pregledati uz pomoć umjetne inteligencije i skenirati instalacijsku datoteku antivirusnim programom. Datoteka za Windows nije digitalno potpisana."
   },
   "setupStepOne": {
-    "message": "Izdvojite odgovarajući potpuni paket Windows u trajnu mapu."
+    "message": "Preuzmi instalacijsku datoteku"
   },
   "setupStepTwo": {
-    "message": "Otvorite V2Route-Setup.exe i kliknite Instaliraj."
+    "message": "Kontrolni zbroj je provjeren. Otvorite datoteku i potvrdite instalaciju. Veza će se automatski provjeriti kad se vratite."
   },
   "setupStepThree": {
-    "message": "Vratite se ovdje i provjerite vezu. Ako je potrebno, odaberite mapu v2rayN."
+    "message": "Ako preuzimanje ne radi, otvorite poveznicu ispod na drugom uređaju, kopirajte datoteku na ovo računalo i pokrenite je."
   },
   "setupCheck": {
     "message": "Provjerite vezu"
@@ -519,7 +519,7 @@
     "message": "Vodič za instalaciju ↗"
   },
   "setupDownloadNote": {
-    "message": "Upotrijebite odgovarajući lokalni paket Windows ili slijedite vodič za izgradnju iz trenutnog izvora."
+    "message": "Preuzimanje ili provjera nije uspjela. Pokušajte ponovno ili instalirajte izvan mreže."
   },
   "chooseFolder": {
     "message": "Odaberite mapu v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Vodič za instalaciju"
   },
   "core_absentHelp": {
-    "message": "Upotrijebite odgovarajući paket Windows ili slijedite vodič za izgradnju iz izvora, a zatim pokrenite postavljanje."
+    "message": "Ako preuzimanje ne radi, otvorite poveznicu ispod na drugom uređaju, kopirajte datoteku na ovo računalo i pokrenite je."
   },
   "core_failed": {
     "message": "Operacija jezgre nije uspjela. Pokušajte ponovno ili upotrijebite cijeli paket Windows."

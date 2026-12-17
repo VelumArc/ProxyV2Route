@@ -498,19 +498,19 @@
     "message": "Only fields provided on the public page are shown, in their original language. Classifications and shared-user estimates are from Ping0."
   },
   "setupTitle": {
-    "message": "Connect Proxy V2Route"
+    "message": "Required companion for proxy nodes"
   },
   "setupIntro": {
-    "message": "Install the Windows companion to use v2rayN routes or your own imported nodes."
+    "message": "The companion is open source. You can review the code with AI and scan the installer with antivirus software. The Windows installer is unsigned."
   },
   "setupStepOne": {
-    "message": "Extract the matching complete Windows package to a permanent folder."
+    "message": "Download installer"
   },
   "setupStepTwo": {
-    "message": "Open V2Route-Setup.exe and click Install."
+    "message": "Checksum verified. Open the downloaded installer, confirm installation and return here for an automatic connection check."
   },
   "setupStepThree": {
-    "message": "Return here and check the connection. Choose the v2rayN folder if needed."
+    "message": "Can’t download here? Use the installer link below on another device, then copy the file to this PC and run it."
   },
   "setupCheck": {
     "message": "Check connection"
@@ -519,7 +519,7 @@
     "message": "Installation guide ↗"
   },
   "setupDownloadNote": {
-    "message": "Use the matching local Windows package, or follow the guide to build it from current source."
+    "message": "Download or verification failed. Try again or install offline using the link below."
   },
   "chooseFolder": {
     "message": "Choose v2rayN folder…"
@@ -1542,7 +1542,7 @@
     "message": "Installation guide"
   },
   "core_absentHelp": {
-    "message": "Use the matching Windows package or follow the guide to build it from source, then run setup."
+    "message": "Can’t download here? Use the installer link below on another device, then copy the file to this PC and run it."
   },
   "core_failed": {
     "message": "Core operation failed. Try again or use the complete Windows package."
@@ -1854,7 +1854,7 @@
     "message": "Node identifiers conflict."
   },
   "error_NATIVE_PREDECESSOR_AMBIGUOUS": {
-    "message": "The predecessor name is missing or duplicated. Select a specific predecessor node."
+    "message": "Multiple nodes have this name. Select a specific pre-proxy or use the base route."
   },
   "error_NATIVE_PREDECESSOR_CYCLE": {
     "message": "The predecessor chain contains a cycle or exceeds six nodes."
@@ -1893,13 +1893,13 @@
     "message": "This custom outbound record format is not supported."
   },
   "error_NATIVE_UNSUPPORTED_HYSTERIA2": {
-    "message": "This Hysteria2 node record format is not supported."
+    "message": "Update the Windows companion to scan Hysteria 2 nodes, then rescan v2rayN."
   },
   "error_NATIVE_UNSUPPORTED_TUIC": {
-    "message": "This version does not integrate the sing-box core required for TUIC."
+    "message": "The bundled core does not support TUIC. Use Follow v2rayN to use its active route."
   },
   "error_NATIVE_UNSUPPORTED_TYPE": {
-    "message": "This route type is not supported."
+    "message": "This item cannot be selected as a standalone node."
   },
   "error_NATIVE_V2RAYN_PORT": {
     "message": "The local v2rayN port is invalid."

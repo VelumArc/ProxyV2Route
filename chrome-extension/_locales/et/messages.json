@@ -498,19 +498,19 @@
     "message": "Kuvatakse ainult avalikul lehel esitatud väljad nende algkeeles. Klassifikatsioonid ja jagatud kasutajate hinnangud pärinevad Ping0-st."
   },
   "setupTitle": {
-    "message": "Ühendage Proxy V2Route"
+    "message": "Puhverserveri sõlmede nõutav komponent"
   },
   "setupIntro": {
-    "message": "Installige kaaslane Windows, et kasutada v2rayN marsruute või enda imporditud sõlme."
+    "message": "Lähtekood on avatud. Koodi saab üle vaadata tehisintellektiga ja paigaldusfaili kontrollida viirusetõrjega. Windowsi paigaldusfail pole digiallkirjastatud."
   },
   "setupStepOne": {
-    "message": "Ekstraheerige sobiv täielik Windows pakett püsivasse kausta."
+    "message": "Laadi paigaldusfail alla"
   },
   "setupStepTwo": {
-    "message": "Avage V2Route-Setup.exe ja klõpsake nuppu Installi."
+    "message": "Kontrollsumma klapib. Ava fail ja kinnita paigaldus. Naasmisel kontrollitakse ühendust automaatselt."
   },
   "setupStepThree": {
-    "message": "Naaske siia ja kontrollige ühendust. Vajadusel valige kaust v2rayN."
+    "message": "Kui allalaadimine ei õnnestu, kasuta allolevat linki teises seadmes, kopeeri fail sellesse arvutisse ja käivita see."
   },
   "setupCheck": {
     "message": "Kontrollige ühendust"
@@ -519,7 +519,7 @@
     "message": "Paigaldusjuhend ↗"
   },
   "setupDownloadNote": {
-    "message": "Kasutage sobivat kohalikku Windows paketti või järgige juhendit selle loomiseks praegusest allikast."
+    "message": "Allalaadimine või kontroll nurjus. Proovi uuesti või paigalda võrguühenduseta."
   },
   "chooseFolder": {
     "message": "Valige kaust v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Paigaldusjuhend"
   },
   "core_absentHelp": {
-    "message": "Kasutage sobivat paketti Windows või järgige selle allikast koostamiseks juhendit, seejärel käivitage häälestus."
+    "message": "Kui allalaadimine ei õnnestu, kasuta allolevat linki teises seadmes, kopeeri fail sellesse arvutisse ja käivita see."
   },
   "core_failed": {
     "message": "Põhitoiming ebaõnnestus. Proovige uuesti või kasutage täielikku Windows paketti."

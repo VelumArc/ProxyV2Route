@@ -498,19 +498,19 @@
     "message": "Només es mostren els camps proporcionats a la pàgina pública, en el seu idioma original. Les classificacions i les estimacions d'usuaris compartits són de Ping0."
   },
   "setupTitle": {
-    "message": "Connecta Proxy V2Route"
+    "message": "Component necessari per als nodes de servidor intermediari"
   },
   "setupIntro": {
-    "message": "Instal·leu el complement Windows per utilitzar les rutes v2rayN o els vostres propis nodes importats."
+    "message": "El codi és obert. Pots revisar-lo amb IA i analitzar l’instal·lador amb un antivirus. L’instal·lador per al Windows no està signat."
   },
   "setupStepOne": {
-    "message": "Extraieu el paquet Windows complet coincident a una carpeta permanent."
+    "message": "Baixa l’instal·lador"
   },
   "setupStepTwo": {
-    "message": "Obriu V2Route-Setup.exe i feu clic a Instal·la."
+    "message": "S’ha verificat la suma de comprovació. Obre el fitxer i confirma la instal·lació. En tornar, es comprovarà la connexió automàticament."
   },
   "setupStepThree": {
-    "message": "Torneu aquí i comproveu la connexió. Trieu la carpeta v2rayN si cal."
+    "message": "Si no el pots baixar, fes servir l’enllaç de sota en un altre dispositiu, copia el fitxer en aquest ordinador i executa’l."
   },
   "setupCheck": {
     "message": "Comproveu la connexió"
@@ -519,7 +519,7 @@
     "message": "Guia d'instal·lació ↗"
   },
   "setupDownloadNote": {
-    "message": "Utilitzeu el paquet local Windows coincident o seguiu la guia per crear-lo des de la font actual."
+    "message": "La baixada o la verificació ha fallat. Torna-ho a provar o instal·la’l fora de línia."
   },
   "chooseFolder": {
     "message": "Trieu la carpeta v2rayN..."
@@ -1542,7 +1542,7 @@
     "message": "Guia d'instal·lació"
   },
   "core_absentHelp": {
-    "message": "Utilitzeu el paquet Windows coincident o seguiu la guia per crear-lo des de l'origen i, a continuació, executeu la configuració."
+    "message": "Si no el pots baixar, fes servir l’enllaç de sota en un altre dispositiu, copia el fitxer en aquest ordinador i executa’l."
   },
   "core_failed": {
     "message": "L'operació principal ha fallat. Torneu-ho a provar o utilitzeu el paquet complet Windows."

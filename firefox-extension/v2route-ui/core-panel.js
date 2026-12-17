@@ -42,7 +42,7 @@
           verified?'ready':invalid||unreadable?'error':value.installed?'unverified':'missing');
         versionValue.textContent=value.version||'';versionValue.title=value.path||'';
         versionRow.hidden=!verified||!value.version;
-        canRepair=value.repairSupported!==false;download.hidden=true;
+        canRepair=value.repairSupported!==false;install.hidden=false;download.hidden=true;
         noticeKey='help';notice.textContent=t(noticeKey);
         message?.clear();
       }catch(error){
@@ -51,7 +51,7 @@
         setStatus(disconnected?'nativeMissing':background?error.uiKey:repair?'core_failed':'error_CORE_STATUS_UNAVAILABLE','error',true);
         detail.replaceChildren(V2R.diagnostic(error,repair?'installCore':'coreStatus'));if(!repair||disconnected||background)canRepair=false;
         message?.error(error);
-        download.hidden=false;noticeKey=disconnected?'absentHelp':repair?'failed':'';notice.textContent=noticeKey?t(noticeKey):'';
+        install.hidden=disconnected;download.hidden=false;noticeKey=disconnected?'absentHelp':repair?'failed':'';notice.textContent=noticeKey?t(noticeKey):'';
       }finally{busy=false;check.disabled=false;install.disabled=!canRepair;panel.removeAttribute('aria-busy');if(refreshRequested){refreshRequested=false;if(panel.isConnected)void run();}}
     }
     panel.refreshLabels=()=>{

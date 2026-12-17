@@ -498,19 +498,19 @@
     "message": "Vengono mostrati solo i campi previsti nella pagina pubblica, nella loro lingua originale. Le classificazioni e le stime degli utenti condivisi provengono da Ping0."
   },
   "setupTitle": {
-    "message": "Connetti Proxy V2Route"
+    "message": "Componente necessario per i nodi proxy"
   },
   "setupIntro": {
-    "message": "Installa il compagno Windows per utilizzare i percorsi v2rayN o i tuoi nodi importati."
+    "message": "Il codice è aperto. Puoi esaminarlo con l’IA e controllare il file con un antivirus. Il programma di installazione per Windows non è firmato."
   },
   "setupStepOne": {
-    "message": "Estrarre il pacchetto completo Windows corrispondente in una cartella permanente."
+    "message": "Scarica il programma di installazione"
   },
   "setupStepTwo": {
-    "message": "Aprire V2Route-Setup.exe e fare clic su Installa."
+    "message": "Checksum verificato. Apri il file e conferma l’installazione. Al tuo ritorno la connessione verrà verificata automaticamente."
   },
   "setupStepThree": {
-    "message": "Torna qui e controlla la connessione. Scegli la cartella v2rayN se necessario."
+    "message": "Se non puoi scaricarlo, usa il link sotto su un altro dispositivo, copia il file su questo PC ed eseguilo."
   },
   "setupCheck": {
     "message": "Verificare la connessione"
@@ -519,7 +519,7 @@
     "message": "Guida all'installazione ↗"
   },
   "setupDownloadNote": {
-    "message": "Utilizzare il pacchetto locale Windows corrispondente o seguire la guida per crearlo dal sorgente corrente."
+    "message": "Download o verifica non riusciti. Riprova o installa offline."
   },
   "chooseFolder": {
     "message": "Scegli la cartella v2rayN..."
@@ -1542,7 +1542,7 @@
     "message": "Guida all'installazione"
   },
   "core_absentHelp": {
-    "message": "Utilizzare il pacchetto Windows corrispondente o seguire la guida per crearlo dal sorgente, quindi eseguire l'installazione."
+    "message": "Se non puoi scaricarlo, usa il link sotto su un altro dispositivo, copia il file su questo PC ed eseguilo."
   },
   "core_failed": {
     "message": "Operazione principale non riuscita. Riprovare o utilizzare il pacchetto completo Windows."

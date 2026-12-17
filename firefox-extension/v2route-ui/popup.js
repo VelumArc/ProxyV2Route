@@ -49,7 +49,7 @@
   $('popup-ip-tools').onclick=()=>{chrome.tabs.create({url:chrome.runtime.getURL('v2route-ui/options.html#ip-tools')},()=>{if(chrome.runtime.lastError)error(chrome.runtime.lastError);else window.close();});};
   let statusValue=null;
   function error(value){statusValue=value;$('popup-status').hidden=false;$('popup-status').textContent=value?.key?t(value.key):V2R.errorText(value);}
-  let switching=false,activeName='',lastStatus=null,syncSelection=null,translateSelection=null,closed=false;
+  let exitFlags=null,switching=false,activeName='',lastStatus=null,syncSelection=null,translateSelection=null,closed=false;
   const connection=$('popup-connection'),help=$('popup-connection-help');
   function showHealth(status){
     lastStatus=status;connection.dataset.health=status.status;
@@ -58,7 +58,7 @@
     help.textContent=heading;connection.setAttribute('aria-label',heading+(activeName?' · '+activeName:''));$('popup-current').removeAttribute('title');
     $('popup-health-announcement').textContent=label;
   }
-  const health=V2RHealth.create({inspect:()=>V2R.rpc('v2routeConnectionState',[!!chrome.extension?.inIncognitoContext]),probe:signal=>V2RIP.runCheck({family:'dual',signal,timeoutMs:8000}),onChange:showHealth});
+  const health=V2RHealth.create({inspect:()=>V2R.rpc('v2routeConnectionState',[!!chrome.extension?.inIncognitoContext]),probe:signal=>V2RIP.runCheck({family:'dual',signal,timeoutMs:8000}),onChange:showHealth,onVerified:(result,state,live)=>exitFlags?.observe(result,state,live)});
   showHealth(health.value);
   // Language assets must never delay cached profiles or restart a selection.
   void localeReady.then(language=>{if(closed)return;I18n.set(language);translateLabels();if(statusValue)error(statusValue);if(translateSelection)translateSelection();else if(lastStatus)showHealth(lastStatus);fitLabels();});
@@ -73,7 +73,7 @@
   chrome.proxy?.settings?.onChange?.addListener(settingsChanged);chrome.proxy?.onError?.addListener(proxyError);chrome.storage?.onChanged?.addListener(storageChanged);
   window.addEventListener('pagehide',()=>{closed=true;health.stop();chrome.proxy?.settings?.onChange?.removeListener(settingsChanged);chrome.proxy?.onError?.removeListener(proxyError);chrome.storage?.onChanged?.removeListener(storageChanged);window.removeEventListener('offline',offline);window.removeEventListener('online',online);},{once:true});
   function showIcon(host,p,metadata){
-    host.replaceChildren();const icon=V2R.profileIcon(p,metadata);
+    host.replaceChildren();const icon=V2R.profileIcon(p,exitFlags?exitFlags.metadata(p,metadata):metadata);
     if(icon){const image=el('img','route-icon');image.src=icon;image.alt='';image.onerror=()=>{image.onerror=null;image.src='icons/route.svg';};host.append(image);}
     else host.append(el('span','profile-symbol',p.name==='direct'?'↗':p.name==='system'?'◉':p.profileType==='SwitchProfile'?'⇄':'◆'));
   }
@@ -111,6 +111,15 @@
       if(latest.state.zeroRouteError){error(latest.state.zeroRouteErrorInfo||{message:latest.state.zeroRouteError});health.invalidate('APPLY_FAILED','error');return false;}
       if(!preserveError){$('popup-status').hidden=true;statusValue=null;}return true;
     }
+    function redrawFlags(){
+      if(closed)return;
+      for(const p of all){
+        const icon=icons.get(p.name);
+        if(icon)showIcon(icon,p,countries[p.name]);
+        if(p.name===active)showIcon($('popup-current-icon'),appliedIcon||p,countries[p.name]);
+      }
+    }
+    exitFlags=globalThis.V2RExitCountry?.create(redrawFlags);
     renderProfiles(options);updateSelection('');translateSelection=()=>updateSelection(active);
     const orderAnnouncement=el('span','health-sr-only');orderAnnouncement.setAttribute('role','status');orderAnnouncement.setAttribute('aria-live','polite');document.body.append(orderAnnouncement);
     PopupOrder.attach($('popup-scenarios'),{canStart:()=>!switching,save:async order=>{
@@ -125,11 +134,10 @@
     window.addEventListener('pagehide', () => {textObserver.disconnect();$('popup-scenarios').removeEventListener('scroll',updateScrollHint);}, {once:true});
     syncSelection=async({preserveError=false}={})=>{const generation=++readGeneration;try{const latest=await V2R.read();if(closed||switching||generation!==readGeneration)return;if(renderRead(latest,preserveError)&&!preserveError)check(true);}catch(e){if(!closed&&!switching&&generation===readGeneration){if(!preserveError)error(e);health.invalidate('BACKGROUND','error');}}};
     void syncSelection();
-    // Cached display metadata only: never start the companion, scan nodes, or
-    // hold up profile switching just to render a flag.
+    // Node-label fallback is independent of the verified exit observation.
     if(all.some(p=>p._zeroRouteChoice?.startsWith('node:'))){
       V2R.rpc('v2routeCachedProfileCountries').then(result=>{countries=result||{};
-        for(const p of all){const metadata=countries?.[p.name];if(!metadata||metadata.choice!==p._zeroRouteChoice)continue;showIcon(icons.get(p.name),p,metadata);if(p.name===active)showIcon($('popup-current-icon'),appliedIcon||p,metadata);}
+        redrawFlags();
         fitLabels();
       }).catch(()=>{});
     }

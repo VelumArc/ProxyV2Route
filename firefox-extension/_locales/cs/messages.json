@@ -498,19 +498,19 @@
     "message": "Zobrazují se pouze pole uvedená na veřejné stránce v původním jazyce. Klasifikace a odhady sdílených uživatelů jsou z Ping0."
   },
   "setupTitle": {
-    "message": "Připojit Proxy V2Route"
+    "message": "Povinná součást pro uzly proxy"
   },
   "setupIntro": {
-    "message": "Nainstalujte si doprovodnou položku Windows, abyste mohli používat trasy v2rayN nebo své vlastní importované uzly."
+    "message": "Zdrojový kód je otevřený. Můžete jej zkontrolovat pomocí AI a instalační soubor prověřit antivirem. Instalační soubor pro Windows není podepsán."
   },
   "setupStepOne": {
-    "message": "Rozbalte odpovídající kompletní balíček Windows do trvalé složky."
+    "message": "Stáhnout instalační soubor"
   },
   "setupStepTwo": {
-    "message": "Otevřete V2Route-Setup.exe a klikněte na Instalovat."
+    "message": "Kontrolní součet je v pořádku. Otevřete soubor a potvrďte instalaci. Po návratu se připojení automaticky zkontroluje."
   },
   "setupStepThree": {
-    "message": "Vraťte se sem a zkontrolujte připojení. V případě potřeby vyberte složku v2rayN."
+    "message": "Nelze stáhnout? Použijte odkaz níže na jiném zařízení, zkopírujte soubor do tohoto počítače a spusťte jej."
   },
   "setupCheck": {
     "message": "Zkontrolujte připojení"
@@ -519,7 +519,7 @@
     "message": "Průvodce instalací ↗"
   },
   "setupDownloadNote": {
-    "message": "Použijte odpovídající místní balíček Windows nebo postupujte podle průvodce a sestavte jej z aktuálního zdroje."
+    "message": "Stažení nebo ověření selhalo. Zkuste to znovu nebo použijte offline instalaci."
   },
   "chooseFolder": {
     "message": "Vyberte složku v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Průvodce instalací"
   },
   "core_absentHelp": {
-    "message": "Použijte odpovídající balíček Windows nebo postupujte podle návodu k jeho sestavení ze zdroje a poté spusťte nastavení."
+    "message": "Nelze stáhnout? Použijte odkaz níže na jiném zařízení, zkopírujte soubor do tohoto počítače a spusťte jej."
   },
   "core_failed": {
     "message": "Operace jádra se nezdařila. Zkuste to znovu nebo použijte celý balíček Windows."

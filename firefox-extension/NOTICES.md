@@ -6,6 +6,7 @@ Copyright 2026 V2Route contributors. V2Route frontend, controller and local inte
 Local interoperability development referenced v2rayN 7.25.6 and the public Xray configuration contracts. See SOURCES.md and docs/OUTBOUND-ADAPTER.md in the matching companion source. / 本地互操作开发参考了 v2rayN 7.25.6 与公开 Xray 配置规范；来源与接口见配套源码的 SOURCES.md 和 docs/OUTBOUND-ADAPTER.md。
 
 ## Components / 组件
+- [DB-IP Country Lite, December 2026](https://db-ip.com/db/download/ip-to-country-lite) © DB-IP.com · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Windows companion includes a compressed columnar conversion by Proxy V2Route. The extension queries it locally. / 由 Proxy V2Route 将地址段转换为压缩列式表，随 Windows 组件提供，在扩展本地查询。
 - flag-icons 7.6.0: country flags and country-name data, MIT; https://github.com/lipis/flag-icons. Full license: v2route-assets/FLAG-ICONS-LICENSE. / 国旗与国家名称数据，保留 MIT 许可。
 - V2Route interface artwork, including the neutral follow-source icon, is supplied under GPL-3.0-or-later. / V2Route 界面图形及通用跟随标识按 GPL-3.0-or-later 提供。
 - The separately installed Windows companion includes CPython and Xray-core under their respective licenses, with linked dependency notices and corresponding sources. These executables are not included in the browser extension. / 独立 Windows 组件包含各自许可下的 CPython、Xray-core，附依赖声明与对应源码；浏览器扩展不包含这些程序。

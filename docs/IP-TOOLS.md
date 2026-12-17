@@ -1,5 +1,11 @@
 # IP and network tools / IP 与网络工具
 
+The popup uses the existing ipify result and a local country table from the Windows companion. Only the address family is requested. No IP is sent to the companion or DB-IP for this lookup. Browser session storage may cache the public table and, for up to 30 minutes of display, a country code, timestamp and profile revision. Flags are approximate. The check never delays saving or switching.
+
+弹窗复用 ipify 检测结果，在浏览器内查表。向 Windows 组件只请求 IPv4 或 IPv6 地址表，查询时不会把 IP 发给组件或 DB-IP。浏览器会话内可以缓存公开地址表、国家或地区代码、时间与情景修订标识。国旗仅供参考，缓存结果最多沿用 30 分钟，保存和切换不等待查询。
+
+[IP Geolocation by DB-IP](https://db-ip.com/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The companion stores a compact conversion of the December 2026 Lite country data. The result describes the detected exit, not a device location. / 组件使用转换后的轻量国家库。该结果对应出口网络，不代表设备所在地。
+
 - **IP tests / IP 检测**: Globalping supports Ping, Traceroute and MTR from up to three probes, with global, China, Asia, Europe and North America selections. Availability depends on the selected region. Targets default to the current browser exit IP and remain editable.
 - **Ping.pe** sends the selected IP to ping.pe for ICMP or the IP and selected port to tcp.ping.pe for TCP when submitted. The form can pre-fill the current browser exit IP.
 

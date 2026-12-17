@@ -498,19 +498,19 @@
     "message": "Prikazana so samo polja na javni strani v njihovem izvirnem jeziku. Klasifikacije in ocene uporabnikov v skupni rabi so od Ping0."
   },
   "setupTitle": {
-    "message": "Poveži Proxy V2Route"
+    "message": "Obvezna komponenta za vozlišča posredniškega strežnika"
   },
   "setupIntro": {
-    "message": "Namestite spremljevalca Windows za uporabo poti v2rayN ali lastnih uvoženih vozlišč."
+    "message": "Izvorna koda je odprta. Pregledate jo lahko z UI, namestitveno datoteko pa s protivirusnim programom. Datoteka za Windows ni podpisana."
   },
   "setupStepOne": {
-    "message": "Ekstrahirajte ujemajoči se celoten paket Windows v trajno mapo."
+    "message": "Prenesi namestitveno datoteko"
   },
   "setupStepTwo": {
-    "message": "Odprite V2Route-Setup.exe in kliknite Namesti."
+    "message": "Kontrolna vsota je preverjena. Odprite datoteko in potrdite namestitev. Ob vrnitvi se bo povezava samodejno preverila."
   },
   "setupStepThree": {
-    "message": "Vrnite se sem in preverite povezavo. Po potrebi izberite mapo v2rayN."
+    "message": "Če prenos ni mogoč, uporabite spodnjo povezavo v drugi napravi, kopirajte datoteko v ta računalnik in jo zaženite."
   },
   "setupCheck": {
     "message": "Preverite povezavo"
@@ -519,7 +519,7 @@
     "message": "Navodila za namestitev ↗"
   },
   "setupDownloadNote": {
-    "message": "Uporabite ujemajoči se lokalni paket Windows ali sledite vodniku, da ga zgradite iz trenutnega vira."
+    "message": "Prenos ali preverjanje ni uspelo. Poskusite znova ali namestite brez povezave."
   },
   "chooseFolder": {
     "message": "Izberite mapo v2rayN ..."
@@ -1542,7 +1542,7 @@
     "message": "Navodila za namestitev"
   },
   "core_absentHelp": {
-    "message": "Uporabite ujemajoči se paket Windows ali sledite vodniku, da ga zgradite iz izvorne kode, nato zaženite namestitev."
+    "message": "Če prenos ni mogoč, uporabite spodnjo povezavo v drugi napravi, kopirajte datoteko v ta računalnik in jo zaženite."
   },
   "core_failed": {
     "message": "Operacija jedra ni uspela. Poskusite znova ali uporabite celoten paket Windows."

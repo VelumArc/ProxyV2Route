@@ -498,19 +498,19 @@
     "message": "Seuls les champs fournis sur la page publique sont affichés, dans leur langue d'origine. Les classifications et les estimations des utilisateurs partagés proviennent de Ping0."
   },
   "setupTitle": {
-    "message": "Connecter Proxy V2Route"
+    "message": "Composant requis pour les nœuds proxy"
   },
   "setupIntro": {
-    "message": "Installez le compagnon Windows pour utiliser les routes v2rayN ou vos propres nœuds importés."
+    "message": "Le code source est public. Vous pouvez le faire relire par une IA et analyser le programme d’installation avec un antivirus. Le programme Windows n’est pas signé."
   },
   "setupStepOne": {
-    "message": "Extrayez le package complet Windows correspondant dans un dossier permanent."
+    "message": "Télécharger le programme d’installation"
   },
   "setupStepTwo": {
-    "message": "Ouvrez V2Route-Setup.exe et cliquez sur Installer."
+    "message": "Somme de contrôle vérifiée. Ouvrez le fichier et confirmez l’installation. La connexion sera vérifiée automatiquement à votre retour."
   },
   "setupStepThree": {
-    "message": "Revenez ici et vérifiez la connexion. Choisissez le dossier v2rayN si nécessaire."
+    "message": "En cas de problème, téléchargez le fichier depuis le lien ci-dessous sur un autre appareil, puis copiez-le et lancez-le sur ce PC."
   },
   "setupCheck": {
     "message": "Vérifier la connexion"
@@ -519,7 +519,7 @@
     "message": "Guide d'installation ↗"
   },
   "setupDownloadNote": {
-    "message": "Utilisez le package local Windows correspondant ou suivez le guide pour le créer à partir de la source actuelle."
+    "message": "Échec du téléchargement ou de la vérification. Réessayez ou installez le composant hors ligne."
   },
   "chooseFolder": {
     "message": "Choisissez le dossier v2rayN…"
@@ -1542,7 +1542,7 @@
     "message": "Guide d'installation"
   },
   "core_absentHelp": {
-    "message": "Utilisez le package Windows correspondant ou suivez le guide pour le créer à partir des sources, puis exécutez le programme d'installation."
+    "message": "En cas de problème, téléchargez le fichier depuis le lien ci-dessous sur un autre appareil, puis copiez-le et lancez-le sur ce PC."
   },
   "core_failed": {
     "message": "L'opération principale a échoué. Réessayez ou utilisez le package Windows complet."

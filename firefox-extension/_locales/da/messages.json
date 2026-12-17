@@ -498,19 +498,19 @@
     "message": "Kun felter på den offentlige side vises på deres originalsprog. Klassifikationer og estimater for delte brugere er fra Ping0."
   },
   "setupTitle": {
-    "message": "Tilslut Proxy V2Route"
+    "message": "Påkrævet komponent til proxynoder"
   },
   "setupIntro": {
-    "message": "Installer Windows-ledsageren for at bruge v2rayN-ruter eller dine egne importerede noder."
+    "message": "Kildekoden er åben. Du kan gennemgå den med AI og scanne installationsfilen med antivirus. Installationsfilen til Windows er ikke signeret."
   },
   "setupStepOne": {
-    "message": "Udpak den matchende komplette Windows-pakke til en permanent mappe."
+    "message": "Hent installationsfilen"
   },
   "setupStepTwo": {
-    "message": "Åbn V2Route-Setup.exe, og klik på Installer."
+    "message": "Kontrolsummen er bekræftet. Åbn filen og godkend installationen. Forbindelsen kontrolleres automatisk, når du vender tilbage."
   },
   "setupStepThree": {
-    "message": "Vend tilbage hertil og kontroller forbindelsen. Vælg mappen v2rayN om nødvendigt."
+    "message": "Kan du ikke hente filen? Brug linket nedenfor på en anden enhed, kopier filen til denne pc og kør den."
   },
   "setupCheck": {
     "message": "Kontroller forbindelsen"
@@ -519,7 +519,7 @@
     "message": "Installationsvejledning ↗"
   },
   "setupDownloadNote": {
-    "message": "Brug den matchende lokale Windows-pakke, eller følg guiden for at bygge den fra den aktuelle kilde."
+    "message": "Download eller kontrol mislykkedes. Prøv igen eller installer offline."
   },
   "chooseFolder": {
     "message": "Vælg mappen v2rayN..."
@@ -1542,7 +1542,7 @@
     "message": "Installationsvejledning"
   },
   "core_absentHelp": {
-    "message": "Brug den matchende Windows-pakke eller følg vejledningen for at bygge den fra kilden, og kør derefter opsætningen."
+    "message": "Kan du ikke hente filen? Brug linket nedenfor på en anden enhed, kopier filen til denne pc og kør den."
   },
   "core_failed": {
     "message": "Kernehandling mislykkedes. Prøv igen, eller brug den komplette Windows-pakke."

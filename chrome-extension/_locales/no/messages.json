@@ -498,19 +498,19 @@
     "message": "Bare felt som er oppgitt på den offentlige siden vises på originalspråket. Klassifikasjoner og estimater for delte brukere er fra Ping0."
   },
   "setupTitle": {
-    "message": "Koble til Proxy V2Route"
+    "message": "Nødvendig komponent for proxynoder"
   },
   "setupIntro": {
-    "message": "Installer Windows følgesvenn for å bruke v2rayN ruter eller dine egne importerte noder."
+    "message": "Kildekoden er åpen. Du kan gjennomgå den med KI og skanne installasjonsfilen med antivirus. Installasjonsfilen for Windows er ikke signert."
   },
   "setupStepOne": {
-    "message": "Pakk ut den samsvarende komplette Windows-pakken til en permanent mappe."
+    "message": "Last ned installasjonsfilen"
   },
   "setupStepTwo": {
-    "message": "Åpne V2Route-Setup.exe og klikk på Installer."
+    "message": "Kontrollsummen er bekreftet. Åpne filen og godkjenn installasjonen. Tilkoblingen sjekkes automatisk når du kommer tilbake."
   },
   "setupStepThree": {
-    "message": "Gå tilbake hit og sjekk tilkoblingen. Velg mappen v2rayN om nødvendig."
+    "message": "Får du ikke lastet ned? Bruk lenken under på en annen enhet, kopier filen til denne PC-en og kjør den."
   },
   "setupCheck": {
     "message": "Sjekk tilkoblingen"
@@ -519,7 +519,7 @@
     "message": "Installasjonsveiledning ↗"
   },
   "setupDownloadNote": {
-    "message": "Bruk den matchende lokale Windows-pakken, eller følg veiledningen for å bygge den fra gjeldende kilde."
+    "message": "Nedlasting eller kontroll mislyktes. Prøv igjen eller installer frakoblet."
   },
   "chooseFolder": {
     "message": "Velg mappen v2rayN..."
@@ -1542,7 +1542,7 @@
     "message": "Installasjonsveiledning"
   },
   "core_absentHelp": {
-    "message": "Bruk den matchende Windows-pakken eller følg veiledningen for å bygge den fra kilden, og kjør deretter oppsettet."
+    "message": "Får du ikke lastet ned? Bruk lenken under på en annen enhet, kopier filen til denne PC-en og kjør den."
   },
   "core_failed": {
     "message": "Kjerneoperasjon mislyktes. Prøv igjen eller bruk den komplette Windows-pakken."

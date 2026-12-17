@@ -498,19 +498,19 @@
     "message": "Sunt afișate numai câmpurile furnizate pe pagina publică, în limba lor originală. Clasificările și estimările utilizatorilor partajați sunt de la Ping0."
   },
   "setupTitle": {
-    "message": "Conectare Proxy V2Route"
+    "message": "Componentă necesară pentru nodurile proxy"
   },
   "setupIntro": {
-    "message": "Instalați însoțitorul Windows pentru a utiliza rutele v2rayN sau propriile noduri importate."
+    "message": "Codul este deschis. Îl poți analiza cu IA și poți scana programul de instalare cu un antivirus. Programul pentru Windows nu este semnat."
   },
   "setupStepOne": {
-    "message": "Extrageți pachetul complet potrivit Windows într-un folder permanent."
+    "message": "Descarcă programul de instalare"
   },
   "setupStepTwo": {
-    "message": "Deschideți V2Route-Setup.exe și faceți clic pe Instalare."
+    "message": "Suma de control a fost verificată. Deschide fișierul și confirmă instalarea. Conexiunea va fi verificată automat la revenire."
   },
   "setupStepThree": {
-    "message": "Reveniți aici și verificați conexiunea. Alegeți folderul v2rayN dacă este necesar."
+    "message": "Dacă nu poți descărca fișierul, folosește linkul de mai jos pe alt dispozitiv, copiază-l pe acest PC și rulează-l."
   },
   "setupCheck": {
     "message": "Verificați conexiunea"
@@ -519,7 +519,7 @@
     "message": "Ghid de instalare ↗"
   },
   "setupDownloadNote": {
-    "message": "Folosiți pachetul local Windows potrivit sau urmați ghidul pentru al construi din sursa curentă."
+    "message": "Descărcarea sau verificarea a eșuat. Încearcă din nou sau instalează offline."
   },
   "chooseFolder": {
     "message": "Alegeți folderul v2rayN..."
@@ -1542,7 +1542,7 @@
     "message": "Ghid de instalare"
   },
   "core_absentHelp": {
-    "message": "Utilizați pachetul potrivit Windows sau urmați ghidul pentru a-l crea din sursă, apoi rulați configurarea."
+    "message": "Dacă nu poți descărca fișierul, folosește linkul de mai jos pe alt dispozitiv, copiază-l pe acest PC și rulează-l."
   },
   "core_failed": {
     "message": "Operarea de bază a eșuat. Încercați din nou sau utilizați pachetul complet Windows."

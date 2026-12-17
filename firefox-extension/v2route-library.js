@@ -132,6 +132,21 @@ function systemProxyForURL(url,host,config){
  if(!p)return 'DIRECT';
  return {http:'PROXY',https:'HTTPS',socks4:'SOCKS',socks5:'SOCKS5'}[p.scheme]+' '+(p.host.indexOf(':')>=0?'['+p.host+']':p.host)+':'+p.port;
 }
+function bypasses(p,url){
+ return (p.bypassList||[]).some(x=>storedRulePatterns({conditionType:'BypassCondition',pattern:typeof x==='string'?x:x.pattern}).some(pattern=>matches(pattern,false,url)));
+}
+function matchingRule(p,url){
+ return (p.rules||[]).find(r=>storedRulePatterns(r.condition).some(pattern=>matches(pattern,r.condition.conditionType==='UrlWildcardCondition',url)));
+}
+function checksDefaultExit(p){
+ if(p?.profileType!=='FixedProfile'||p._zeroRouteChoice==='follow')return false;
+ // URL rules can depend on the nonce or a path omitted from browser PACs.
+ if((p.rules||[]).some(r=>r.condition?.conditionType==='UrlWildcardCondition'))return false;
+ try{
+  const url=new URL('https://api64.ipify.org/?format=json');
+  return !bypasses(p,url)&&!matchingRule(p,url);
+ }catch(_){return false;}
+}
 async function transportFor(model,target,readSystem){
  let url;try{url=new URL(target);}catch(_){return unavailable('invalid_subscription_url');}
  if(!['http:','https:'].includes(url.protocol))return unavailable('invalid_subscription_url');
@@ -141,9 +156,9 @@ async function transportFor(model,target,readSystem){
   seen.add(name);
   const p=Object.hasOwn(model.profiles,name)?model.profiles[name]:name==='direct'?{profileType:'DirectProfile'}:name==='system'?{profileType:'SystemProfile'}:null;
   if(!p)return unavailable('profile_missing');
-  if((p.bypassList||[]).some(x=>storedRulePatterns({conditionType:'BypassCondition',pattern:typeof x==='string'?x:x.pattern}).some(pattern=>matches(pattern,false,url))))return unavailable('current_route_direct');
+  if(bypasses(p,url))return unavailable('current_route_direct');
   if(['FixedProfile','SwitchProfile','DirectProfile','SystemProfile'].includes(p.profileType)){
-   const rule=(p.rules||[]).find(r=>storedRulePatterns(r.condition).some(pattern=>matches(pattern,r.condition.conditionType==='UrlWildcardCondition',url)));
+   const rule=matchingRule(p,url);
    if(rule&&Object.hasOwn(rule,'route')){const binding=p._zeroRouteRuleBindings?.[rule.route];return binding?.route===rule.route?endpoint({scheme:'socks5',host:'127.0.0.1',port:binding.port}):unavailable('rule_node_unavailable');}
    if(rule)return pick(rule.profileName);
   }
@@ -247,7 +262,7 @@ function create({api,nativeRequest,resolveTransport}){
  }
  return {run,attach,refresh,tick,saveSchedule,methods:new Set([...Object.keys(METHODS),'v2routeSubscriptionRefresh'])};
 }
-const exported={create,transportFor,wildcard,rulePatterns,storedRulePatterns,addressPatterns,addressMatches,systemProxyForURL,ALARM,SCHEDULE_KEY,COMMANDS};
+const exported={create,transportFor,checksDefaultExit,wildcard,rulePatterns,storedRulePatterns,addressPatterns,addressMatches,systemProxyForURL,ALARM,SCHEDULE_KEY,COMMANDS};
 root.V2RouteLibrary=exported;
 if(typeof module==='object'&&module.exports)module.exports=exported;
 })(typeof globalThis==='object'?globalThis:this);

@@ -498,19 +498,19 @@
     "message": "Vain julkisella sivulla olevat kentät näytetään niiden alkuperäisellä kielellä. Luokitukset ja jaetun käyttäjän arviot ovat peräisin Ping0."
   },
   "setupTitle": {
-    "message": "Yhdistä Proxy V2Route"
+    "message": "Välityspalvelinsolmujen vaatima osa"
   },
   "setupIntro": {
-    "message": "Asenna Windows kumppani käyttääksesi v2rayN reittejä tai omia tuotuja solmuja."
+    "message": "Lähdekoodi on avoin. Voit tarkistaa sen tekoälyllä ja tutkia asennustiedoston virustorjuntaohjelmalla. Windows-asennustiedostoa ei ole allekirjoitettu."
   },
   "setupStepOne": {
-    "message": "Pura vastaava täydellinen Windows-paketti pysyvään kansioon."
+    "message": "Lataa asennustiedosto"
   },
   "setupStepTwo": {
-    "message": "Avaa V2Route-Setup.exe ja napsauta Asenna."
+    "message": "Tarkistussumma täsmää. Avaa tiedosto ja vahvista asennus. Yhteys tarkistetaan automaattisesti, kun palaat."
   },
   "setupStepThree": {
-    "message": "Palaa tähän ja tarkista yhteys. Valitse tarvittaessa v2rayN-kansio."
+    "message": "Jos lataus ei onnistu, avaa alla oleva linkki toisella laitteella, kopioi tiedosto tähän tietokoneeseen ja suorita se."
   },
   "setupCheck": {
     "message": "Tarkista liitäntä"
@@ -519,7 +519,7 @@
     "message": "Asennusopas ↗"
   },
   "setupDownloadNote": {
-    "message": "Käytä vastaavaa paikallista Windows-pakettia tai seuraa ohjetta rakentaaksesi se nykyisestä lähteestä."
+    "message": "Lataus tai tarkistus epäonnistui. Yritä uudelleen tai asenna ilman verkkoyhteyttä."
   },
   "chooseFolder": {
     "message": "Valitse v2rayN kansio…"
@@ -1542,7 +1542,7 @@
     "message": "Asennusopas"
   },
   "core_absentHelp": {
-    "message": "Käytä vastaavaa Windows-pakettia tai noudata ohjetta rakentaaksesi se lähteestä ja suorita sitten asennus."
+    "message": "Jos lataus ei onnistu, avaa alla oleva linkki toisella laitteella, kopioi tiedosto tähän tietokoneeseen ja suorita se."
   },
   "core_failed": {
     "message": "Ydintoiminto epäonnistui. Yritä uudelleen tai käytä koko pakettia Windows."

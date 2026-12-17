@@ -4,6 +4,7 @@ Only the record boundary knows v2rayN column names. Protocol, transport and TLS
 builders consume normalized values. See docs/OUTBOUND-ADAPTER.md for the public
 schema references, accepted compatibility defaults, and implementation history.
 """
+import base64
 from copy import deepcopy
 from dataclasses import dataclass, field
 import ipaddress
@@ -11,12 +12,17 @@ import json
 import re
 
 
-PROTOCOL_BY_ID = {1: 'vmess', 3: 'shadowsocks', 4: 'socks', 5: 'vless', 6: 'trojan', 10: 'http'}
+PROTOCOL_BY_ID = {1: 'vmess', 3: 'shadowsocks', 4: 'socks', 5: 'vless', 6: 'trojan',
+                  7: 'hysteria', 9: 'wireguard', 10: 'http', 14: 'masque'}
 PROTOCOL_FIELDS = {
     'vmess': {'AlterId', 'VmessSecurity'},
     'vless': {'VlessEncryption', 'Flow'},
     'shadowsocks': {'SsMethod', 'Uot'},
-    'socks': set(), 'trojan': set(), 'http': set(),
+    'socks': set(), 'trojan': set(), 'http': {'HttpHeaders'},
+    'hysteria': {'SalamanderPass', 'UpMbps', 'DownMbps', 'Ports', 'HopInterval',
+                 'GeckoMinPacketSize', 'GeckoMaxPacketSize'},
+    'wireguard': {'WgPublicKey', 'WgPresharedKey', 'WgInterfaceAddress', 'WgReserved', 'WgMtu', 'WgDns'},
+    'masque': {'MasquePath', 'MasqueHeaders', 'WarpPublicKey', 'WarpPrivateKey', 'WarpAddress'},
 }
 TRANSPORT_FIELDS = {
     'raw': {'RawHeaderType'},
@@ -53,7 +59,10 @@ SOCKOPT_KEYS = set('mark tcpFastOpen tproxy acceptProxyProtocol domainStrategy d
 
 def invalid(field, explanation='Invalid or unsupported setting'):
     # Do not put user values, credentials, or an entire JSON parse error in logs.
-    raise ValueError(f'{explanation}: {field} / 配置无效或尚未支持：{field}')
+    error = ValueError(f'{explanation}: {field} / 配置无效或尚未支持：{field}')
+    error.code = 'NATIVE_ROUTE_UNAVAILABLE'
+    error.params = {'field': field}
+    raise error
 
 
 def string(value, field, *, required=False, limit=8192):
@@ -69,6 +78,8 @@ def string(value, field, *, required=False, limit=8192):
 
 def integer(value, field, minimum=0, maximum=2**31 - 1):
     if isinstance(value, bool) or not re.fullmatch(r'\d+', str(value)):
+        invalid(field)
+    if len(str(value)) > 12:
         invalid(field)
     number = int(value)
     if not minimum <= number <= maximum:
@@ -112,6 +123,16 @@ def options_for(value, accepted, field):
         if key not in accepted and not inactive(item) and item not in INACTIVE_DEFAULTS.get(key, ()):
             invalid(field, 'Unsupported nondefault option')
     return {key: result[key] for key in accepted if key in result}
+
+
+def certificate_pin(value):
+    pins = string(value, 'CertSha')
+    if not pins:
+        return ''
+    if not all(re.fullmatch(r'(?:[A-Fa-f0-9]{64}|(?:[A-Fa-f0-9]{2}:){31}[A-Fa-f0-9]{2})', pin.strip())
+               for pin in pins.split(',')):
+        invalid('CertSha')
+    return ','.join(pin.strip().replace(':', '') for pin in pins.split(','))
 
 
 def endpoint_address(value):
@@ -171,14 +192,37 @@ def normalize_record(record, application=None):
     for key in ('Extra', 'Finalmask', 'Cert'):
         if not inactive(record.get(key)):
             invalid(key)
-    for key in ('AllowInsecure', 'MuxEnabled'):
-        if record.get(key) not in (None, '', False, 0, 'false', 'False', '0'):
-            invalid(key)
+    disabled = (None, '', False, 0, 'false', 'False', '0')
+    if record.get('MuxEnabled') not in disabled:
+        invalid('MuxEnabled')
+    pin = certificate_pin(record.get('CertSha'))
+    if record.get('AllowInsecure') not in disabled:
+        # Some subscriptions keep a stale flag alongside the explicit SHA-256
+        # pin. A valid pin always remains mandatory for this combination.
+        if record.get('AllowInsecure') not in (True, 1, 'true', 'True', '1') or not pin:
+            invalid('AllowInsecure')
+    options = options_for(record.get('ProtoExtra'), PROTOCOL_FIELDS[protocol], 'protocol options')
+    if protocol == 'hysteria':
+        defaults = object_value(application.get('HysteriaItem'), 'Hysteria defaults')
+        for key in ('UpMbps', 'DownMbps'):
+            if options.get(key) in (None, '', -1, '-1'):
+                options[key] = defaults.get(key) or 0
+        if options.get('HopInterval') in (None, ''):
+            interval = integer(defaults.get('HopInterval') or 0, 'Hysteria interval')
+            options['HopInterval'] = interval if interval >= 5 else 30
+        if record.get('Ports'):
+            if options.get('Ports') and record['Ports'] != options['Ports']:
+                invalid('Hysteria ports')
+            options['Ports'] = record['Ports']
     raw_network = record.get('Network')
     if raw_network is not None and not isinstance(raw_network, str):
         invalid('transport')
     network = raw_network or 'raw'
     network = 'raw' if network == 'tcp' else network
+    if protocol in ('hysteria', 'masque', 'wireguard'):
+        if network not in ('raw', protocol):
+            invalid('transport')
+        network = 'raw'  # QUIC and WireGuard own their transport.
     if not isinstance(network, str) or network not in TRANSPORT_FIELDS:
         invalid('transport')
     transport_options = options_for(record.get('TransportExtra'), TRANSPORT_FIELDS[network], 'transport options')
@@ -188,7 +232,11 @@ def normalize_record(record, application=None):
     raw_security = record.get('StreamSecurity')
     if raw_security is not None and not isinstance(raw_security, str):
         invalid('transport security')
-    security_kind = raw_security or 'none'
+    security_kind = raw_security or ('tls' if protocol in ('hysteria', 'masque') else 'none')
+    if protocol in ('hysteria', 'masque') and security_kind != 'tls':
+        invalid('TLS')
+    if protocol == 'wireguard' and security_kind != 'none':
+        invalid('WireGuard transport')
     if security_kind not in ('none', 'tls', 'reality'):
         invalid('transport security')
     values = {key: string(record.get(source), key) for key, source in {
@@ -197,6 +245,7 @@ def normalize_record(record, application=None):
         'mldsa_verify': 'Mldsa65Verify', 'cert_pin': 'CertSha',
         'ech': 'EchConfigList', 'verify_name': 'VerifyPeerCertByName',
     }.items()}
+    values['cert_pin'] = pin
     if security_kind == 'none' and any(values.values()):
         invalid('TLS/Reality fields without transport security')
     reality_only = ('public_key', 'short_id', 'spider', 'mldsa_verify')
@@ -215,8 +264,7 @@ def normalize_record(record, application=None):
     node = Node(protocol, endpoint_address(record.get('Address')),
         integer(record.get('Port'), 'port', 1, 65535),
         string(record.get('Password'), 'credential'), string(record.get('Username'), 'username'),
-        options_for(record.get('ProtoExtra'), PROTOCOL_FIELDS[protocol], 'protocol options'),
-        transport, Security(security_kind, values))
+        options, transport, Security(security_kind, values))
     return node
 
 
@@ -267,12 +315,152 @@ def socks_settings(node):
     return {'user': node.username, 'pass': node.credential} if node.username else {}
 
 
+def headers(value, *, lines=False):
+    if lines and isinstance(value, str) and not value.lstrip().startswith('{'):
+        pairs = []
+        for line in value.splitlines():
+            if not line.strip():
+                continue
+            key, colon, item = line.partition(':')
+            if not colon:
+                invalid('HTTP headers')
+            pairs.append((key.strip(), item.strip()))
+    else:
+        pairs = object_value(value, 'HTTP headers').items()
+    result = {}
+    names = {}
+    for key, val in pairs:
+        if not isinstance(key, str) or not re.fullmatch(r"[!#$%&'*+.^_|~0-9A-Za-z-]+", key):
+            invalid('HTTP header name')
+        name = names.setdefault(key.lower(), key)
+        if name in result:
+            if not lines or name.lower() == 'authorization':
+                invalid('duplicate HTTP header')
+            result[name] += ', ' + string(val, 'HTTP header')
+        else:
+            result[name] = string(val, 'HTTP header')
+    return result
+
+
+def http_settings(node):
+    settings = socks_settings(node)
+    if node.options.get('HttpHeaders'):
+        settings['headers'] = headers(node.options['HttpHeaders'])
+    return settings
+
+
+def _range(value, field, maximum, minimum=1):
+    parts = str(value).split('-')
+    if len(parts) > 2:
+        invalid(field)
+    bounds = [integer(part.strip(), field, minimum, maximum) for part in parts]
+    if bounds[0] > bounds[-1]:
+        invalid(field)
+    return '-'.join(map(str, bounds))
+
+
+def hysteria_mask(options):
+    quic = {}
+    for key, target in (('UpMbps', 'brutalUp'), ('DownMbps', 'brutalDown')):
+        speed = integer(options.get(key, 0), key)
+        if speed:
+            quic[target] = f'{speed}mbps'
+    quic['congestion'] = 'brutal' if quic else 'bbr'
+    udp = []
+    password = string(options.get('SalamanderPass'), 'Salamander').strip()
+    minimum, maximum = options.get('GeckoMinPacketSize'), options.get('GeckoMaxPacketSize')
+    if minimum or maximum:
+        if not password:
+            invalid('Gecko')
+        size = _range(f'{minimum}-{maximum}', 'Gecko', 2048)
+    if password:
+        settings = {'password': password}
+        if minimum or maximum:
+            settings['packetSize'] = size
+        udp.append({'type': 'salamander', 'settings': settings})
+    elif options.get('SalamanderPass'):
+        invalid('Salamander')
+    ports = string(options.get('Ports'), 'Hysteria ports')
+    if ports:
+        remote = ','.join(_range(item, 'Hysteria ports', 65535)
+                          for item in ports.replace(':', '-').split(','))
+        interval = _range(options.get('HopInterval', 30), 'Hysteria interval', 2**31 - 1, minimum=5)
+        udp.append({'type': 'udphop', 'settings': {'mode': 'intervallocal,intervalremote',
+                    'interval': interval, 'remotePorts': remote}})
+    return {'quicParams': quic, **({'udp': udp} if udp else {})}
+
+
+def _key(value, field):
+    value = string(value, field, required=True)
+    if re.fullmatch('[a-fA-F0-9]{64}', value):
+        return base64.b64encode(bytes.fromhex(value)).decode('ascii')
+    try:
+        raw = base64.b64decode(value + '=' * (-len(value) % 4), altchars=b'-_', validate=True)
+    except ValueError:
+        invalid(field)
+    if len(raw) != 32:
+        invalid(field)
+    return base64.b64encode(raw).decode('ascii')
+
+
+def _addresses(value, field, *, network=False):
+    values = string(value, field, required=True).split(',')
+    try:
+        parse = ipaddress.ip_interface if network else ipaddress.ip_address
+        for item in values:
+            parse(item.strip())
+    except ValueError:
+        invalid(field)
+    return [item.strip() for item in values]
+
+
+def wireguard_settings(node):
+    options = node.options
+    host = f'[{node.address}]' if ':' in node.address else node.address
+    peer = {'endpoint': f'{host}:{node.port}', 'publicKey': _key(options.get('WgPublicKey'), 'WgPublicKey')}
+    if options.get('WgPresharedKey'):
+        peer['preSharedKey'] = _key(options['WgPresharedKey'], 'WgPresharedKey')
+    settings = {'secretKey': _key(node.credential, 'WireGuard key'), 'peers': [peer], 'noKernelTun': True,
+                'address': _addresses(options.get('WgInterfaceAddress') or '172.16.0.2/32', 'WgInterfaceAddress', network=True),
+                'mtu': integer(options.get('WgMtu') or 1280, 'WgMtu', 576, 65535)}
+    if options.get('WgReserved'):
+        values = string(options['WgReserved'], 'WgReserved').split(',')
+        if len(values) != 3:
+            invalid('WgReserved')
+        settings['reserved'] = [integer(v.strip(), 'WgReserved', 0, 255) for v in values]
+    if options.get('WgDns'):
+        settings['remoteDNS'] = _addresses(options['WgDns'], 'WgDns')
+    return settings
+
+
+def masque_transport(node):
+    options = node.options
+    settings = {}
+    if options.get('MasquePath'):
+        settings['path'] = string(options['MasquePath'], 'MASQUE path')
+    values = headers(options.get('MasqueHeaders'), lines=True)
+    if node.username or node.credential:
+        if any(key.lower() == 'authorization' for key in values):
+            invalid('MASQUE authentication')
+        pair = f'{node.username}:{node.credential}'.encode()
+        values['Authorization'] = 'Basic ' + base64.b64encode(pair).decode('ascii')
+    if values:
+        settings['headers'] = values
+    if any(options.get(key) for key in ('WarpPublicKey', 'WarpPrivateKey', 'WarpAddress')):
+        settings['warp'] = {
+            'privateKey': _key(options.get('WarpPrivateKey'), 'WarpPrivateKey'),
+            'publicKey': _key(options.get('WarpPublicKey'), 'WarpPublicKey'),
+            'address': _addresses(options.get('WarpAddress'), 'WarpAddress', network=True)}
+    return settings
+
+
 def trojan_settings(node):
     return {'password': _required_credential(node)}
 
 
 PROTOCOL_COMPILERS = {'vmess': vmess_settings, 'vless': vless_settings,
-    'shadowsocks': shadowsocks_settings, 'socks': socks_settings, 'trojan': trojan_settings, 'http': socks_settings}
+    'shadowsocks': shadowsocks_settings, 'socks': socks_settings, 'trojan': trojan_settings, 'http': http_settings,
+    'hysteria': lambda _: {'version': 2}, 'masque': lambda _: {}}
 
 
 def http_transport(transport):
@@ -407,9 +595,17 @@ def reality_settings(security):
 
 def compile_node(node, tag):
     """Build one outbound from the internal model; no DB or filesystem access."""
-    settings = {'address': node.address, 'port': node.port,
-                **PROTOCOL_COMPILERS[node.protocol](node)}
     stream = compile_transport(node.transport)
+    if node.protocol == 'wireguard':
+        settings = wireguard_settings(node)
+    else:
+        settings = {'address': node.address, 'port': node.port,
+                    **PROTOCOL_COMPILERS[node.protocol](node)}
+    if node.protocol == 'hysteria':
+        stream.update(network='hysteria', hysteriaSettings={'version': 2, 'auth': _required_credential(node)},
+                      finalmask=hysteria_mask(node.options))
+    elif node.protocol == 'masque':
+        stream.update(network='masque', masqueSettings=masque_transport(node))
     if node.security.kind != 'none':
         compiler = {'tls': tls_settings, 'reality': reality_settings}[node.security.kind]
         stream['security'] = node.security.kind
