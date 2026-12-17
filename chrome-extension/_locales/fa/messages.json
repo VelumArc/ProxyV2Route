@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "متصل · بیکار"
   },
+  "routeNotReady": {
+    "message": "مسیر پروکسی آماده نیست"
+  },
   "bypass": {
     "message": "فهرست دور زدن"
   },
@@ -1035,7 +1038,7 @@
     "message": "تعویض…"
   },
   "updatedElsewhere": {
-    "message": "این نمایه در پنجره دیگری تغییر کرد. قبل از ذخیره آن را دوباره باز کنید."
+    "message": "این نمایه در پنجره‌ای دیگر تغییر کرده است. تغییرات مورد نیاز را کپی کنید و برای بارگیری مجدد «لغو» را بزنید."
   },
   "choose": {
     "message": "انتخاب کنید"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "قواعد گره به پشتیبان قابل‌انتقال با قالب 3 نیاز دارند"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} از v2rayN پیروی می‌کند. پیش از صدور، یک گره مشخص انتخاب کنید و تغییرات را ذخیره کنید."
+  },
+  "nlOldSource": {
+    "message": "نگه‌داشته‌شده از اشتراک قبلی"
+  },
+  "nodeCountOne": {
+    "message": "گره"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "پشتیبان باید شامل مسیر مستقل گره باشد"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "پشتیبان حداکثر از {limit} مسیر گره پشتیبانی می‌کند"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "صدور {name} ممکن نیست. گره‌ها و زنجیره را بررسی کنید، تغییرات را ذخیره و دوباره تلاش کنید."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "مسیر گره در پشتیبان ناقص است"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "عملیات مؤلفه همراه محلی ناموفق بود. جزئیات فنی را ببینید."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "مرورگر اجازه دسترسی به مؤلفه محلی را نداد."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "مؤلفه همراه V2Route را نصب یا تعمیر کنید"

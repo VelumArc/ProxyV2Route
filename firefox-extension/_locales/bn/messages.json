@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "সংযুক্ত · নিষ্ক্রিয়"
   },
+  "routeNotReady": {
+    "message": "প্রক্সি রুট প্রস্তুত নয়"
+  },
   "bypass": {
     "message": "বাইপাস তালিকা"
   },
@@ -1035,7 +1038,7 @@
     "message": "স্যুইচ করা হচ্ছে..."
   },
   "updatedElsewhere": {
-    "message": "এই প্রোফাইলটি অন্য উইন্ডোতে পরিবর্তিত হয়েছে। সংরক্ষণ করার আগে এটি পুনরায় খুলুন।"
+    "message": "অন্য উইন্ডোতে এই প্রোফাইল বদলেছে। যা রাখতে চান তা কপি করুন, তারপর আবার লোড করতে “বাতিল” বেছে নিন।"
   },
   "choose": {
     "message": "চয়ন করুন"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "নোড নিয়মের জন্য ফরম্যাট 3-এর বহনযোগ্য ব্যাকআপ প্রয়োজন"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} v2rayN অনুসরণ করে। এক্সপোর্ট করার আগে একটি নির্দিষ্ট নোড বেছে নিয়ে সংরক্ষণ করুন।"
+  },
+  "nlOldSource": {
+    "message": "আগের সাবস্ক্রিপশন থেকে রাখা"
+  },
+  "nodeCountOne": {
+    "message": "নোড"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "ব্যাকআপে একটি স্বতন্ত্র নোড পথ থাকতে হবে"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "ব্যাকআপে সর্বাধিক {limit}টি নোড পথ থাকতে পারে"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} এক্সপোর্ট করা যায়নি। নোড ও চেইন পরীক্ষা করে সংরক্ষণ করুন এবং আবার চেষ্টা করুন।"
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "ব্যাকআপের নোড পথ অসম্পূর্ণ"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "স্থানীয় সহায়ক উপাদানের কাজটি ব্যর্থ হয়েছে। প্রযুক্তিগত বিবরণ দেখুন।"
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "ব্রাউজার স্থানীয় উপাদানে অ্যাক্সেসের অনুমতি দেয়নি।"
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route সহায়ক উপাদান ইনস্টল বা মেরামত করুন"

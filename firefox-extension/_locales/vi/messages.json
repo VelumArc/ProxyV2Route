@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Đã kết nối · Nhàn rỗi"
   },
+  "routeNotReady": {
+    "message": "Tuyến proxy chưa sẵn sàng"
+  },
   "bypass": {
     "message": "Danh sách bỏ qua"
   },
@@ -1035,7 +1038,7 @@
     "message": "Đang chuyển đổi…"
   },
   "updatedElsewhere": {
-    "message": "Cấu hình này đã thay đổi trong một cửa sổ khác. Mở lại nó trước khi lưu."
+    "message": "Hồ sơ đã thay đổi trong cửa sổ khác. Sao chép phần muốn giữ rồi chọn Hủy bỏ để tải lại."
   },
   "choose": {
     "message": "Chọn"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Quy tắc nút yêu cầu bản sao lưu di động định dạng 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} đang dùng nút hiện tại của v2rayN. Hãy chọn một nút cụ thể và lưu thay đổi trước khi xuất."
+  },
+  "nlOldSource": {
+    "message": "Giữ lại từ đăng ký trước"
+  },
+  "nodeCountOne": {
+    "message": "nút"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Bản sao lưu phải chứa đường dẫn nút độc lập"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Bản sao lưu hỗ trợ tối đa {limit} đường dẫn nút"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Không thể xuất “{name}”. Hãy kiểm tra các nút và chuỗi proxy, lưu rồi thử lại."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Đường dẫn nút trong bản sao lưu chưa đầy đủ"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Thao tác của ứng dụng đồng hành cục bộ thất bại. Xem chi tiết kỹ thuật."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Trình duyệt đã từ chối quyền truy cập vào thành phần cục bộ."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Cài đặt hoặc sửa V2Route Companion"

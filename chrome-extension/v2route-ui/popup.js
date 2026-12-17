@@ -37,6 +37,7 @@
       }
       label.style.fontSize = Math.floor(lower * 100) / 100 + 'px';
     }
+    updateHealthTip();
   }
   function translateLabels(){
     $('popup-intro').textContent=t('popupIntro');$('popup-settings').title=t('openSettings');$('popup-settings').setAttribute('aria-label',t('openSettings'));
@@ -51,14 +52,27 @@
   function error(value){statusValue=value;$('popup-status').hidden=false;$('popup-status').textContent=value?.key?t(value.key):V2R.errorText(value);}
   let exitFlags=null,switching=false,activeName='',lastStatus=null,syncSelection=null,translateSelection=null,closed=false;
   const connection=$('popup-connection'),help=$('popup-connection-help');
+  function updateHealthTip(){
+    const current=$('popup-current');
+    const text=current.scrollWidth>current.clientWidth+1 ? connection.getAttribute('aria-label') : help.dataset.heading;
+    if(text&&text!==help.textContent)help.textContent=text;
+  }
+  function clearControlWarning(){
+    if(statusValue?.key!=='externalControl')return;
+    $('popup-status').hidden=true;statusValue=null;
+  }
   function showHealth(status){
     lastStatus=status;connection.dataset.health=status.status;
+    // Rechecking browser settings can change control without a model write.
+    // Keep unrelated failures, including errors from a user-initiated switch.
+    if(status.code==='OVERRIDDEN'&&!statusValue)error({key:'externalControl'});
+    if(status.profile&&['OK','NOT_APPLIED','UNVERIFIED','APPLY_FAILED'].includes(status.code))clearControlWarning();
     const label=t('health'+({ok:'Ok',error:'Error',checking:'Checking',unknown:'Unknown'}[status.status]||'Unknown'));
     const heading=t('healthLabel')+' · '+label;
-    help.textContent=heading;connection.setAttribute('aria-label',heading+(activeName?' · '+activeName:''));$('popup-current').removeAttribute('title');
+    help.dataset.heading=heading;connection.setAttribute('aria-label',heading+(activeName?' · '+activeName:''));updateHealthTip();
     $('popup-health-announcement').textContent=label;
   }
-  const health=V2RHealth.create({inspect:()=>V2R.rpc('v2routeConnectionState',[!!chrome.extension?.inIncognitoContext]),probe:signal=>V2RIP.runCheck({family:'dual',signal,timeoutMs:8000}),onChange:showHealth,onVerified:(result,state,live)=>exitFlags?.observe(result,state,live)});
+  const health=V2RHealth.create({inspect:()=>V2R.rpc('v2routeConnectionState',[!!chrome.extension?.inIncognitoContext]),probe:signal=>V2RIP.runCheck({family:'dual',signal,timeoutMs:8000}),onChange:showHealth,onReady:clearControlWarning,onVerified:(result,state,live)=>exitFlags?.observe(result,state,live)});
   showHealth(health.value);
   // Language assets must never delay cached profiles or restart a selection.
   void localeReady.then(language=>{if(closed)return;I18n.set(language);translateLabels();if(statusValue)error(statusValue);if(translateSelection)translateSelection();else if(lastStatus)showHealth(lastStatus);fitLabels();});
@@ -68,10 +82,15 @@
   const offline=()=>health.invalidate('OFFLINE','error'),online=()=>check(true);
   window.addEventListener('offline',offline);window.addEventListener('online',online);
   const settingsChanged=()=>{health.invalidate('CHANGED');if(!switching)check(true);};
-  const proxyError=()=>health.invalidate('PROXY_ERROR','error');
-  const storageChanged=(changes,area)=>{if(area==='local'&&changes.v2routeModel&&!switching){health.invalidate('CHANGED');syncSelection?.();}};
-  chrome.proxy?.settings?.onChange?.addListener(settingsChanged);chrome.proxy?.onProxyError?.addListener(proxyError);chrome.proxy?.onError?.addListener(proxyError);chrome.storage?.onChanged?.addListener(storageChanged);
-  window.addEventListener('pagehide',()=>{closed=true;health.stop();chrome.proxy?.settings?.onChange?.removeListener(settingsChanged);chrome.proxy?.onProxyError?.removeListener(proxyError);chrome.proxy?.onError?.removeListener(proxyError);chrome.storage?.onChanged?.removeListener(storageChanged);window.removeEventListener('offline',offline);window.removeEventListener('online',online);},{once:true});
+  const proxyError=event=>{
+    // Chromium reports a rejected CONNECT for *any* destination, even in
+    // another tab. If the exit check itself failed, its probe rejects too.
+    if(event?.error==='net::ERR_TUNNEL_CONNECTION_FAILED')return;
+    health.invalidate('PROXY_ERROR','error');
+  };
+  const stopWatching=V2R.watchProfiles(()=>{if(!switching&&!closed){health.invalidate('CHANGED');syncSelection?.();}},()=>switching||closed);
+  chrome.proxy?.settings?.onChange?.addListener(settingsChanged);chrome.proxy?.onProxyError?.addListener(proxyError);chrome.proxy?.onError?.addListener(proxyError);
+  window.addEventListener('pagehide',()=>{closed=true;health.stop();chrome.proxy?.settings?.onChange?.removeListener(settingsChanged);chrome.proxy?.onProxyError?.removeListener(proxyError);chrome.proxy?.onError?.removeListener(proxyError);stopWatching();window.removeEventListener('offline',offline);window.removeEventListener('online',online);},{once:true});
   function showIcon(host,p,metadata){
     host.replaceChildren();const icon=V2R.profileIcon(p,exitFlags?exitFlags.metadata(p,metadata):metadata);
     if(icon){const image=el('img','route-icon');image.src=icon;image.alt='';image.onerror=()=>{image.onerror=null;image.src='icons/route.svg';};host.append(image);}
@@ -82,7 +101,7 @@
   try{const options=await V2R.popupProfiles();if(closed)return;const all=[],host=$('popup-profiles'),icons=new Map();let active='',appliedIcon=null,countries={},readGeneration=0,profileSignature='',textObserver=null,selectionConfirmed=false;
     function updateSelection(name){
       active=name;const current=all.find(p=>p.name===active);
-      $('popup-current').textContent=(active==='direct'?t('direct'):active==='system'?t('system'):active)||t('healthUnknown');$('popup-current').title=$('popup-current').textContent;
+      $('popup-current').textContent=(active==='direct'?t('direct'):active==='system'?t('system'):active)||t('healthUnknown');$('popup-current').dir='auto';
       activeName=$('popup-current').textContent;if(lastStatus)showHealth(lastStatus);
       if(current)showIcon($('popup-current-icon'),appliedIcon||current,countries[active]);else $('popup-current-icon').replaceChildren();
       for(const row of host.querySelectorAll('.popup-profile')){const selected=row.dataset.profile===active;row.classList.toggle('active',selected);row.setAttribute('aria-pressed',String(selected));row.querySelector('.check')?.remove();if(selected){const check=el('span','check','✓');check.setAttribute('aria-hidden','true');row.append(check);}}
@@ -97,8 +116,12 @@
       icons.clear();$('popup-builtins').replaceChildren();$('popup-scenarios').replaceChildren();
     for(const p of all){const selected=p.name===active,row=el('button','popup-profile'+(selected?' active':''));row.type='button';row.dataset.profile=p.name;row.dataset.orderKey=PopupOrder.key(p);if(p.name!=='direct'&&p.name!=='system')row.setAttribute('aria-description',t('popupOrderHelp'));row.setAttribute('aria-pressed',String(selected));
       const icon=el('span','popup-icon-slot');icon.setAttribute('aria-hidden','true');showIcon(icon,p,countries[p.name]);icons.set(p.name,icon);row.append(icon);
-      const text=p.name==='direct'?t('direct'):p.name==='system'?t('system'):p.name;row.append(el('span','grow',text));row.title=text;if(selected){const check=el('span','check','✓');check.setAttribute('aria-hidden','true');row.append(check);}
-      row.onclick=async()=>{if(row.disabled||switching)return;switching=true;++readGeneration;health.invalidate('SWITCHING','checking');for(const b of host.querySelectorAll('button'))b.disabled=true;row.setAttribute('aria-busy','true');$('popup-status').hidden=true;statusValue=null;let applied=false,failed=false;try{await V2R.rpc('applyProfile',[p.name]);const latest=await V2R.read();if(!closed)applied=renderRead(latest);}catch(e){failed=true;if(!closed){error(e);health.invalidate('APPLY_FAILED','error');}}finally{switching=false;row.removeAttribute('aria-busy');for(const b of host.querySelectorAll('button'))b.disabled=false;if(applied)check(true);else if(failed&&!closed)void syncSelection({preserveError:true});}};
+      const text=p.name==='direct'?t('direct'):p.name==='system'?t('system'):p.name;const label=el('span','grow',text);label.dir='auto';row.append(label);row.title=text;if(selected){const check=el('span','check','✓');check.setAttribute('aria-hidden','true');row.append(check);}
+      row.onclick=async event=>{if(row.disabled||switching)return;const restoreFocus=event.detail===0&&document.activeElement===row;switching=true;++readGeneration;health.invalidate('SWITCHING','checking');for(const b of host.querySelectorAll('button'))b.disabled=true;row.setAttribute('aria-busy','true');$('popup-status').hidden=true;statusValue=null;let applied=false,failed=false;try{await V2R.rpc('applyProfile',[p.name]);const latest=await V2R.read();if(!closed)applied=renderRead(latest);}catch(e){failed=true;if(!closed){error(e);health.invalidate('APPLY_FAILED','error');}}finally{switching=false;row.removeAttribute('aria-busy');for(const b of host.querySelectorAll('button'))b.disabled=false;
+        if(restoreFocus&&!closed&&document.activeElement===document.body){
+          [...host.querySelectorAll('.popup-profile')].find(b=>b.dataset.profile===p.name)?.focus({preventScroll:true});
+        }
+        if(applied)check(true);else if(failed&&!closed)void syncSelection({preserveError:true});}};
       (p.name==='direct'||p.name==='system'?$('popup-builtins'):$('popup-scenarios')).append(row);
     }
       $('popup-scenarios').scrollTop=scrollTop;
@@ -123,7 +146,7 @@
     renderProfiles(options);updateSelection('');translateSelection=()=>updateSelection(active);
     const orderAnnouncement=el('span','health-sr-only');orderAnnouncement.setAttribute('role','status');orderAnnouncement.setAttribute('aria-live','polite');document.body.append(orderAnnouncement);
     PopupOrder.attach($('popup-scenarios'),{canStart:()=>!switching,save:async order=>{
-      const latest=await V2R.prefsGet();await V2R.prefsSet({...latest,popupProfileOrder:order});prefs.popupProfileOrder=order;
+      await V2R.updatePrefs(()=>({popupProfileOrder:order}));prefs.popupProfileOrder=order;
     },onError:errorValue=>error(errorValue),onSaved:()=>{orderAnnouncement.textContent=t('popupOrderSaved');}});
     fitLabels();
     function observeLabels(){textObserver.observe($('popup-scenarios'));for(const label of document.querySelectorAll('#popup-current, .popup-profile .grow, .popup-tool>span'))textObserver.observe(label);}

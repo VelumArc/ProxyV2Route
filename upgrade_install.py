@@ -14,6 +14,7 @@ import uuid
 ROOT=Path(__file__).resolve().parent
 NO_WINDOW=0x08000000
 STATE_FILES={'settings.json':1024*1024,'private/imported-nodes.json':16*1024*1024,
+             'private/saved-node-refs.json':16*1024*1024,
              'data/host-settings.json':65536,'data/v2-location.json':65536}
 
 def digest(raw):return hashlib.sha256(raw).hexdigest()
@@ -192,8 +193,6 @@ class Upgrade:
     def capture_baseline(self,source):
         import discovery
         import routes
-        import sqlite3
-        from contextlib import closing
         path=state_file(source,'settings.json')
         raw=path.read_bytes() if path.exists() else None
         saved=routes.normalize_settings(json.loads(raw.decode('utf-8-sig'))) if raw else routes.default_settings()
@@ -206,7 +205,7 @@ class Upgrade:
         else:
             # Offline preflight never launches the old backend or rewrites its
             # cache. Candidate paths and node records are read only.
-            gui={'CoreBasicItem':{},'Inbound':[]};nodes={};groups={};selected=None
+            selected=None
             cache=state_file(source,'data/v2-location.json')
             cached=json.loads(cache.read_text(encoding='utf-8-sig')) if cache.exists() else {}
             if cached.get('path') and discovery.validate_root(cached['path'])['valid']:selected=cached['path']
@@ -214,21 +213,13 @@ class Upgrade:
                 engine=discovery.Discovery(cache_path=source/'data/v2-location.json')
                 engine._remember=lambda *args:None
                 selected=engine.inspect().get('selected')
-            if selected:
-                folder=Path(selected)
-                gui=json.loads((folder/'guiConfigs/guiNConfig.json').read_text(encoding='utf-8-sig'))
-                with closing(sqlite3.connect((folder/'guiConfigs/guiNDB.db').as_uri()+'?mode=ro',uri=True)) as db:
-                    db.row_factory=sqlite3.Row
-                    nodes={str(row['IndexId']):dict(row) for row in db.execute('SELECT * FROM ProfileItem')}
-                    groups={str(row['Id']):dict(row) for row in db.execute('SELECT * FROM SubItem')}
+            # Use the live merge rules, but only the old installation's data.
             store=state_file(source,'private/imported-nodes.json')
-            local=json.loads(store.read_text(encoding='utf-8-sig'))['nodes'] if store.exists() else {}
-            if set(local)&set(nodes):raise RuntimeError('Node identifier collision during preflight')
-            nodes.update(local)
-            if local:groups['local-imports']={'Remarks':'Imported nodes','PrevProfile':'','NextProfile':''}
+            library=json.loads(store.read_text(encoding='utf-8-sig')) if store.exists() else {'nodes':{}}
+            data=routes.snapshot(selected,discover=False,library=library)
             invalid=[]
             for slot,value in saved['buttons'].items():
-                try:routes.build_choice(value['route'],(gui,nodes,groups),value.get('predecessor','inherit'),chain=value.get('chain'))
+                try:routes.build_choice(value['route'],data,value.get('predecessor','inherit'),chain=value.get('chain'))
                 except (ValueError,KeyError,TypeError):invalid.append(slot)
             kind='offline-graph'
         return {'kind':kind,'invalid_slots':sorted(invalid),'ports':saved['ports'],
@@ -255,6 +246,9 @@ class Upgrade:
             except (ValueError,UnicodeError):raise RuntimeError('Invalid state JSON / 状态文件无效：'+relative) from None
             if relative=='settings.json':
                 routes.normalize_settings(value)
+            elif relative=='private/saved-node-refs.json':
+                import library_store
+                library_store.validate_references(value)
             elif relative=='private/imported-nodes.json':
                 if not isinstance(value,dict) or value.get('version')!=1 or not isinstance(value.get('nodes'),dict) or len(value['nodes'])>2000:
                     raise RuntimeError('Invalid imported node database / 导入节点库无效')

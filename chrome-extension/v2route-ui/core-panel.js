@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
-  function create(){
+  function create(onConnection=()=>{}){
     const t=k=>I18n.t('core_'+k);
     const panel=el('section','card core-panel'),state=el('p','component-status'),
       stateIcon=el('span','core-status-icon','✓'),stateLabel=el('span','core-status-label'),
@@ -18,7 +18,7 @@
     check.type=install.type='button';download.href='https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md';
     download.target='_blank';download.rel='noopener noreferrer';
     actions.append(check,install,download);download.hidden=true;install.disabled=true;
-    let busy=false,refreshRequested=false,sequence=0,canRepair=false,statusKey='',noticeKey='';
+    let busy=false,refreshRequested=false,sequence=0,lastMessage=null,canRepair=false,statusKey='',noticeKey='';
     function setStatus(key,status,shared=false){
       statusKey=shared?key:'core_'+key;stateLabel.textContent=I18n.t(statusKey);
       state.dataset.state=status;
@@ -27,7 +27,9 @@
     }
     async function run(repair=false,clicked=false){
       if(busy)return;busy=true;const ticket=++sequence;
+      lastMessage?.clear();
       const message=clicked?V2RFeedback.begin(repair?install:check,{key:repair?install:check}):null;
+      lastMessage=message;
       check.disabled=install.disabled=true;panel.setAttribute('aria-busy','true');
       setStatus(repair?'installing':'checking','checking');
       versionRow.hidden=true;detail.textContent='';
@@ -45,12 +47,14 @@
         canRepair=value.repairSupported!==false;install.hidden=false;download.hidden=true;
         noticeKey='help';notice.textContent=t(noticeKey);
         message?.clear();
+        if(clicked)await onConnection(panel,null);
       }catch(error){
         if(ticket!==sequence||!panel.isConnected)return;
         const disconnected=error?.code==='COMPANION_UNAVAILABLE',background=['backgroundUnavailable','backgroundNoResponse'].includes(error?.uiKey);
         setStatus(disconnected?'nativeMissing':background?error.uiKey:repair?'core_failed':'error_CORE_STATUS_UNAVAILABLE','error',true);
         detail.replaceChildren(V2R.diagnostic(error,repair?'installCore':'coreStatus'));if(!repair||disconnected||background)canRepair=false;
         message?.error(error);
+        if(disconnected)await onConnection(panel,error);
         install.hidden=disconnected;download.hidden=false;noticeKey=disconnected?'absentHelp':repair?'failed':'';notice.textContent=noticeKey?t(noticeKey):'';
       }finally{busy=false;check.disabled=false;install.disabled=!canRepair;panel.removeAttribute('aria-busy');if(refreshRequested){refreshRequested=false;if(panel.isConnected)void run();}}
     }

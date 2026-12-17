@@ -38,6 +38,42 @@ class StateWrites(unittest.TestCase):
             rename.assert_called_once()
 
 
+@unittest.skipUnless(os.name == 'nt', 'Windows controller')
+class GroupOrderTests(unittest.TestCase):
+    def reorder(self, previous, submitted, groups, *, error='', discovery=None):
+        old = {**routes.default_settings(), 'revision': 8, 'group_order': previous}
+        catalog = {'groups': [{'id': name} for name in groups], 'routes': [],
+                   'errorCode': error, 'discovery': discovery or {}}
+        with patch.object(routes, 'load_settings', return_value=old), \
+             patch.object(routes, 'catalog', return_value=catalog), \
+             patch.object(backend, 'atomic_json') as write:
+            controller = backend.Controller()
+            self.addCleanup(controller.close)
+            controller.reorder({'groups': submitted, 'revision': 8})
+            write.assert_called_once()
+            saved = write.call_args.args[1]
+            self.assertEqual(saved['revision'], 9)
+            return saved['group_order']
+
+    def test_only_reorders_visible_groups_while_external_library_is_unavailable(self):
+        old = ['z', 'local-group-one', 'a', 'local-imports']
+        requested = ['local-imports', 'local-group-one']
+        for missing in ({'error': 'NATIVE_CATALOG_UNREADABLE'},
+                        {'discovery': {'error_code': 'invalid_manual_selection'}}):
+            self.assertEqual(self.reorder(old, requested, requested, **missing),
+                             ['z', 'local-imports', 'a', 'local-group-one'])
+        # A successful scan can remove obsolete groups. Empty groups an older
+        # picker did not send should keep their position.
+        self.assertEqual(self.reorder(old, requested, [*requested, 'a', 'new']),
+                         ['local-imports', 'a', 'local-group-one', 'new'])
+
+    def test_at_capacity_default_and_external_groups_can_still_be_sorted(self):
+        import subscriptions
+        all_groups = ['local-group-' + str(i) for i in range(subscriptions.MAX_GROUPS)]
+        all_groups += ['local-imports', 'external']
+        self.assertEqual(self.reorder([], all_groups, all_groups), all_groups)
+
+
 @unittest.skipUnless(os.name == 'nt', 'Windows listener ownership')
 class PortTests(unittest.TestCase):
     def test_detects_owner_without_contacting_service(self):

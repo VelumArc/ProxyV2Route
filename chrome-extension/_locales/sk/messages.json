@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Pripojené · Nečinné"
   },
+  "routeNotReady": {
+    "message": "Trasa proxy nie je pripravená"
+  },
   "bypass": {
     "message": "Zoznam obchvatov"
   },
@@ -1035,7 +1038,7 @@
     "message": "Prepína sa..."
   },
   "updatedElsewhere": {
-    "message": "Tento profil sa zmenil v inom okne. Pred uložením ho znova otvorte."
+    "message": "Profil sa zmenil v inom okne. Skopírujte si potrebné zmeny a vyberte možnosť Zrušiť na opätovné načítanie."
   },
   "choose": {
     "message": "Vyberte si"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Pravidlá uzlov vyžadujú prenosnú zálohu vo formáte 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} používa aktuálny uzol v2rayN. Pred exportom vyberte konkrétny uzol a uložte zmeny."
+  },
+  "nlOldSource": {
+    "message": "Zachované z predošlého odberu"
+  },
+  "nodeCountOne": {
+    "message": "uzol"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Záloha musí obsahovať nezávislú cestu uzlov"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Záloha podporuje najviac {limit} ciest uzlov"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Profil {name} nemožno exportovať. Skontrolujte uzly a reťazec, uložte zmeny a skúste to znova."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Neúplná cesta uzlov v zálohe"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Operácia miestneho komponentu zlyhala. Pozrite si technické podrobnosti."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Prehliadač zamietol prístup k miestnemu komponentu."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Nainštalujte alebo opravte V2Route Companion"

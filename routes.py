@@ -5,6 +5,7 @@ import os
 import re
 import sqlite3
 import stat
+from collections import Counter
 from contextlib import closing
 import unicodedata
 from pathlib import Path
@@ -60,7 +61,8 @@ def normalize_settings(value):
     if not isinstance(buttons,dict) or any(not isinstance(slot,str) or not BINDING_ID.fullmatch(slot) for slot in buttons):
         raise route_error('NATIVE_BINDING_ID','线路绑定标识不正确')
     order=value.get('group_order',[])
-    if not isinstance(order,list) or len(order)>1000 or any(not isinstance(g,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}',g) for g in order) or len(order)!=len(set(order)):
+    # Up to 1,000 user groups, plus the default group and v2rayN groups.
+    if not isinstance(order,list) or len(order)>4096 or any(not isinstance(g,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}',g) for g in order) or len(order)!=len(set(order)):
         raise route_error('NATIVE_GROUP_ORDER','分组排序格式不正确')
     result={'version':1,'revision':revision,'group_order':order,'buttons':{}}
     for slot in buttons:
@@ -68,7 +70,11 @@ def normalize_settings(value):
         name=b.get('label','') if isinstance(b,dict) else ''
         name=name.strip() if isinstance(name,str) else ''
         route=b.get('route','') if isinstance(b,dict) else ''
-        if not 1<=len(name)<=128 or any(unicodedata.category(c).startswith('C') for c in name):
+        # ZWJ and ZWNJ join visible glyphs in emoji and many writing systems.
+        visible=name.replace('\u200d','').replace('\u200c','')
+        if (not 1<=len(name)<=128 or
+                not any(unicodedata.category(c)[0] not in 'ZM' and c not in '\u115f\u1160\u2800\u3164\uffa0' for c in visible) or
+                any(unicodedata.category(c).startswith('C') or c in '\u2028\u2029' for c in visible)):
             raise route_error('NATIVE_BUTTON_NAME','按钮名称需要 1–128 个可见字符')
         if not isinstance(route,str) or (route!='follow' and not re.fullmatch(r'node:[A-Za-z0-9_-]{1,128}',route)):
             raise route_error('NATIVE_ROUTE_INVALID','请选择有效线路')
@@ -95,7 +101,17 @@ def location():
     bundled = ROOT / 'cores/xray/xray.exe'
     core = options.get('corePath') or (str(bundled) if bundled.is_file() else report.get('core_path'))
     if core and not Path(core).is_file(): core = None
-    return {**report, 'core_path': core, 'core_available': bool(core)}
+    return {**report, 'core_path': core, 'core_available': bool(core),
+            'configured_core': options.get('corePath')}
+
+def host_settings(report):
+    # Keep broken manual selections editable. The runtime still requires a
+    # validated directory and executable before using either path.
+    folder=report.get('selected')
+    if not folder and report.get('error_code')=='invalid_manual_selection':
+        folder=next((c.get('path') for c in report.get('rejected',[]) if c.get('source')=='selected'),None)
+    return {'v2raynRoot':folder,'corePath':report.get('configured_core') or report.get('core_path')}
+
 def core_path():
     core = location()['core_path']
     if not core: raise route_error('NATIVE_CORE_MISSING','Xray core is unavailable; install the companion package / 缺少 Xray 核心，请安装配套本地组件')
@@ -133,21 +149,63 @@ def read_custom_outbound(directory, node):
         return
 
 
-def snapshot(root=None, discover=True):
+# SQLite compares identifiers without case, but the dictionaries consumed by
+# the adapter do not. Normalize the columns we read once per result set.
+_DB_COLUMNS = {name.casefold(): name for name in (
+    'IndexId', 'Subid', 'ConfigType', 'Remarks', 'Id', 'PrevProfile', 'NextProfile',
+    'Address', 'Port', 'Ports', 'CoreType', 'Username', 'Password', 'Extra', 'Cert',
+    'Finalmask', 'MuxEnabled', 'AllowInsecure', 'CertSha', 'ProtoExtra', 'Network',
+    'TransportExtra', 'StreamSecurity', 'Sni', 'Fingerprint', 'Alpn', 'PublicKey',
+    'ShortId', 'SpiderX', 'Mldsa65Verify', 'EchConfigList', 'VerifyPeerCertByName',
+)}
+
+
+def _read_rows(cursor, identity, *required):
+    fields = [_DB_COLUMNS.get(col[0].casefold(), col[0]) for col in cursor.description]
+    if not {identity, *required}.issubset(fields):
+        raise ValueError('Missing v2rayN columns')
+    records = {}
+    for values in cursor:
+        row = {key: value for key, value in zip(fields, values) if not key.startswith('_')}
+        if row[identity] is None or not isinstance(row.get('Remarks') or '', str):
+            raise ValueError('Invalid v2rayN record')
+        key = str(row[identity])
+        if key in records:
+            raise ValueError('Duplicate v2rayN identifier')
+        records[key] = row
+    return records
+
+
+def read_external(root):
+    directory = Path(root) / 'guiConfigs'
+    gui = json.loads((directory / 'guiNConfig.json').read_text(encoding='utf-8-sig'))
+    if not isinstance(gui, dict):
+        raise ValueError('Invalid v2rayN settings')
+    with closing(sqlite3.connect((directory / 'guiNDB.db').as_uri() + '?mode=ro', uri=True)) as db:
+        nodes = _read_rows(db.execute('SELECT * FROM ProfileItem'), 'IndexId', 'Remarks', 'Subid', 'ConfigType')
+        groups = _read_rows(db.execute('SELECT * FROM SubItem'), 'Id')
+    for node in nodes.values():
+        if node.get('ConfigType') == 13:
+            read_custom_outbound(directory, node)
+    return gui, nodes, groups
+
+
+def snapshot(root=None, discover=True, *, library=None, external_errors=None):
+    """Keep independent nodes usable when the optional v2rayN source fails.
+
+    Only the external read is recoverable. A local read failure or colliding
+    identifier must not make a binding resolve against a different source.
+    """
     selected = root if root is not None else location()['selected'] if discover else None
     gui={'CoreBasicItem': {}, 'Inbound': []};nodes={};groups={}
     if selected:
-        root=Path(selected)
-        gui=json.loads((root/'guiConfigs/guiNConfig.json').read_text(encoding='utf-8-sig'))
-        with closing(sqlite3.connect((root/'guiConfigs/guiNDB.db').as_uri()+'?mode=ro',uri=True)) as db:
-            db.row_factory=sqlite3.Row
-            nodes={str(r['IndexId']):{k:r[k] for k in r.keys() if not k.startswith('_')}
-                   for r in db.execute('SELECT * FROM ProfileItem')}
-            groups={str(r['Id']):dict(r) for r in db.execute('SELECT * FROM SubItem')}
-        for node in nodes.values():
-            if node.get('ConfigType') == 13:
-                read_custom_outbound(root / 'guiConfigs', node)
-    library=library_store.read();local=library['nodes']
+        try:
+            gui,nodes,groups=read_external(selected)
+        except (OSError, ValueError, sqlite3.Error):
+            if external_errors is not None:
+                external_errors.append('v2rayN configuration is unreadable / v2rayN 配置暂时无法读取')
+    if library is None: library=library_store.read()
+    local=library['nodes']
     if set(local)&set(nodes):raise route_error('NATIVE_NODE_ID_COLLISION','Node identifier collision / 节点标识冲突')
     nodes.update(local)
     for ident,group in library_store.groups(library).items():
@@ -230,13 +288,11 @@ def build(mode,settings=None):
     config,meta=build_choice(binding['route'],predecessor=binding.get('predecessor','inherit'),chain=binding.get('chain'))
     return config,{'mode':mode,**meta}
 
-def catalog():
-    report=location();read_error=''
-    try:
-        data=snapshot(report['selected'],discover=False);gui,nodes,groups=data
-    except (OSError,ValueError,sqlite3.Error):
-        data=snapshot(discover=False);gui,nodes,groups=data
-        read_error='v2rayN configuration is unreadable / v2rayN 配置暂时无法读取'
+def catalog(*, library=None):
+    report=location();external_errors=[]
+    data=snapshot(report['selected'],discover=False,library=library,external_errors=external_errors)
+    gui,nodes,groups=data
+    read_error=external_errors[0] if external_errors else ''
     settings=load_settings();positions={g:i for i,g in enumerate(settings.get('group_order',[]))}
     index=predecessor_index(nodes)
     reason='';code=''
@@ -282,18 +338,19 @@ def catalog():
                 try:translate(n,'chain-check',gui);item['chain_supported']=True
                 except (ValueError,KeyError,TypeError):item['chain_supported']=False
         items.append(item)
-    items[1:]=sorted(items[1:],key=lambda n:(positions.get(n['group_id'],1001),n['group'].casefold(),n['label'].casefold(),n['value']))
+    items[1:]=sorted(items[1:],key=lambda n:(positions.get(n['group_id'],len(positions)),n['group'].casefold(),n['label'].casefold(),n['value']))
+    counts=Counter(item['group_id'] for item in items[1:])
     public_groups={ident:{'id':ident,'name':group.get('Remarks') or '未分组',
        **({'name_key':'ungrouped'} if not group.get('Remarks') else {}),
        'source':'local' if group.get('_source')=='local' else 'v2rayn',
        'readonly':group.get('_source')!='local' or ident==library_store.DEFAULT_GROUP,
-       'count':sum(item.get('group_id')==ident for item in items[1:])} for ident,group in groups.items()}
+       'count':counts[ident]} for ident,group in groups.items()}
     for item in items[1:]:
         if item['group_id'] not in public_groups:
-            public_groups[item['group_id']]={'id':item['group_id'],'name':item['group'],**({'name_key':item['group_key']} if item.get('group_key') else {}),'source':item['source'],'readonly':True,'count':sum(r.get('group_id')==item['group_id'] for r in items[1:])}
-    ordered_groups=sorted(public_groups.values(),key=lambda group:(positions.get(group['id'],1001),group['name'].casefold(),group['id']))
+            public_groups[item['group_id']]={'id':item['group_id'],'name':item['group'],**({'name_key':item['group_key']} if item.get('group_key') else {}),'source':item['source'],'readonly':True,'count':counts[item['group_id']]}
+    ordered_groups=sorted(public_groups.values(),key=lambda group:(positions.get(group['id'],len(positions)),group['name'].casefold(),group['id']))
     return {'ok':True,'settings':settings,'routes':items,'groups':ordered_groups,'discovery':report,'error':read_error,'errorCode':'NATIVE_CATALOG_UNREADABLE' if read_error else '','errorParams':{},
-            'hostSettings':{'v2raynRoot':report.get('selected'),'corePath':report.get('core_path')}}
+            'hostSettings':host_settings(report)}
 
 def translate(n,tag,gui):
     """Compatibility entry point; compilation lives in the independent adapter."""

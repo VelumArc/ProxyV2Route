@@ -1,6 +1,9 @@
 /* Feedback participates in the action's layout and follows its button when scrolling. */
 .action-feedback{display:inline-block;flex:0 1 auto;align-self:center;min-width:0;max-width:100%;margin:0 .25rem;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;color:var(--action-ink,var(--accent));font-size:.8125rem;font-weight:600;line-height:1.5;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
 .action-feedback[hidden]{display:none}
+/* Feedback must not expand the max-content header column or displace buttons. */
+#header-actions>.action-feedback{order:1;flex:1 0 100%;contain:inline-size;margin-inline:0;text-align:end}
+@media(max-width:860px){#header-actions>.action-feedback{text-align:start}}
 .action-feedback[data-kind=error]{color:var(--action-ink,var(--accent))}
 .nl-row-actions>.action-feedback,.route-search>.action-feedback{grid-column:1/-1;flex-basis:100%}
 .path-input-row>.action-feedback{grid-column:2/-1}

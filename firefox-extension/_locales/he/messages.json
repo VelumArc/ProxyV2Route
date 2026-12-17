@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "מחובר · סרק"
   },
+  "routeNotReady": {
+    "message": "נתיב ה־Proxy אינו מוכן"
+  },
   "bypass": {
     "message": "רשימת עוקפים"
   },
@@ -1035,7 +1038,7 @@
     "message": "מחליף..."
   },
   "updatedElsewhere": {
-    "message": "פרופיל זה השתנה בחלון אחר. פתח אותו מחדש לפני השמירה."
+    "message": "הפרופיל השתנה בחלון אחר. יש להעתיק את השינויים שחשוב לשמור ולבחור ב״בטל״ כדי לטעון מחדש."
   },
   "choose": {
     "message": "בחר"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "כללי צמתים דורשים גיבוי נייד בפורמט 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} עוקב אחר v2rayN. לפני הייצוא יש לבחור צומת מסוים ולשמור את השינויים."
+  },
+  "nlOldSource": {
+    "message": "נשמר ממינוי קודם"
+  },
+  "nodeCountOne": {
+    "message": "צומת"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "הגיבוי חייב לכלול נתיב צומת עצמאי"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "הגיבוי תומך בעד {limit} נתיבי צמתים"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "לא ניתן לייצא את {name}. יש לבדוק את הצמתים ואת השרשרת, לשמור ולנסות שוב."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "נתיב הצומת בגיבוי אינו שלם"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "פעולת הרכיב הנלווה המקומי נכשלה. ראו פרטים טכניים."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "הדפדפן חסם את הגישה לרכיב המקומי."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "יש להתקין או לתקן את הרכיב הנלווה של V2Route"

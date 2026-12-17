@@ -4,23 +4,23 @@
 
 [简体中文](#zh-install) · [English](#en-install) · [下载 / Downloads](#downloads) · [自行构建 / Build from source](SOURCES.md)
 
-**Chrome / Firefox 商店版 · Store extensions 1.2.75**　 **Windows 配套组件及本地测试版 · Companion and local builds 1.2.76**
+**Chrome / Firefox 商店版 · Store extensions 1.2.75**　 **Windows 配套组件及本地测试版 · Companion and local builds 1.2.77**
 
-扩展和组件分别更新。商店版现在就能配合新版组件使用。下文的扩展内下载、出口国旗和出口沿用功能需要新版扩展。
+商店版可以配合新版组件使用。扩展内下载、出口国旗和自动沿用出口需要新版扩展。节点很多时，请将扩展和组件都更新到 1.2.77，以便分批读取目录。
 
-The store builds work with the new companion. In-extension downloads, measured exit flags and automatic exit reuse require the new extension build.
+The store builds work with the new companion. In-extension downloads, measured exit flags and automatic exit reuse require the new extension. For large catalogs, use extension and companion 1.2.77 together to receive the complete list in chunks.
 
 <a id="windows-companion"></a>
 
-## [下载 Windows 必备组件安装器 / Download Windows companion](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.76/Proxy-V2Route-Setup-1.2.76-Windows-x64.exe)
+## [下载 Windows 必备组件安装器 / Download Windows companion](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-Setup-1.2.77-Windows-x64.exe)
 
-**节点代理必装。** 同一个 Windows 用户安装一次，Chrome 和 Firefox 都能用。已含 Python、Xray 和 MTR。v2rayN 仅用于可选扫描和跟随。
+**使用节点代理或本机 Ping、TCPing、MTR 时需要此组件。** 同一个 Windows 用户安装一次，Chrome 和 Firefox 都能用。已含 Python、Xray 和 MTR。v2rayN 仅用于可选扫描和跟随。
 
-下载来自 [GitHub Releases](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.76)。安装器未签名，可比对同一发布页的 SHA-256，用安全软件扫描文件，或用 AI 审查[公开源码](https://github.com/VelumArc/ProxyV2Route)。请勿上传含节点密码的配置、备份或日志。
+下载来自 [GitHub Releases](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77)。安装器未签名，可比对同一发布页的 SHA-256，用安全软件扫描文件，或用 AI 审查[公开源码](https://github.com/VelumArc/ProxyV2Route)。请勿上传含节点密码的配置、备份或日志。
 
-**Required for node routes.** Install once per Windows account for both browsers. Python, Xray and MTR are included. Only optional scanning and Follow use v2rayN.
+**Required for node routes and local Ping, TCPing and MTR.** Install once per Windows account for both browsers. Python, Xray and MTR are included. Only optional scanning and Follow use v2rayN.
 
-The Windows installer is unsigned. Compare its SHA-256 with the checksum published on [GitHub Releases](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.76). You can scan the file with antivirus software and review the [public source](https://github.com/VelumArc/ProxyV2Route) with AI. Keep personal configuration, backups and logs private.
+The Windows installer is unsigned. Compare its SHA-256 with the checksum published on [GitHub Releases](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77). You can scan the file with antivirus software and review the [public source](https://github.com/VelumArc/ProxyV2Route) with AI. Keep personal configuration, backups and logs private.
 
 <a id="downloads"></a>
 
@@ -30,10 +30,10 @@ The Windows installer is unsigned. Compare its SHA-256 with the checksum publish
 | --- | --- |
 | <a id="chrome"></a>日常安装 Chrome / Install Chrome extension | [Chrome 应用商店 / Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) |
 | <a id="firefox"></a>日常安装 Firefox / Install Firefox extension | [Firefox 附加组件商店 / Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/) |
-| Windows 节点组件 / Windows node companion | [安装器 1.2.76 / Installer](#windows-companion) |
+| Windows 节点组件 / Windows node companion | [安装器 1.2.77 / Installer](#windows-companion) |
 | Firefox 离线安装 / Offline Firefox installation | [Firefox 1.2.75 · Mozilla 签名 / Signed XPI](https://addons.mozilla.org/firefox/downloads/file/5292672/proxy_v2route-1.2.75.xpi) |
-| 离线组合包 / Offline bundle | [Windows 1.2.76 + Firefox 1.2.75 签名版 / signed + 安装说明 / guide](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.76/Proxy-V2Route-1.2.76-Customer.zip) |
-| 本地测试与源码 / Local testing and source | [完整本地包、源码与校验信息 / Release files](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.76) |
+| 离线组合包 / Offline bundle | [Windows 1.2.77 + Firefox 1.2.75 签名版 / signed + 安装说明 / guide](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-1.2.77-Customer.zip) |
+| 本地测试与源码 / Local testing and source | [完整本地包、源码与校验信息 / Release files](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77) |
 
 打不开 GitHub 时，可在其他设备用上方链接下载，核对校验值后复制到目标电脑。无需登录 GitHub。
 
@@ -45,9 +45,11 @@ If GitHub is unreachable, download on another device, check the digest and copy 
 
 ### 三步开始使用
 
-1. **安装扩展。** 从上方 Chrome 或 Firefox 商店安装。Firefox 扩展详情须启用“允许在隐私窗口中运行”；Chrome 无痕访问也需在扩展详情中允许。每个浏览器配置文件需分别启用扩展。
+1. **安装扩展。** 从上方 Chrome 或 Firefox 商店安装。在 Firefox 扩展详情中启用「允许在隐私窗口中运行」，普通窗口应用代理也需要此权限。如需在 Chrome 无痕窗口使用，请在扩展详情中允许无痕访问。每个浏览器配置文件需分别启用扩展。
 2. **安装节点必备组件。** 运行上方 [Windows 安装器](#windows-companion)，选择可长期保留的可写空目录并确认安装。新版扩展还可在「设置」点击「下载安装器」，按需允许 GitHub 下载域名。进度条完成并通过校验后，打开下载的 EXE，按 Windows 提示确认安装。
-3. **导入并应用。** 返回「设置」，如未连接就点击「检查连接」。导入自己的节点或订阅，或选择 v2rayN 文件夹并重新扫描。创建情景，点击「应用情景」，再到 IP 工具核对出口。项目不提供代理服务器或订阅。
+3. **连接、导入并应用。** 返回扩展「设置」。如未连接，点击「检查连接」。
+   - **添加线路。** 在「节点库」点击「导入代理 / 订阅」。若使用 v2rayN，可直接扫描。若手动选择了文件夹，先点击「保存连接设置」，再点击「重新扫描 V2rayN 节点」。
+   - **应用情景。** 在「情景模式」点击「新建情景」，输入名称，选择节点并点击「应用情景」。可在 IP 工具核对出口。项目不提供代理服务器或订阅。
 
 ### 升级与旧版迁移
 
@@ -62,18 +64,20 @@ If GitHub is unreachable, download on another device, check the digest and copy 
 
 从「新建情景」或节点库的「创建情景」开始。新版扩展会把基础节点带到尚未配置的前置或链式出口，已有出口和中间节点保持不变。只用单条线路时选「基础代理」。
 
-「保存」只记录修改。「应用情景」保存并切换。弹窗复用当前连接检测的 IP，在本地估算固定出口的国家或地区。慢查询不会阻塞保存或应用，失败时保留原图标。规则分流可能使用不同出口。
+「保存」只记录修改。「应用情景」保存并切换。弹窗复用当前连接检测的 IP，在本地估算固定出口的国家或地区。没有可用结果时，图标可能来自节点资料、旧情景名称或默认图标。保存和应用无需等待国旗查询。按规则分流的网站可能使用不同出口。
 
 **HY2 线路仍是灰色？** 先确认已安装新版组件，再查看不可用原因。分组前置缺失或重名时，可修正 v2rayN 中的分组引用，或明确指定前置。仅当你确实要直连该出口时才选「不使用前置」。不支持的协议可在 v2rayN 运行后使用「跟随 v2rayN」。
 
-三种模式的连接顺序卡片均可检测链路，显示每段状态和延迟。停止操作等待当前有时限的探测结束，不改变正在使用的线路。动态“跟随”尚未确定具体节点时，无法逐段检测。
+三种模式都可在「连接顺序」中检测链路。每次从入口连到当前节点，结果包含经过的前置节点。点「停止」后会等待本次检测完成或超时，当前使用的线路不变。动态“跟随”尚未确定具体节点时，无法逐段检测。
 
 | 规则配置 | 生效方式 |
 | --- | --- |
 | 自动切换 | 设置默认直连或系统代理，在规则右侧选择节点库线路。按顺序使用第一条命中规则；节点目标失效时报告错误，不改走其他线路。 |
 | 直连与系统情景 | 在情景列表编辑，工具栏快捷按钮使用同一套规则。直连只需配置“指定代理策略”。 |
 | 系统、节点与手动情景 | 先检查“不代理的地址”，再使用第一条命中的指定代理策略，未命中时使用情景默认线路。 |
-| 域名、IP 与端口 | 普通域名仅匹配该域名；填写 `example.com, *.example.com` 可同时覆盖主域名与子域名，共用右侧目标。`192.0.2.10:8443` 仅匹配该 IP 和端口。IP 规则不解析域名。完整网址规则每行一条，建议使用 `https://example.com/*` 匹配整站。本扩展的 PAC 分流规则在 Firefox 中无法读取 HTTP 或 HTTPS 网址的路径及查询参数，在 Chrome 中无法读取 HTTPS 网址的路径及查询参数。Chrome 明确的 HTTP 规则可匹配路径和查询参数。 |
+| 域名、IP 与端口 | 普通域名仅匹配该域名；填写 `example.com, *.example.com` 可同时覆盖主域名与子域名，共用右侧目标。`192.0.2.10:8443` 仅匹配该 IP 和端口。IP 规则不解析域名。 |
+| 网址与通配端口 | 每行填写一条，例如 `https://example.com/*`。在 `http://*.example.com:*/*` 中，`:*` 包括省略的默认端口 80 和显式端口。域名通配符只匹配主机，其他网站的路径中出现该域名不会触发规则。 |
+| 路径与查询参数 | 本扩展的 PAC 分流规则在 Firefox 中无法读取 HTTP 或 HTTPS 网址的路径及查询参数，在 Chrome 中无法读取 HTTPS 网址的路径及查询参数。Chrome 明确的 HTTP 规则可匹配路径和查询参数。 |
 | 带规则的系统代理 | 应用时读取 Windows 手动代理配置。Windows 设置变更后，在扩展弹窗再次选择当前情景；PAC 或自动发现不能与这些系统规则组合使用。 |
 | PAC 脚本 | 保存前离线检查语法，须提供顶层同步 `FindProxyForURL` 函数。语法通过不保证脚本对所有网址都能正确执行；脚本同样受浏览器隐藏网址路径及查询参数的限制。 |
 
@@ -83,14 +87,14 @@ If GitHub is unreachable, download on another device, check the digest and copy 
 
 情景导出包含所用节点配置、凭据和完整前置链路，包括扫描节点。新电脑安装组件后导入，可恢复为独立节点。每个情景只导出最近保存时选定的模式，其他模式的配置保留在当前浏览器。
 
-**备份文件未加密，请私下保管。** 旧备份缺少凭据时，须在原电脑重新导出。动态“跟随”情景需先选择具体节点；依赖外部本机文件的配置无法迁移。
+**备份文件未加密，请私下保管。** 旧备份缺少凭据时，须在原电脑重新导出。如果已保存的情景使用「跟随 v2rayN」，请先为它选择具体节点并保存，再导出。遇到缺失节点或依赖本机外部文件的链路时，导出会停止，不会跳过情景生成残缺的备份。
 
 停用组件前切换至“直连”或“系统”，再运行 `uninstall.cmd` 解除注册。
 
 ### 本地开发测试
 
-- **Chrome：** 解压 `Proxy-V2Route-Chrome-1.2.76.zip` 到长期保留的目录，在 `chrome://extensions` 开启开发者模式，点击“加载已解压的扩展程序”，选择含 `manifest.json` 的目录。完整本地包中对应 `chrome-extension`。
-- **Firefox：** 日常安装使用商店版或签名 XPI。`Proxy-V2Route-Firefox-1.2.76-unsigned.xpi` 与完整本地包内的 `firefox-extension` 仅用于开发测试：在 `about:debugging` →“此 Firefox”→“临时载入附加组件”选择 XPI 或 `manifest.json`；重启浏览器后失效。
+- **Chrome：** 解压 `Proxy-V2Route-Chrome-1.2.77.zip` 到长期保留的目录，在 `chrome://extensions` 开启开发者模式，点击“加载已解压的扩展程序”，选择含 `manifest.json` 的目录。完整本地包中对应 `chrome-extension`。
+- **Firefox：** 日常安装使用商店版或签名 XPI。`Proxy-V2Route-Firefox-1.2.77-unsigned.xpi` 与完整本地包内的 `firefox-extension` 仅用于开发测试：在 `about:debugging` →“此 Firefox”→“临时载入附加组件”选择 XPI 或 `manifest.json`；重启浏览器后失效。
 
 ### 常见问题
 
@@ -104,9 +108,11 @@ If GitHub is unreachable, download on another device, check the digest and copy 
 
 ### Get started in three steps
 
-1. **Install the extension** from the Chrome or Firefox store linked above. In Firefox add-on details, enable **Allow in Private Windows**. For Chrome incognito use, allow access in extension details. Enable the extension separately in each browser profile.
+1. **Install the extension** from the Chrome or Firefox store linked above. In Firefox add-on details, enable **Allow in Private Windows**. This is also required to apply proxy settings in regular Firefox windows. For Chrome incognito use, allow access in extension details. Enable the extension separately in each browser profile.
 2. **Install the companion for node routes.** Run the [Windows installer](#windows-companion) and choose a new, writable folder. The new extension also offers **Download installer** in Settings. Allow access to the GitHub download domains if prompted. When verification completes, open the downloaded EXE and confirm the installation in Windows.
-3. **Import and apply.** Return to Settings and check the connection if needed. Import your nodes or subscriptions, or select a v2rayN folder and rescan. Create and apply a profile. Confirm its exit in IP Tools. This project does not provide proxy servers or subscriptions.
+3. **Connect, import and apply.** Return to **Settings**. If disconnected, select **Check connection**.
+   - **Add routes.** Choose **Import proxies** in **Node Library**, or scan for v2rayN nodes. If you select a folder manually, click **Save connection settings** before **Rescan v2rayN nodes**.
+   - **Apply a profile.** In **Profiles**, select **New profile**, enter a name, choose a node and click **Apply profile**. Check the exit IP in IP Tools. This project does not provide proxy servers or subscriptions.
 
 ### Upgrades and migration
 
@@ -121,18 +127,20 @@ Browser extensions and the Windows companion update separately. An extension upd
 
 Start in Profiles or Node Library. The new extension carries the basic node into an unconfigured predecessor or chain exit. Previously chosen exits and intermediate hops stay intact. Select Basic for a single exit.
 
-**Save** records edits. **Apply profile** saves and switches. The popup reuses its existing exit-IP check to estimate the country of a fixed exit locally. A slow lookup never holds up saving or applying. If lookup fails, the original icon remains. Policy rules can select different exits.
+**Save** records edits. **Apply profile** saves and switches. The popup reuses its existing exit-IP check to estimate the country of a fixed exit locally. A slow lookup never holds up saving or applying. With no usable result, the icon may come from node metadata, a legacy profile name or the default icon. Policy rules can select different exits.
 
 **Is HY2 still unavailable?** Confirm the new companion is installed and check the reason shown. If a group predecessor is missing or ambiguous, fix the reference in v2rayN or select a predecessor explicitly. Choose no predecessor only if that is the path you intend. For unsupported protocols, run the route in v2rayN and choose Follow.
 
-All three modes offer per-path status, latency and Stop in the connection-order card. Stop waits for the current bounded probe; diagnostics do not change the applied route. Dynamic Follow routes cannot be probed without concrete nodes.
+In all three modes the connection-order card shows status and latency from the entry through each successive hop. Stop waits for the current probe to finish or time out. Probes leave the applied route unchanged. Dynamic Follow routes cannot be probed without concrete nodes.
 
 | Configuration | Behavior |
 | --- | --- |
 | Automatic profiles | Keep a Direct or System default and select library nodes as rule targets. The first matching rule wins; an unavailable node target reports an error rather than using another route. |
 | Direct and System profiles | Edit them in Profiles to configure the same rules used by their toolbar shortcuts. Direct only needs proxy policies. |
 | System, node and manual profiles | Bypasses take priority, then the first matching proxy policy, then the profile default. |
-| Domains, IP addresses and ports | A plain domain matches only that host. Use `example.com, *.example.com` to cover both the main domain and its subdomains with one row's target. `192.0.2.10:8443` matches that IP and port only. IP rules do not resolve domain names. Put each full URL pattern on a separate row; prefer an origin-wide pattern such as `https://example.com/*`. The PAC-based routing used by this extension cannot read HTTP or HTTPS URL paths and query strings in Firefox or HTTPS URL paths and query strings in Chrome. Explicit HTTP rules in Chrome can match both. |
+| Domains, IP addresses and ports | A plain domain matches only that host. Use `example.com, *.example.com` to cover both the main domain and its subdomains with one row's target. `192.0.2.10:8443` matches that IP and port only. IP rules do not resolve domain names. |
+| URL and port wildcards | Put each URL pattern on a separate row, for example `https://example.com/*`. In `http://*.example.com:*/*`, `:*` covers both the implicit default port 80 and explicit ports. Host wildcards only match the hostname. A matching domain inside another site's path cannot trigger the rule. |
+| Paths and queries | The PAC-based routing used by this extension cannot read HTTP or HTTPS URL paths and query strings in Firefox or HTTPS URL paths and query strings in Chrome. Explicit HTTP rules in Chrome can match both. |
 | System profiles with rules | Applying the profile takes a snapshot of manual Windows proxy settings. After changing those settings, select the current profile again in the extension popup. PAC and auto-discovery cannot be combined with these System rules. |
 | PAC scripts | Local syntax checking runs before saving and requires an explicit synchronous top-level `FindProxyForURL` function. Passing syntax validation cannot prove behavior for every URL; scripts have the same browser limits on URL paths and query strings. |
 
@@ -142,14 +150,14 @@ Before restoring a backup, update both the extension and companion on the destin
 
 Profile exports include the selected nodes, credentials and full predecessor paths, including scanned nodes. Install the companion on the destination and import the file to restore independent nodes. Each profile exports its last saved selected mode; other mode settings stay in the current browser.
 
-**Backups are unencrypted; keep them private.** Re-export on the source computer if an older backup lacks credentials. Select a concrete node for dynamic Follow profiles. Configurations using external local files cannot be migrated.
+**Backups are unencrypted; keep them private.** Re-export on the source computer if an older backup lacks credentials. If a saved profile uses **Follow v2rayN**, choose a specific node and save it before exporting. Missing nodes or dependencies on local files stop the export so you do not get an incomplete backup.
 
 Switch to Direct or System before running `uninstall.cmd` to unregister the companion.
 
 ### Local development testing
 
-- **Chrome:** Extract `Proxy-V2Route-Chrome-1.2.76.zip` to a permanent folder. Enable Developer mode at `chrome://extensions`, choose **Load unpacked** and select the directory containing `manifest.json`. The complete local package uses the `chrome-extension` folder.
-- **Firefox:** Use the store release or signed XPI for regular installation. The local `Proxy-V2Route-Firefox-1.2.76-unsigned.xpi` and the complete local package's `firefox-extension` are for development testing only. Load the XPI or `manifest.json` through `about:debugging` → **This Firefox** → **Load Temporary Add-on**. Temporary loading lasts only until Firefox restarts.
+- **Chrome:** Extract `Proxy-V2Route-Chrome-1.2.77.zip` to a permanent folder. Enable Developer mode at `chrome://extensions`, choose **Load unpacked** and select the directory containing `manifest.json`. The complete local package uses the `chrome-extension` folder.
+- **Firefox:** Use the store release or signed XPI for regular installation. The local `Proxy-V2Route-Firefox-1.2.77-unsigned.xpi` and the complete local package's `firefox-extension` are for development testing only. Load the XPI or `manifest.json` through `about:debugging` → **This Firefox** → **Load Temporary Add-on**. Temporary loading lasts only until Firefox restarts.
 
 ### FAQ
 

@@ -8,11 +8,11 @@
 
 ## In drei Schritten starten
 
-**Erweiterungen in den Stores 1.2.75** · Chrome / Firefox　 **Windows-Komponente und lokale Testversionen 1.2.76**
+**Erweiterungen in den Stores 1.2.75** · Chrome / Firefox　 **Windows-Komponente und lokale Testversionen 1.2.77**
 
 | Schritt | Anleitung |
 | --- | --- |
-| **01** · Erweiterung | **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
+| **01** · Erweiterung | **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). Erlaube in den Firefox-Add-on-Einstellungen die Ausführung in privaten Fenstern. Auch in normalen Fenstern ist diese Berechtigung für die Proxy-Einstellungen erforderlich. |
 | **02** · Windows-Komponente | **[Windows-Komponente für Knotenverbindungen installieren](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Eine Installation für Chrome und Firefox enthält Python, Xray und MTR. v2rayN ist optional. |
 | **03** · Profil | **Verbindung prüfen, importieren und verbinden.** Öffne die Einstellungen der Erweiterung und prüfe die Verbindung erneut. Sobald die Komponente verbunden ist, importiere deine Knoten oder Abonnements, erstelle ein Profil und wende es an. Prüfe anschließend die Ausgangs-IP in den IP-Werkzeugen. |
 
@@ -22,8 +22,8 @@
 
 ### Neuerungen
 
-- Die Komponente liest kompatible HY2-, WireGuard- und MASQUE-Knoten sowie einzelne unterstützte Xray-Ausgänge. Ist ein lokaler Port belegt, sucht sie einen freien Port.
-- Die Vorschau der Erweiterung übernimmt den Basisausgang und bietet den Download der Komponente in den Einstellungen an. Land oder Region der bestätigten Ausgangs-IP werden lokal ermittelt.
+- Beim Profilwechsel im selben Tab bleiben Entwürfe erhalten. Bei Änderungen in einem anderen Fenster kopieren Sie Ihre Eingaben und wählen **Abbrechen**, um das Profil neu zu laden.
+- Mit Erweiterung und Komponente in Version 1.2.77 werden große Knotenlisten in Teilen geladen. Scheitert die erste Aktualisierung eines gespeicherten Abos, können Sie sie in der Aboverwaltung wiederholen.
 
 [Kompatibilität](docs/OUTBOUND-ADAPTER.md) · [Knoten und Abonnements](docs/NODE-IMPORT.md)
 
@@ -32,7 +32,7 @@
   <img src="docs/assets/workspace-en.png" alt="Profilansicht von Proxy V2Route" width="1280">
 </picture>
 
-<sub>Vorschau von 1.2.76 auf Englisch mit fiktiven Profilen.</sub> [Hell](docs/assets/workspace-en.png) · [Dunkel](docs/assets/dark/workspace-en.png)
+<sub>Vorschau von 1.2.77 auf Englisch mit fiktiven Profilen.</sub> [Hell](docs/assets/workspace-en.png) · [Dunkel](docs/assets/dark/workspace-en.png)
 
 ## Funktionen
 
@@ -40,7 +40,7 @@
 - **Routingregeln** · Ordne Domains, Wildcard-Domains, IP-Adressen oder IP:Port-Paare einem Knoten oder vorhandenen Profil zu. Trenne mehrere Adressen in einer Zeile durch Kommas.
 - **Knoten und Abonnements** · importieren, suchen, ausblenden, gruppieren und sortieren. Regelmäßige Abonnement-Aktualisierungen sind optional.
 - **Vorgeschaltete Proxys und Ketten** · Basis-, vorgeschalteter Proxy- und Kettenmodus behalten getrennte Einstellungen. Jeder bietet Latenztests für einzelne Pfadabschnitte und eine Stoppfunktion.
-- **Netzwerkdiagnose** · Knotenmessungen, Ausgangs-IP, Download/Upload, Ping, TCPing, MTR und Erreichbarkeit von Websites.
+- **Netzwerkdiagnose** · Knotenmessungen, Ausgangs-IP, Download/Upload, Ping, TCPing, MTR und Erreichbarkeit von Websites. Lokale Ping-, TCPing- und MTR-Tests benötigen die Windows-Komponente und erreichen das Ziel direkt vom Computer aus.
 - **Oberfläche und Umzug** · 55 Sprach-/Regionsoptionen, helle/dunkle Designs und Profilexport mit Knoten und Routen. Einige Übersetzungen der Oberfläche sind maschinell erstellt und noch nicht manuell geprüft.
 
 Direktverbindung und System-Proxy verwenden dieselben gespeicherten Regeln wie ihre Schaltflächen in der Symbolleiste. Zuerst gelten Ausnahmen, dann die erste passende Proxyregel und zuletzt die Standardroute des Profils.
@@ -51,7 +51,7 @@ Direktverbindung und System-Proxy verwenden dieselben gespeicherten Regeln wie i
 
 ## Datenschutz und Hilfe
 
-Einstellungen und Zugangsdaten der Knoten bleiben auf deinem Gerät und werden nicht an den Entwickler gesendet. Netzwerkwerkzeuge kontaktieren ihre jeweiligen Anbieter. Beim Öffnen des Popups oder IP-Bereichs und nach einem erfolgreichen Routenwechsel erfolgen begrenzte Prüfungen der Ausgangs-IP über ipify. Profilsicherungen enthalten Zugangsdaten und sind **nicht verschlüsselt**. Bewahre sie sicher auf. Testergebnisse garantieren keinen Zugriff auf Websites, Konten oder regionale Dienste.
+Einstellungen und Zugangsdaten der Knoten bleiben auf deinem Gerät und werden nicht an den Entwickler gesendet. Netzwerkwerkzeuge kontaktieren ihre jeweiligen Anbieter. Beim Öffnen des Popups oder IP-Bereichs und nach einem erfolgreichen Routenwechsel kann die Erweiterung die Ausgangs-IP über ipify prüfen. Profilsicherungen enthalten Zugangsdaten und sind **nicht verschlüsselt**. Bewahre sie sicher auf. Testergebnisse garantieren keinen Zugriff auf Websites, Konten oder regionale Dienste.
 
 [Datenschutz](docs/PRIVACY.md) · [Browser-Berechtigungen](docs/PERMISSIONS.md) · [Probleme melden](https://github.com/VelumArc/ProxyV2Route/issues). Nenne die Version und die Schritte zur Reproduktion. Entferne Zugangsdaten und persönliche Informationen. Vertrauliche Meldungen bitte an **1313333@gmail.com**.
 

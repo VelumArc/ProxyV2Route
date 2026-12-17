@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "ಸಂಪರ್ಕಗೊಂಡಿದೆ · ಐಡಲ್"
   },
+  "routeNotReady": {
+    "message": "ಪ್ರಾಕ್ಸಿ ಮಾರ್ಗ ಸಿದ್ಧವಾಗಿಲ್ಲ"
+  },
   "bypass": {
     "message": "ಬೈಪಾಸ್ ಪಟ್ಟಿ"
   },
@@ -1035,7 +1038,7 @@
     "message": "ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ..."
   },
   "updatedElsewhere": {
-    "message": "ಈ ಪ್ರೊಫೈಲ್ ಮತ್ತೊಂದು ವಿಂಡೋದಲ್ಲಿ ಬದಲಾಗಿದೆ. ಉಳಿಸುವ ಮೊದಲು ಅದನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ."
+    "message": "ಈ ಪ್ರೊಫೈಲ್ ಮತ್ತೊಂದು ವಿಂಡೋದಲ್ಲಿ ಬದಲಾಗಿದೆ. ಉಳಿಸಿಕೊಳ್ಳಬೇಕಾದ ಬದಲಾವಣೆಗಳನ್ನು ನಕಲಿಸಿ, ನಂತರ ಮತ್ತೆ ಲೋಡ್ ಮಾಡಲು “ರದ್ದುಮಾಡಿ” ಆಯ್ಕೆಮಾಡಿ."
   },
   "choose": {
     "message": "ಆಯ್ಕೆಮಾಡಿ"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "ನೋಡ್ ನಿಯಮಗಳಿಗೆ ಸ್ವರೂಪ 3ರ ಪೋರ್ಟಬಲ್ ಬ್ಯಾಕಪ್ ಬೇಕು"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} v2rayN ಅನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ರಫ್ತು ಮಾಡುವ ಮೊದಲು ನಿರ್ದಿಷ್ಟ ನೋಡ್ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ."
+  },
+  "nlOldSource": {
+    "message": "ಹಿಂದಿನ ಚಂದಾದಾರಿಕೆಯಿಂದ ಉಳಿಸಲಾಗಿದೆ"
+  },
+  "nodeCountOne": {
+    "message": "ನೋಡ್"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ಸ್ವತಂತ್ರ ನೋಡ್ ಪಥ ಇರಬೇಕು"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "ಬ್ಯಾಕಪ್ ಗರಿಷ್ಠ {limit} ನೋಡ್ ಪಥಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} ರಫ್ತು ಮಾಡಲಾಗಲಿಲ್ಲ. ನೋಡ್‌ಗಳು ಮತ್ತು ಸರಪಳಿಯನ್ನು ಪರಿಶೀಲಿಸಿ, ಉಳಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "ಬ್ಯಾಕಪ್‌ನ ನೋಡ್ ಪಥ ಅಪೂರ್ಣವಾಗಿದೆ"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "ಸ್ಥಳೀಯ ಸಹಾಯಕ ಘಟಕದ ಕಾರ್ಯ ವಿಫಲವಾಗಿದೆ. ತಾಂತ್ರಿಕ ವಿವರಗಳನ್ನು ನೋಡಿ."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "ಬ್ರೌಸರ್ ಸ್ಥಳೀಯ ಘಟಕಕ್ಕೆ ಪ್ರವೇಶ ನಿರಾಕರಿಸಿದೆ."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route ಸಹಾಯಕ ಘಟಕವನ್ನು ಸ್ಥಾಪಿಸಿ ಅಥವಾ ದುರಸ್ತಿ ಮಾಡಿ"

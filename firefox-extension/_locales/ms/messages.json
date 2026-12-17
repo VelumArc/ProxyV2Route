@@ -378,10 +378,10 @@
     "message": "Latar belakang sambungan tidak tersedia."
   },
   "backgroundNoResponse": {
-    "message": "The background did not respond."
+    "message": "Proses latar belakang tidak memberikan respons."
   },
   "backupTooLarge": {
-    "message": "Backup exceeds 5 MB."
+    "message": "Saiz sandaran melebihi 5 MB."
   },
   "proxyUsername": {
     "message": "Nama pengguna"
@@ -405,13 +405,13 @@
     "message": "Alamat pelayan tidak dapat diselesaikan dalam masa. Semak hos atau alamat IP dan cuba lagi."
   },
   "netCurrentTarget": {
-    "message": "Selected proxy endpoint"
+    "message": "Nod proksi yang dipilih"
   },
   "netCustomTarget": {
     "message": "Pelayan tersuai"
   },
   "netHost": {
-    "message": "Host or IP address"
+    "message": "Hos atau alamat IP"
   },
   "netPort": {
     "message": "TCP port"
@@ -423,7 +423,7 @@
     "message": "Pilih nod atau profil proksi manual, atau masukkan sasaran tersuai."
   },
   "netInvalidTarget": {
-    "message": "Enter a valid diagnostic host and port."
+    "message": "Masukkan hos dan port yang sah untuk ujian."
   },
   "netIpv6PingUnavailable": {
     "message": "IPv6 ICMP is not available; gunakan TCPing."
@@ -447,7 +447,7 @@
     "message": "Butiran ujian"
   },
   "netTarget": {
-    "message": "Ping / TCPing target"
+    "message": "Sasaran Ping / TCPing"
   },
   "netDownload": {
     "message": "Muat turun ujian"
@@ -462,7 +462,7 @@
     "message": "Rangkaian sistem"
   },
   "netUnreachable": {
-    "message": "No reply / failed"
+    "message": "Tiada respons / gagal"
   },
   "netAverage": {
     "message": "Purata"
@@ -471,7 +471,7 @@
     "message": "Pra-proksi"
   },
   "preInherit": {
-    "message": "Use the v2rayN group chain"
+    "message": "Gunakan rantaian kumpulan v2rayN"
   },
   "preNone": {
     "message": "Tiada pra-proksi"
@@ -492,10 +492,10 @@
     "message": "The website requires verification. Buka halaman Ping0 untuk melengkapkannya dan lihat hasilnya."
   },
   "ipPublicReport": {
-    "message": "Ping0 public report"
+    "message": "Laporan awam Ping0"
   },
   "ipPublicSource": {
-    "message": "Source: Ping0 public page"
+    "message": "Sumber: halaman awam Ping0"
   },
   "ipPublicOriginal": {
     "message": "Ping0 laporan"
@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Bersambung · Melahu"
   },
+  "routeNotReady": {
+    "message": "Laluan proksi belum sedia"
+  },
   "bypass": {
     "message": "Senarai pintasan"
   },
@@ -939,7 +942,7 @@
     "message": "v2rayN pengesanan"
   },
   "rootPath": {
-    "message": "v2rayN folder"
+    "message": "Folder v2rayN"
   },
   "corePath": {
     "message": "Teras proksi boleh laku"
@@ -1035,7 +1038,7 @@
     "message": "Menukar…"
   },
   "updatedElsewhere": {
-    "message": "Profil ini ditukar dalam tetingkap lain. Buka semula sebelum menyimpan."
+    "message": "Profil ini berubah dalam tetingkap lain. Salin perubahan yang ingin disimpan dan pilih Batal untuk memuatkan semula."
   },
   "choose": {
     "message": "Pilih"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Peraturan nod memerlukan sandaran mudah alih format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} mengikut v2rayN. Pilih nod tertentu dan simpan perubahan sebelum mengeksport."
+  },
+  "nlOldSource": {
+    "message": "Dikekalkan daripada langganan terdahulu"
+  },
+  "nodeCountOne": {
+    "message": "nod"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Sandaran mesti mengandungi laluan nod bebas"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Sandaran menyokong paling banyak {limit} laluan nod"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} tidak dapat dieksport. Semak nod dan rantaian, simpan dan cuba lagi."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Laluan nod dalam sandaran tidak lengkap"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Operasi aplikasi pendamping setempat gagal. Lihat butiran teknikal."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Pelayar menolak akses kepada komponen setempat."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Pasang atau baiki V2Route Companion"

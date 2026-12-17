@@ -69,6 +69,10 @@
       if(select.disabled)close();
     }
     function rebuild(){
+      // A peer can remove or reorder a target while the list is open.
+      // Enter must never use its former row number for a different target.
+      const focused=opened?rows[active]?.element.dataset.value:undefined;
+      active=-1;trigger.removeAttribute('aria-activedescendant');
       menu.replaceChildren();rows=Array.from(select.options,(option,index)=>{
         const element=document.createElement('div'),copy=document.createElement('span'),name=document.createElement('span'),description=document.createElement('span'),check=document.createElement('span');
         element.className='profile-type-option';element.id=id+'-option-'+index;element.setAttribute('role','option');element.dataset.value=option.value;
@@ -81,7 +85,7 @@
         check.className='profile-type-check';check.setAttribute('aria-hidden','true');element.append(choiceIcon(option.value),copy,check);menu.append(element);
         element.addEventListener('pointermove',()=>{if(opened&&!option.disabled){menu.dataset.inputMode='pointer';focusOption(index);}});
         element.addEventListener('click',event=>{event.preventDefault();choose(index);});return {option,element};
-      });sync();if(opened)focusOption(select.selectedIndex);
+      });sync();if(opened)focusOption(rows.findIndex(row=>row.option.value===focused));
     }
     trigger.addEventListener('click',event=>{event.preventDefault();menu.dataset.inputMode='pointer';opened?close():open();});
     trigger.addEventListener('keydown',event=>{
@@ -106,7 +110,7 @@
     menu.addEventListener('mousedown',event=>event.preventDefault());
     select.addEventListener('change',sync);select.addEventListener('input',sync);
     Object.defineProperty(select,'value',{configurable:true,enumerable:descriptor.enumerable,get(){return descriptor.get.call(this);},set(value){descriptor.set.call(this,value);sync();}});
-    const optionObserver=new MutationObserver(rebuild);optionObserver.observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','selected','label']});
+    const optionObserver=new MutationObserver(rebuild);optionObserver.observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','selected','label','value']});
     const ownerObserver=new MutationObserver(()=>{if(!control.isConnected)destroy();});ownerObserver.observe(document.documentElement,{childList:true,subtree:true});
     function destroy(){
       if(destroyed)return;close();destroyed=true;optionObserver.disconnect();ownerObserver.disconnect();select.removeEventListener('change',sync);select.removeEventListener('input',sync);

@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 MAX_FRAME=1024*1024
 COMMANDS={'status','getState','ensure','configure','reorder','importLinks','removeNode','hostSettings','releaseSlot','rescan','chooseV2Folder','folderBrowse','networkTest','chainProbe','coreStatus','installCore','systemProxy','countryTable','companionInfo'}
 MEASURE_COMMANDS={'nodeMeasureStart','nodeMeasurePoll','nodeMeasureCancel'}
-LIBRARY_COMMANDS={'subscriptionState','libraryGroups','libraryImport','subscriptionSave','subscriptionRemove','subscriptionContext','subscriptionRefresh'}
+LIBRARY_COMMANDS={'profileNodeRefs','subscriptionState','libraryGroups','libraryImport','subscriptionSave','subscriptionRemove','subscriptionContext','subscriptionRefresh'}
 BUNDLE_COMMANDS={'profileBundleExport','profileBundleImport','profileBundleRollback'}
 COMMANDS.update(MEASURE_COMMANDS|LIBRARY_COMMANDS|BUNDLE_COMMANDS)
 # Firefox closes the native application's Windows Job after each one-shot reply.
@@ -85,14 +85,53 @@ def read_message(stream):
     if not 1<=length<=MAX_FRAME:raise ValueError('控制消息长度无效')
     return json.loads(read_exact(stream,length).decode('utf-8'))
 def write_message(stream,value):
-    data=json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf-8')
-    if len(data)>MAX_FRAME:data=b'{"ok":false,"error":"Response exceeds native messaging limit"}'
-    stream.write(struct.pack('<I',len(data))+data);stream.flush()
+    """Write one logical reply without exceeding the browser's per-frame limit."""
+    def encode(obj):
+        return json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+    def send(data):
+        if not 0<len(data)<=MAX_FRAME:raise ValueError('Invalid native frame size')
+        stream.write(struct.pack('<I',len(data))+data)
+        stream.flush()
+    data=encode(value)
+    if len(data)<=MAX_FRAME:
+        return send(data)
+    payload=value.get('result',value) if isinstance(value,dict) else None
+    catalog=payload.get('catalog') if isinstance(payload,dict) else None
+    rows=catalog.get('routes') if isinstance(catalog,dict) else None
+    if not isinstance(rows,list) or len(data)>16*MAX_FRAME:
+        return send(b'{"ok":false,"error":"Response exceeds native messaging limit"}')
+
+    # Older clients can display a one-node path directly from its label. Omit
+    # only exact duplicates, and tell newer readers how to restore every field.
+    short=[]
+    trimmed=[]
+    for i,row in enumerate(rows):
+        if isinstance(row,dict) and row.get('chain')==[row.get('label')] and row.get('chain_values')==[row.get('value')]:
+            row=row.copy()
+            del row['chain']
+            short.append(i)
+        trimmed.append(row)
+    if short:
+        compact={**payload,'catalog':{**catalog,'routes':trimmed}}
+        reply={**value,'result':compact} if payload is not value else compact
+        packed=encode({**reply,'v2routeSingleLabels':short})
+        if len(packed)<=MAX_FRAME:
+            return send(packed)
+
+    # Send one consistent snapshot on the original port. Never retry a write,
+    # re-read the catalog, or leave partial data on disk between parts.
+    import base64
+    size=MAX_FRAME//2
+    for offset in range(0,len(data),size):
+        send(encode({'ok':False,'error_code':'COMPANION_MESSAGE_LIMIT',
+                     'error':'Large catalog. Update the extension / 节点较多，请更新扩展',
+                     'v2routeFrame':{'offset':offset,'total':len(data),
+                                      'body':base64.b64encode(data[offset:offset+size]).decode('ascii')}}))
 def request_backend(command,settings=None):
     result=_request_backend(command,settings)
     catalog=result.get('catalog') if isinstance(result,dict) else None
     if isinstance(catalog,dict) and isinstance(catalog.get('routes'),list):
-        result.setdefault('capabilities', {})['exitCountries'] = True
+        result.setdefault('capabilities', {}).update(exitCountries=True, savedNodeRefs=True, distinctBundleNodes=True)
         # A warm route service can still have the old catalog code loaded.
         # Filter its public reply without restarting it or modifying its nodes.
         from node_import import is_notice_label

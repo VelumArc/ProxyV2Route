@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Tilsluttet · Inaktiv"
   },
+  "routeNotReady": {
+    "message": "Proxyruten er ikke klar"
+  },
   "bypass": {
     "message": "Bypass-liste"
   },
@@ -1035,7 +1038,7 @@
     "message": "Skifter..."
   },
   "updatedElsewhere": {
-    "message": "Denne profil blev ændret i et andet vindue. Åbn det igen, før du gemmer."
+    "message": "Profilen er ændret i et andet vindue. Kopiér det, du vil beholde, og vælg Annuller for at genindlæse."
   },
   "choose": {
     "message": "Vælg"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Noderegler kræver en portabel sikkerhedskopi i format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} følger v2rayN. Vælg en bestemt node, og gem ændringerne før eksport."
+  },
+  "nlOldSource": {
+    "message": "Beholdt fra tidligere abonnement"
+  },
+  "nodeCountOne": {
+    "message": "node"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Sikkerhedskopien skal indeholde en uafhængig nodesti"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Sikkerhedskopien understøtter højst {limit} nodestier"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} kan ikke eksporteres. Kontrollér noderne og kæden, gem ændringerne, og prøv igen."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Ufuldstændig nodesti i sikkerhedskopien"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Handlingen i det lokale ledsagerprogram mislykkedes. Se de tekniske detaljer."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Browseren nægtede adgang til den lokale komponent."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Installer eller reparer V2Route Companion"

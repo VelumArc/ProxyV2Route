@@ -759,7 +759,7 @@
     "message": "ንቁ"
   },
   "delete": {
-    "message": "ሰርዝ"
+    "message": "አጥፋ"
   },
   "remove": {
     "message": "አስወግድ"
@@ -799,6 +799,9 @@
   },
   "connectedIdle": {
     "message": "ተገናኝቷል · ስራ ፈት"
+  },
+  "routeNotReady": {
+    "message": "የፕሮክሲ መስመሩ ዝግጁ አይደለም"
   },
   "bypass": {
     "message": "ማለፊያ ዝርዝር"
@@ -1035,7 +1038,7 @@
     "message": "በመቀየር ላይ…"
   },
   "updatedElsewhere": {
-    "message": "ይህ መገለጫ በሌላ መስኮት ተቀይሯል። ከማስቀመጥዎ በፊት እንደገና ይክፈቱት።"
+    "message": "ይህ መገለጫ በሌላ መስኮት ተቀይሯል። የሚፈልጉትን ይቅዱ፣ ከዚያ ዳግም ለመጫን «ሰርዝ» ይምረጡ።"
   },
   "choose": {
     "message": "ይምረጡ"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "የኖድ ደንቦች በቅርጸት 3 የተዘጋጀ ተንቀሳቃሽ መጠባበቂያ ቅጂ ይፈልጋሉ"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} ለv2rayN አሁን የተመረጠውን ኖድ ይከተላል። ወደ ውጭ ከመላክዎ በፊት አንድ ቋሚ ኖድ መርጠው ያስቀምጡ።"
+  },
+  "nlOldSource": {
+    "message": "ከቀድሞ ምዝገባ የተጠበቀ"
+  },
+  "nodeCountOne": {
+    "message": "አንጓ"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "መጠባበቂያው ራሱን የቻለ የኖድ መንገድ ሊይዝ ይገባል"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "መጠባበቂያው እስከ {limit} የኖድ መንገዶችን መያዝ ይችላል"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} ወደ ውጭ ሊላክ አልቻለም። ኖዶቹንና ሰንሰለቱን ያረጋግጡ፣ ያስቀምጡና እንደገና ይሞክሩ።"
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "በመጠባበቂያው ያለው የኖድ መንገድ ያልተሟላ ነው"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "የአካባቢው ተጓዳኝ አካል ክወና አልተሳካም። ቴክኒካዊ ዝርዝሮችን ይመልከቱ።"
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "አሳሹ የአካባቢ ክፍሉን መድረስ አልፈቀደም።"
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "የV2Route ተጓዳኝ አካልን ይጫኑ ወይም ይጠግኑ"

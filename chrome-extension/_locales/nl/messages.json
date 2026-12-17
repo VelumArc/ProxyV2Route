@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Verbonden · Inactief"
   },
+  "routeNotReady": {
+    "message": "Proxyroute is niet gereed"
+  },
   "bypass": {
     "message": "Lijst overslaan"
   },
@@ -1035,7 +1038,7 @@
     "message": "Schakelen…"
   },
   "updatedElsewhere": {
-    "message": "Dit profiel is in een ander venster gewijzigd. Open het opnieuw voordat u het opslaat."
+    "message": "Dit profiel is in een ander venster gewijzigd. Kopieer wat u wilt behouden en kies Annuleren om het opnieuw te laden."
   },
   "choose": {
     "message": "Kies"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Knooppuntregels vereisen een overdraagbare back-up in formaat 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} volgt v2rayN. Kies een specifiek knooppunt en sla de wijzigingen op voordat je exporteert."
+  },
+  "nlOldSource": {
+    "message": "Behouden uit eerder abonnement"
+  },
+  "nodeCountOne": {
+    "message": "knooppunt"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "De back-up moet een onafhankelijk knooppuntpad bevatten"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "De back-up ondersteunt maximaal {limit} knooppuntpaden"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Kan ‘{name}’ niet exporteren. Controleer de knooppunten en de keten, sla op en probeer het opnieuw."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Onvolledig knooppuntpad in de back-up"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "De bewerking van de lokale component is mislukt. Bekijk de technische details."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "De browser heeft toegang tot het lokale onderdeel geweigerd."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Installeer of herstel V2Route Companion"

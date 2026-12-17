@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import copy
 import json
 import os
+import re
 from windows_state import replace_state
 import threading
 import time
@@ -85,6 +86,37 @@ def locked(timeout=10):
                     fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
+def validate_references(refs):
+    error = 'Invalid saved route references / 已保存情景的引用记录无效'
+    if not isinstance(refs, dict):
+        raise ValueError(error)
+    for owner, ids in refs.items():
+        if (not isinstance(owner, str) or not re.fullmatch(r'[0-9a-f]{32}', owner)
+                or not isinstance(ids, list) or not 0 < len(ids) <= 2000
+                or any(not isinstance(key, str) or not re.fullmatch(r'local-[A-Za-z0-9_-]{1,122}', key) for key in ids)
+                or len(set(ids)) != len(ids)):
+            raise ValueError(error)
+
+
+def read_references():
+    target = path().with_name('saved-node-refs.json')
+    try:
+        refs = json.loads(target.read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+    except ValueError:
+        raise ValueError('Invalid saved route references / 已保存情景的引用记录无效') from None
+    validate_references(refs)
+    return refs
+
+
+def write_references(refs):
+    # The index has the same lock as the catalog but is replaceable without
+    # touching credentials or invalidating other open windows' revisions.
+    validate_references(refs)
+    _write_json(path().with_name('saved-node-refs.json'), refs)
+
+
 def write(value):
     if not getattr(_LOCAL, 'depth', 0):
         raise RuntimeError('Library writes require the transaction lock')
@@ -92,6 +124,13 @@ def write(value):
     candidate = copy.deepcopy(value)
     candidate['version'] = 1  # Warm pre-subscription companions can still read nodes.
     candidate['revision'] = int(value.get('revision', 0)) + 1
+    _write_json(target, candidate)
+    value['revision'] = candidate['revision']
+
+
+def _write_json(target, candidate):
+    if not getattr(_LOCAL, 'depth', 0):
+        raise RuntimeError('Library writes require the transaction lock')
     temporary = target.with_name(target.name + '.' + uuid.uuid4().hex + '.tmp')
     try:
         with temporary.open('x', encoding='utf-8') as output:
@@ -102,7 +141,6 @@ def write(value):
     finally:
         if temporary.exists():
             temporary.unlink()
-    value['revision'] = candidate['revision']
 
 
 def groups(value=None):

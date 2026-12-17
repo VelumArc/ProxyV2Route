@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Συνδεδεμένο · Σε αδράνεια"
   },
+  "routeNotReady": {
+    "message": "Η διαδρομή διαμεσολαβητή δεν είναι έτοιμη"
+  },
   "bypass": {
     "message": "Λίστα παράκαμψης"
   },
@@ -1035,7 +1038,7 @@
     "message": "Εναλλαγή…"
   },
   "updatedElsewhere": {
-    "message": "Αυτό το προφίλ άλλαξε σε άλλο παράθυρο. Ανοίξτε το ξανά πριν από την αποθήκευση."
+    "message": "Το προφίλ άλλαξε σε άλλο παράθυρο. Αντιγράψτε ό,τι θέλετε να κρατήσετε και επιλέξτε «Ακύρωση» για επαναφόρτωση."
   },
   "choose": {
     "message": "Επιλέξτε"
@@ -1356,7 +1359,7 @@
     "message": "Έξοδος IP"
   },
   "chainEntry": {
-    "message": "Chain Entry"
+    "message": "Είσοδος αλυσίδας"
   },
   "chainTransit": {
     "message": "Κόμβος Γέφυρας"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Οι κανόνες κόμβων απαιτούν φορητό αντίγραφο ασφαλείας μορφής 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "Το {profiles} ακολουθεί το v2rayN. Επιλέξτε συγκεκριμένο κόμβο και αποθηκεύστε τις αλλαγές πριν από την εξαγωγή."
+  },
+  "nlOldSource": {
+    "message": "Διατηρήθηκε από προηγούμενη συνδρομή"
+  },
+  "nodeCountOne": {
+    "message": "κόμβος"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Το αντίγραφο ασφαλείας πρέπει να περιέχει ανεξάρτητη διαδρομή κόμβων"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Το αντίγραφο ασφαλείας υποστηρίζει έως {limit} διαδρομές κόμβων"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Δεν είναι δυνατή η εξαγωγή του {name}. Ελέγξτε τους κόμβους και την αλυσίδα, αποθηκεύστε και δοκιμάστε ξανά."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Ελλιπής διαδρομή κόμβων στο αντίγραφο ασφαλείας"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Η λειτουργία της τοπικής συνοδευτικής εφαρμογής απέτυχε. Δείτε τις τεχνικές λεπτομέρειες."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Το πρόγραμμα περιήγησης απέρριψε την πρόσβαση στο τοπικό στοιχείο."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Εγκαταστήστε ή επιδιορθώστε το V2Route Companion"

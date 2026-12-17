@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Connected · Idle"
   },
+  "routeNotReady": {
+    "message": "Proxy route not ready"
+  },
   "bypass": {
     "message": "Bypass list"
   },
@@ -1035,7 +1038,7 @@
     "message": "Switching…"
   },
   "updatedElsewhere": {
-    "message": "This profile changed in another window. Reopen it before saving."
+    "message": "This profile changed in another window. Copy any edits you want to keep, then select Cancel to reload."
   },
   "choose": {
     "message": "Choose"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Node rules require a format 3 portable backup"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} uses Follow v2rayN. Choose a specific node and save the changes before exporting."
+  },
+  "nlOldSource": {
+    "message": "Retained from an earlier subscription"
+  },
+  "nodeCountOne": {
+    "message": "node"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Backup must contain an independent node path"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Backup supports at most {limit} node paths"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Cannot export “{name}”. Check its nodes and proxy chain, save, and try again."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Incomplete node backup path"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "The local companion operation failed. See technical details."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "The browser denied access to the local component."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Install or repair the V2Route Companion"
@@ -2022,7 +2040,7 @@
     "message": "Route recovery failed and restoration needs attention"
   },
   "error_ROUTE_REVISION_CONFLICT": {
-    "message": "Route changed in another window. Refresh first"
+    "message": "The route or connection settings changed in another window. Refresh before saving."
   },
   "error_ROUTE_SAVE_ROLLBACK_FAILED": {
     "message": "Route save failed and rollback needs attention"

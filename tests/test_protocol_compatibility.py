@@ -38,6 +38,53 @@ def catalog(data):
 
 
 class ProtocolCompatibility(unittest.TestCase):
+    def test_account_lines_keep_the_server_and_decode_once(self):
+        import subscription_formats
+        for parse in (node_import.parse_links, subscription_formats.parse):
+            for link in ('proxy.example.test:8899:demo:test@123',
+                         'proxy.example.test:8899:demo:test%40123',
+                         'demo:test%40123@proxy.example.test:8899',
+                         'http://demo:test%40123@proxy.example.test:8899'):
+                node, = parse(link).values()
+                remote = node['_outbound']['settings']
+                self.assertEqual((remote['address'], remote['port']), ('proxy.example.test', 8899))
+                self.assertTrue(remote['user'] == 'demo' and remote['pass'] == 'test@123')
+            node, = parse('proxy.example.test:8899:demo:test%2540').values()
+            self.assertTrue(node['_outbound']['settings']['pass'] == 'test%40')
+            node, = parse('demo:123@proxy.example.test:8899').values()
+            self.assertEqual((node['Address'], node['Port']), ('proxy.example.test', 8899))
+
+    def test_ipv6_first_and_bom_in_pasted_or_encoded_lists(self):
+        import subscription_formats
+        def encoded(text):
+            return base64.b64encode(text.encode('utf-8-sig')).decode()
+        remote = 'http://proxy.example.test:8888#Demo'
+        dual = '[2001:db8::1]:8080\n' + remote
+        for parse in (node_import.parse_links, subscription_formats.parse):
+            for text in (dual, '\ufeff' + dual, encoded(dual), json.dumps(dual.splitlines())):
+                nodes = parse(text)
+                self.assertEqual({(n['Address'], n['Port']) for n in nodes.values()},
+                                 {('2001:db8::1', 8080), ('proxy.example.test', 8888)})
+            for text in ('\ufeff' + remote, '\ufeff' + json.dumps([remote]), encoded(remote)):
+                self.assertEqual(parse(text), parse(remote))
+            for invalid in ('[not-json]', '[2001:db8::2]oops:8080', '[1, 2, 3]'):
+                with self.assertRaises(ValueError):
+                    parse(invalid)
+
+    def test_boolean_options_are_explicit(self):
+        import subscription_formats
+        template = {'type':'http', 'server':'proxy.example.test', 'port':8899}
+        for parse in (node_import.parse_links, subscription_formats.parse):
+            for flag in ('tls', 'skip-cert-verify'):
+                for negative in (False, 'false', 'False', 0, '0'):
+                    self.assertEqual(parse(json.dumps({**template, flag:negative})),
+                                     parse(json.dumps(template)))
+                for invalid in ('sometimes', 3, ['false']):
+                    with self.assertRaises(ValueError):
+                        parse(json.dumps({**template, flag:invalid}))
+            self.assertEqual(parse(json.dumps({**template, 'tls':'true'})),
+                             parse(json.dumps({**template, 'tls':True})))
+
     def test_hy2_scan_uses_version_two_at_both_layers(self):
         node = fixture(extra={'SalamanderPass': 'demo-mask'}, AllowInsecure='true', CertSha=PIN)
         before = deepcopy(node)

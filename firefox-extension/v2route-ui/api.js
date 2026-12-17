@@ -6,6 +6,22 @@
   const uiText = (key, fallback) => root.I18n?.t(key) || fallback;
   const uiError = (key,params) => Object.assign(new Error(uiText(key,key)),{uiKey:key,params});
   const errorText = error => error?.uiKey ? uiText(error.uiKey,error.uiKey) : root.I18n?.error?.(error) || uiText('nlOperationFailed','Operation failed.');
+  function watchProfiles(callback,ignore=()=>false) {
+    const api=runtime(), storage=root.chrome?.storage?.onChanged;
+    let timer;
+    const notify=()=>{
+      if(ignore())return;
+      if(!root.browser?.runtime?.getBrowserInfo){callback();return;}
+      // A storage event and its companion notification normally arrive together.
+      clearTimeout(timer);timer=setTimeout(callback,16);
+    };
+    const changed=(updates,area)=>{if(area==='local'&&updates.v2routeModel)notify();};
+    const received=(message,sender)=>{
+      if(sender?.id===api.id&&message?.v2routeModelChanged===true)notify();
+    };
+    storage?.addListener(changed);api?.onMessage?.addListener(received);
+    return ()=>{clearTimeout(timer);storage?.removeListener(changed);api?.onMessage?.removeListener(received);};
+  }
   function rpc(method, args = []) {
     return new Promise((resolve, reject) => {
       if (!runtime()) return reject(uiError('backgroundUnavailable'));
@@ -52,7 +68,12 @@
     return rpc('getState', [['availableProfiles', 'appliedIcon', 'currentProfileName', 'currentProfileApplied', 'isSystemProfile', 'proxyNotControllable', 'zeroRouteError','zeroRouteErrorInfo']]);
   }
   async function read() {
-    const [options, state] = await Promise.all([rpc('getAll'), readProfileState()]);
+    // The state already contains the profiles from the same snapshot. Reading
+    // them again can pair another window's edits with an older active profile.
+    const state = await readProfileState();
+    const options=state.availableProfiles
+      ?Object.fromEntries(Object.entries(state.availableProfiles).map(([name,p])=>['+'+name,{...p}]))
+      :await rpc('getAll');
     return {options, state};
   }
   // Paint saved choices without waiting for background proxy restoration.
@@ -72,16 +93,28 @@
       } catch (_) { resolve({}); }
     });
   }
-  function prefsGet() {
-    return new Promise(resolve => {
+  function prefsGet(strict=false) {
+    return new Promise((resolve,reject) => {
       try {
         chrome.storage.local.get('v2routeUi', value => {
-          if (chrome.runtime.lastError) return resolve({});
+          if (chrome.runtime.lastError) return strict?reject(new Error(chrome.runtime.lastError.message)):resolve({});
           const saved = value?.v2routeUi;
           resolve(saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {});
         });
-      } catch (_) { resolve({}); }
+      } catch (error) { if(strict)reject(error);else resolve({}); }
     });
+  }
+  function updatePrefs(patch) {
+    // An open options page, popup and notices can all write preferences.
+    // A failed read must not turn a partial edit into an empty replacement.
+    const merge=async()=>{
+      const latest=await prefsGet(true);
+      const next={...latest,...patch(latest)};
+      await prefsSet(next);
+      return next;
+    };
+    return globalThis.navigator?.locks?.request
+      ? navigator.locks.request('v2route-ui-preferences',merge) : merge();
   }
   function prefsSet(value) { return new Promise((resolve, reject) => chrome.storage.local.set({v2routeUi:value}, () => chrome.runtime.lastError ? reject(Object.assign(new Error(chrome.runtime.lastError.message),{details:chrome.runtime.lastError.message})) : resolve())); }
   function profiles(options) { return Object.keys(options || {}).filter(k => k[0] === '+' && options[k] && !options[k].builtin && !options[k].name.startsWith('_')).map(k => options[k]); }
@@ -168,6 +201,6 @@
     return message;
   }
   const routeGroup=route=>route?.group_key?uiText(route.group_key,route.group||''):route?.group_id==='local-imports'?uiText('imported','Imported'):route?.group||'';
-  root.V2R = {rpc, read, readProfileState, clone, popupProfiles, prefsGet, prefsSet, profiles, groups, move, routeIcon, profileIcon, routeLabel,routeReason,routeProtocol,routeSearch,routeGroup,uiError,errorText,diagnosticText,diagnostic};
+  root.V2R = {rpc, watchProfiles, read, readProfileState, clone, popupProfiles, prefsGet, prefsSet, updatePrefs, profiles, groups, move, routeIcon, profileIcon, routeLabel,routeReason,routeProtocol,routeSearch,routeGroup,uiError,errorText,diagnosticText,diagnostic};
   if (typeof module === 'object') module.exports = root.V2R;
 })(typeof globalThis === 'object' ? globalThis : this);

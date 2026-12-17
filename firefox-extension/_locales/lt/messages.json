@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Prisijungta · Neveikia"
   },
+  "routeNotReady": {
+    "message": "Įgaliotojo serverio maršrutas neparuoštas"
+  },
   "bypass": {
     "message": "Apėjimo sąrašas"
   },
@@ -1035,7 +1038,7 @@
     "message": "Perjungiama…"
   },
   "updatedElsewhere": {
-    "message": "Šis profilis pasikeitė kitame lange. Prieš išsaugodami atidarykite jį iš naujo."
+    "message": "Profilis pakeistas kitame lange. Nukopijuokite norimus išsaugoti pakeitimus ir pasirinkite „Atšaukti“, kad įkeltumėte iš naujo."
   },
   "choose": {
     "message": "Pasirinkite"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Mazgų taisyklėms reikia 3 formato perkeliamos atsarginės kopijos"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} naudoja v2rayN pasirinktą mazgą. Prieš eksportuodami pasirinkite konkretų mazgą ir išsaugokite pakeitimus."
+  },
+  "nlOldSource": {
+    "message": "Išsaugota iš ankstesnės prenumeratos"
+  },
+  "nodeCountOne": {
+    "message": "mazgas"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Atsarginėje kopijoje turi būti nepriklausomas mazgų kelias"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Atsarginė kopija palaiko daugiausia {limit} mazgų kelių"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Nepavyko eksportuoti „{name}“. Patikrinkite mazgus ir grandinę, išsaugokite ir bandykite dar kartą."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Nepilnas mazgų kelias atsarginėje kopijoje"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Vietinės pagalbinės programos operacija nepavyko. Žr. techninę informaciją."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Naršyklė neleido pasiekti vietinio komponento."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Įdiekite arba pataisykite V2Route Companion"

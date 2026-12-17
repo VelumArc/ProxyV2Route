@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 require('../chrome-extension/v2route-ui/companion-setup.js');
-const version='1.2.76',name='Proxy-V2Route-Setup-'+version+'-Windows-x64.exe';
+const version='1.2.77',name='Proxy-V2Route-Setup-'+version+'-Windows-x64.exe';
 const content=new TextEncoder().encode('MZ inert installer test data');
 const digest='sha256:'+createHash('sha256').update(content).digest('hex');
 const base='https://api.github.com/repos/VelumArc/ProxyV2Route/releases';

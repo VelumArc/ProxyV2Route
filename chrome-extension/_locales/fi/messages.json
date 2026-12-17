@@ -45,10 +45,10 @@
     "message": "Latenssi: matalasta korkeaan"
   },
   "nlSortDownload": {
-    "message": "Lataus: korkeasta matalaan"
+    "message": "Lataus suurimmasta pienimpään"
   },
   "nlSortUpload": {
-    "message": "Lataus: korkeasta matalaan"
+    "message": "Lähetys suurimmasta pienimpään"
   },
   "nlSingle": {
     "message": "Yksi solmu"
@@ -147,7 +147,7 @@
     "message": "Nopea latenssi"
   },
   "nlFull": {
-    "message": "Lataa + lataa"
+    "message": "Lataus + lähetys"
   },
   "nlTraffic": {
     "message": "Testitietojen koko"
@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Yhdistetty · Idle"
   },
+  "routeNotReady": {
+    "message": "Välityspalvelimen reitti ei ole valmis"
+  },
   "bypass": {
     "message": "Ohitusluettelo"
   },
@@ -1035,7 +1038,7 @@
     "message": "Vaihdetaan…"
   },
   "updatedElsewhere": {
-    "message": "Tämä profiili muuttui toisessa ikkunassa. Avaa se uudelleen ennen tallentamista."
+    "message": "Profiilia on muutettu toisessa ikkunassa. Kopioi säilytettävät muutokset ja lataa tiedot uudelleen valitsemalla Peruuta."
   },
   "choose": {
     "message": "Valitse"
@@ -1281,13 +1284,13 @@
     "message": "Testitila"
   },
   "speedBoth": {
-    "message": "Lataa + lataa"
+    "message": "Lataus + lähetys"
   },
   "speedDownload": {
-    "message": "Lataa"
+    "message": "Lataus"
   },
   "speedUpload": {
-    "message": "Lataa"
+    "message": "Lähetys"
   },
   "speedLatency": {
     "message": "HTTP latenssi"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Solmusäännöt vaativat siirrettävän varmuuskopion muodossa 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} seuraa v2rayN:n valintaa. Valitse tietty solmu ja tallenna muutokset ennen vientiä."
+  },
+  "nlOldSource": {
+    "message": "Säilytetty aiemmasta tilauksesta"
+  },
+  "nodeCountOne": {
+    "message": "solmu"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Varmuuskopion on sisällettävä itsenäinen solmupolku"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Varmuuskopio tukee enintään {limit} solmupolkua"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Profiilia {name} ei voi viedä. Tarkista solmut ja ketju, tallenna muutokset ja yritä uudelleen."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Varmuuskopion solmupolku on puutteellinen"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Paikallisen apuohjelman toiminto epäonnistui. Katso tekniset tiedot."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Selain esti pääsyn paikalliseen komponenttiin."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Asenna tai korjaa V2Route Companion"

@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "연결됨 · 유휴 상태"
   },
+  "routeNotReady": {
+    "message": "프록시 경로가 준비되지 않았습니다"
+  },
   "bypass": {
     "message": "우회 목록"
   },
@@ -1035,7 +1038,7 @@
     "message": "전환 중…"
   },
   "updatedElsewhere": {
-    "message": "이 프로필이 다른 창에서 변경되었습니다. 저장하기 전에 다시 열어보세요."
+    "message": "다른 창에서 이 프로필이 변경되었습니다. 유지할 내용을 복사한 후 ‘취소’를 선택하여 다시 불러오세요."
   },
   "choose": {
     "message": "선택"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "노드 규칙에는 형식 3의 휴대용 백업이 필요합니다"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles}에서 v2rayN을 따르고 있습니다. 내보내기 전에 특정 노드를 선택하고 변경 사항을 저장하세요."
+  },
+  "nlOldSource": {
+    "message": "이전 구독에서 유지됨"
+  },
+  "nodeCountOne": {
+    "message": "노드"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "백업에 독립적인 노드 경로가 포함되어야 합니다"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "백업은 최대 {limit}개의 노드 경로를 지원합니다"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "“{name}”을 내보낼 수 없습니다. 노드와 프록시 체인을 확인하고 저장한 후 다시 시도하세요."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "백업의 노드 경로가 불완전합니다"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "로컬 도우미 앱 작업에 실패했습니다. 기술 세부 정보를 확인하세요."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "브라우저에서 로컬 구성 요소에 대한 접근을 거부했습니다."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route Companion을 설치하거나 복구하세요"

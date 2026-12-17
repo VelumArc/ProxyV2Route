@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "已连接 · 待命"
   },
+  "routeNotReady": {
+    "message": "代理线路未就绪"
+  },
   "bypass": {
     "message": "不代理的地址"
   },
@@ -1035,7 +1038,7 @@
     "message": "正在切换…"
   },
   "updatedElsewhere": {
-    "message": "此情景已在其他窗口修改，请重新打开后再保存。"
+    "message": "其他窗口已修改此情景。请先复制要保留的内容，再点“取消”载入最新设置。"
   },
   "choose": {
     "message": "选择"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "节点规则需要格式 3 的可迁移备份"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "“{profiles}”正在跟随 v2rayN。请先为该情景选择具体节点并保存，再导出。"
+  },
+  "nlOldSource": {
+    "message": "旧订阅保留节点"
+  },
+  "nodeCountOne": {
+    "message": "个节点"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "备份必须包含独立节点链路"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "备份最多支持 {limit} 条节点链路"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "无法导出情景“{name}”。请检查节点和代理链路是否可用，保存后再试。"
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "节点备份链路不完整"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "本地组件操作失败，请查看技术详情。"
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "浏览器拒绝了对本地组件的访问。"
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "请安装或修复 V2Route 本地组件"
@@ -2022,7 +2040,7 @@
     "message": "线路恢复失败且原绑定尚未完全还原"
   },
   "error_ROUTE_REVISION_CONFLICT": {
-    "message": "线路已在其他窗口修改，请先刷新"
+    "message": "其他窗口已修改线路或连接设置。请刷新后再保存。"
   },
   "error_ROUTE_SAVE_ROLLBACK_FAILED": {
     "message": "线路保存失败且恢复未完成"

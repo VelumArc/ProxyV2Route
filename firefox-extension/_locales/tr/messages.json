@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Bağlı · Boşta"
   },
+  "routeNotReady": {
+    "message": "Proxy rotası hazır değil"
+  },
   "bypass": {
     "message": "Baypas listesi"
   },
@@ -1035,7 +1038,7 @@
     "message": "Değiştiriliyor…"
   },
   "updatedElsewhere": {
-    "message": "Bu profil başka bir pencerede değiştirildi. Kaydetmeden önce yeniden açın."
+    "message": "Bu profil başka bir pencerede değişti. Saklamak istediğiniz düzenlemeleri kopyalayın ve yeniden yüklemek için İptal’i seçin."
   },
   "choose": {
     "message": "Seç"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Düğüm kuralları, biçim 3 taşınabilir yedek gerektirir"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles}, v2rayN seçimini izliyor. Dışa aktarmadan önce belirli bir düğüm seçip değişiklikleri kaydedin."
+  },
+  "nlOldSource": {
+    "message": "Önceki abonelikten korundu"
+  },
+  "nodeCountOne": {
+    "message": "düğüm"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Yedek bağımsız bir düğüm yolu içermelidir"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Yedek en fazla {limit} düğüm yolunu destekler"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "“{name}” dışa aktarılamıyor. Düğümleri ve zinciri kontrol edin, kaydedin ve yeniden deneyin."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Yedekte eksik düğüm yolu"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Yerel yardımcı uygulama işlemi başarısız oldu. Teknik ayrıntılara bakın."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Tarayıcı yerel bileşene erişimi reddetti."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route Companion uygulamasını yükleyin veya onarın"

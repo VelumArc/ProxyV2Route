@@ -150,7 +150,7 @@ html.popup-document{width:272px;border-radius:0;overflow:hidden;background:#e9f2
 :root .popup-header .popup-current[data-health=error] .local-dot{background:#ed6277;box-shadow:0 0 0 3px #ed62771c}
 :root .popup-header .popup-current[data-health=checking] .local-dot{background:#e7ad3e;box-shadow:0 0 0 3px #e7ad3e1c}
 .popup-body .popup-header{z-index:5}
-.connection-tooltip{position:absolute;z-index:10;top:calc(100% - 5px);left:auto;right:16px;width:max-content;max-width:calc(100% - 32px);padding:8px 12px;border-radius:10px;background:#f4f8ff;border:1px solid #bacee8;color:#294363;box-shadow:0 8px 22px #1b37642b;font:500 12px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;white-space:nowrap;overflow-wrap:anywhere;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+.connection-tooltip{position:absolute;z-index:10;top:calc(100% - 5px);left:auto;right:16px;width:max-content;max-width:calc(100% - 32px);padding:8px 12px;border-radius:10px;background:#f4f8ff;border:1px solid #bacee8;color:#294363;box-shadow:0 8px 22px #1b37642b;font:500 12px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;white-space:normal;overflow-wrap:anywhere;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
 .popup-current:hover + .connection-tooltip,.popup-current:focus-visible + .connection-tooltip{opacity:1;visibility:visible}
 .health-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.connection-tooltip{transition:none}}
@@ -252,6 +252,6 @@ html.popup-document .popup-body #popup-scenarios .popup-profile:not(.active) {
 :root[dir=rtl] .brand-label{direction:ltr;unicode-bidi:isolate}
 
 /* Long translations wrap; user names keep a readable minimum and full tooltip. */
-.popup-document #popup-builtins .popup-profile,.popup-document .popup-actions .popup-tool{height:40px;min-height:40px}
-.popup-document #popup-builtins .popup-profile .grow,.popup-document .popup-actions .popup-tool>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere;line-height:16px;max-height:32px;font-size:12px;text-align:start}
+.popup-document #popup-builtins .popup-profile,.popup-document .popup-actions .popup-tool{height:auto;min-height:40px}
+.popup-document #popup-builtins .popup-profile .grow,.popup-document .popup-actions .popup-tool>span{display:block;white-space:normal;overflow-wrap:anywhere;line-height:16px;font-size:12px;text-align:start}
 .popup-document #popup-scenarios .popup-profile .grow,.popup-document #popup-current{text-overflow:ellipsis}

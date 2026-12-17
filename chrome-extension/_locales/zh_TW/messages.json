@@ -15,13 +15,13 @@
     "message": "使用系統代理設定"
   },
   "defaultChoice_node": {
-    "message": "使用該情景已選的節點"
+    "message": "使用該情境已選的節點"
   },
   "defaultChoice_manual": {
-    "message": "使用該情景的代理參數"
+    "message": "使用該情境的代理參數"
   },
   "defaultChoice_auto": {
-    "message": "按該情景的規則分流"
+    "message": "按該情境的規則分流"
   },
   "nlHttpsLatency": {
     "message": "HTTPS 回應"
@@ -141,7 +141,7 @@
     "message": "測速"
   },
   "nlProfileShort": {
-    "message": "情景"
+    "message": "情境"
   },
   "nlQuick": {
     "message": "快速延遲"
@@ -354,7 +354,7 @@
     "message": "前置節點"
   },
   "preIntro": {
-    "message": "可繼承群組前置、不使用前置，或為目前情景指定前置節點。"
+    "message": "可繼承群組前置、不使用前置，或為目前情境指定前置節點。"
   },
   "healthLabel": {
     "message": "目前連接狀態"
@@ -390,7 +390,7 @@
     "message": "密碼"
   },
   "proxyAuthHelp": {
-    "message": "可選。認證代理通過本地元件連接；憑據儲存在目前瀏覽器設定和本地元件中，並包含在情景匯出檔案中。"
+    "message": "可選。認證代理通過本地元件連接；憑據儲存在目前瀏覽器設定和本地元件中，並包含在情境匯出檔案中。"
   },
   "proxyAuthSocks4": {
     "message": "SOCKS4 不支援此使用者名稱／密碼驗證，請使用 HTTP(S) 或 SOCKS5。"
@@ -420,7 +420,7 @@
     "message": "請輸入伺服器主機名或 IP 地址。"
   },
   "netCurrentUnavailable": {
-    "message": "請先切換到節點或手動代理情景，或填寫自訂目標。"
+    "message": "請先切換到節點或手動代理情境，或填寫自訂目標。"
   },
   "netInvalidTarget": {
     "message": "請輸入有效的檢測地址和連接埠。"
@@ -480,7 +480,7 @@
     "message": "指定節點"
   },
   "preHelp": {
-    "message": "僅影響此情景：可繼承群組前置、不使用前置或指定節點。“跟隨 v2rayN”使用其已有前置鏈。"
+    "message": "僅影響此情境：可繼承群組前置、不使用前置或指定節點。“跟隨 v2rayN”使用其已有前置鏈。"
   },
   "preSelectRequired": {
     "message": "請選擇前置節點，或選擇群組預設 / 無前置。"
@@ -564,13 +564,13 @@
     "message": "已隱藏"
   },
   "hideNodeHelp": {
-    "message": "僅在目前瀏覽器的節點庫隱藏，不修改 v2rayN 或已有情景。"
+    "message": "僅在目前瀏覽器的節點庫隱藏，不修改 v2rayN 或已有情境。"
   },
   "ipContextTimeout": {
-    "message": "讀取目前情景超時，請重試。"
+    "message": "讀取目前情境逾時，請重試。"
   },
   "ipStaleResult": {
-    "message": "目前情景已變化，結果可能已過期，請重新檢測。"
+    "message": "目前情境已變化，結果可能已過期，請重新檢測。"
   },
   "ip_tools": {
     "message": "IP 工具"
@@ -579,7 +579,7 @@
     "message": "目前出口 IP 與公開報告。"
   },
   "ipCurrentProfile": {
-    "message": "目前瀏覽器情景"
+    "message": "目前瀏覽器情境"
   },
   "ipRouteCaution": {
     "message": "自動規則和 PAC 可能按目標使用不同線路，本次結果僅代表檢測請求。"
@@ -618,7 +618,7 @@
     "message": "尚未檢測"
   },
   "ipContextUnknown": {
-    "message": "暫時無法讀取情景"
+    "message": "暫時無法讀取情境"
   },
   "ipTimeout": {
     "message": "檢測超時，請重試或切換線路。"
@@ -651,19 +651,19 @@
     "message": "複製脫敏報告"
   },
   "ipReportCopied": {
-    "message": "已複製脫敏報告，不含 IP 或情景名稱。"
+    "message": "已複製脫敏報告，不含 IP 或情境名稱。"
   },
   "popupSelected": {
     "message": "目前選擇"
   },
   "popupFooter": {
-    "message": "v2rayN · 節點情景"
+    "message": "v2rayN · 節點情境"
   },
   "subtitle": {
     "message": "瀏覽器獨立選線"
   },
   "profiles": {
-    "message": "情景模式"
+    "message": "情境模式"
   },
   "nodes": {
     "message": "節點庫"
@@ -672,16 +672,16 @@
     "message": "設定"
   },
   "connected": {
-    "message": "目前情景"
+    "message": "目前情境"
   },
   "noProfile": {
     "message": "系統預設"
   },
   "newProfile": {
-    "message": "新建情景"
+    "message": "新建情境"
   },
   "searchProfiles": {
-    "message": "搜尋情景"
+    "message": "搜尋情境"
   },
   "direct": {
     "message": "直連網路"
@@ -702,7 +702,7 @@
     "message": "PAC 腳本"
   },
   "virtual": {
-    "message": "虛擬情景"
+    "message": "虛擬情境"
   },
   "profileIntro": {
     "message": "瀏覽器獨立選線，無需切換 v2rayN 主線路。"
@@ -717,16 +717,16 @@
     "message": "重新整理"
   },
   "create": {
-    "message": "建立情景"
+    "message": "建立情境"
   },
   "name": {
-    "message": "情景名稱"
+    "message": "情境名稱"
   },
   "proxyType": {
     "message": "代理類型"
   },
   "type": {
-    "message": "情景類型"
+    "message": "情境類型"
   },
   "save": {
     "message": "儲存"
@@ -753,7 +753,7 @@
     "message": "待完成"
   },
   "applied": {
-    "message": "已切換情景"
+    "message": "已切換情境"
   },
   "active": {
     "message": "使用中"
@@ -799,6 +799,9 @@
   },
   "connectedIdle": {
     "message": "已連接 · 待命"
+  },
+  "routeNotReady": {
+    "message": "代理線路尚未就緒"
   },
   "bypass": {
     "message": "不代理的地址"
@@ -873,7 +876,7 @@
     "message": "代理資訊及憑據交給本機 Proxy V2Route 元件儲存，並用於連接你選擇的代理；開發者不接收這些資訊。"
   },
   "import": {
-    "message": "匯入情景"
+    "message": "匯入情境"
   },
   "nodeCount": {
     "message": "個節點"
@@ -885,19 +888,19 @@
     "message": "協議"
   },
   "useNode": {
-    "message": "建立情景"
+    "message": "建立情境"
   },
   "removeNode": {
     "message": "移除這個匯入節點？"
   },
   "removeNodeHelp": {
-    "message": "需要先為引用此節點的情景重新分配線路。"
+    "message": "需要先為引用此節點的情境重新分配線路。"
   },
   "deleteProfile": {
-    "message": "刪除這個情景？"
+    "message": "刪除這個情境？"
   },
   "deleteProfileHelp": {
-    "message": "只刪除目前瀏覽器的此情景，保留匯入節點和 v2rayN 設定。"
+    "message": "只刪除目前瀏覽器的此情境，保留匯入節點和 v2rayN 設定。"
   },
   "language": {
     "message": "語言"
@@ -963,7 +966,7 @@
     "message": "隱私與資料流向"
   },
   "export": {
-    "message": "匯出情景"
+    "message": "匯出情境"
   },
   "about": {
     "message": "關於 Proxy V2Route"
@@ -981,10 +984,10 @@
     "message": "版本"
   },
   "fieldRequired": {
-    "message": "請輸入情景名稱。"
+    "message": "請輸入情境名稱。"
   },
   "profileExists": {
-    "message": "該情景名稱已存在。"
+    "message": "該情境名稱已存在。"
   },
   "ruleHelp": {
     "message": "同一行可用逗號分隔多個域名；按順序使用首個匹配的規則。請保留可用的預設線路。"
@@ -1002,7 +1005,7 @@
     "message": "新增規則"
   },
   "defaultRoute": {
-    "message": "預設情景"
+    "message": "預設情境"
   },
   "pacHelp": {
     "message": "貼上可信且包含 FindProxyForURL 的 PAC 原始碼。該腳本決定網站請求的代理路由。"
@@ -1014,7 +1017,7 @@
     "message": "PAC 腳本"
   },
   "noSelection": {
-    "message": "選擇已有情景，或建立一個新情景。"
+    "message": "選擇已有情境，或建立一個新情境。"
   },
   "details": {
     "message": "詳情"
@@ -1035,7 +1038,7 @@
     "message": "正在切換…"
   },
   "updatedElsewhere": {
-    "message": "此情景已在其他視窗修改，請重新開啟後再儲存。"
+    "message": "其他視窗已修改此情境。請先複製要保留的內容，再按「取消」載入最新設定。"
   },
   "choose": {
     "message": "選擇"
@@ -1050,7 +1053,7 @@
     "message": "目前瀏覽器代理由其他擴充功能或原則控制。"
   },
   "noNativeRoute": {
-    "message": "請先連接本地元件，再建立節點情景。"
+    "message": "請先連接本地元件，再建立節點情境。"
   },
   "reload": {
     "message": "重新載入"
@@ -1059,7 +1062,7 @@
     "message": "每條規則都需要比對內容和目標。"
   },
   "backupDone": {
-    "message": "瀏覽器情景已匯出"
+    "message": "瀏覽器情境已匯出"
   },
   "managed": {
     "message": "節點代理"
@@ -1146,7 +1149,7 @@
     "message": "切換到系統代理並刪除"
   },
   "deleteActiveHelp": {
-    "message": "此情景正在使用。刪除後，瀏覽器將切換到系統代理。"
+    "message": "此情境正在使用。刪除後，瀏覽器將切換到系統代理。"
   },
   "netDownloadSize": {
     "message": "測速流量"
@@ -1461,7 +1464,7 @@
     "message": "隱私政策"
   },
   "policyPrivacySummary": {
-    "message": "情景和憑據儲存在本機。彈窗連線檢查和診斷會存取已說明的服務商；不做廣告或行為分析。"
+    "message": "情境和憑據儲存在本機。彈窗連線檢查和診斷會存取已說明的服務商；不做廣告或行為分析。"
   },
   "policyDeclarationTitle": {
     "message": "使用與檢測聲明"
@@ -1557,13 +1560,22 @@
     "message": "版本"
   },
   "error_ACTIVE_PROFILE_DELETE": {
-    "message": "請切換到其他情景後再刪除"
+    "message": "請切換到其他情境後再刪除"
   },
   "error_BACKUP_BINDING_TYPE": {
-    "message": "僅代理情景可以綁定線路"
+    "message": "僅代理情境可以綁定線路"
   },
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "節點規則需要格式 3 的可遷移備份"
+  },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "「{profiles}」正在跟隨 v2rayN。請先為該情境選擇特定節點並儲存，再匯出。"
+  },
+  "nlOldSource": {
+    "message": "舊訂閱保留節點"
+  },
+  "nodeCountOne": {
+    "message": "個節點"
   },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "備份必須包含獨立節點鏈路"
@@ -1578,16 +1590,19 @@
     "message": "節點備份不完整"
   },
   "error_BACKUP_NODE_MISSING": {
-    "message": "備份缺少情景所需節點"
+    "message": "備份缺少情境所需節點"
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "備份最多支援 {limit} 條節點鏈路"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "無法匯出情境「{name}」。請檢查節點和代理鏈路是否可用，儲存後再試。"
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "節點備份鏈路不完整"
   },
   "error_BACKUP_PROFILES_LIMIT": {
-    "message": "備份最多支援 {limit} 個情景"
+    "message": "備份最多支援 {limit} 個情境"
   },
   "error_BACKUP_PROXY_CONFLICT": {
     "message": "備份代理設定衝突"
@@ -1599,7 +1614,7 @@
     "message": "請更新或修復本地元件以遷移節點備份。"
   },
   "error_BACKUP_UNUSED_NODES": {
-    "message": "備份包含未被情景引用的節點"
+    "message": "備份包含未被情境引用的節點"
   },
   "error_BODY_TOO_LARGE": {
     "message": "訂閱回應超過允許的大小。"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "本地元件操作失敗，請查看技術詳情。"
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "瀏覽器拒絕存取本機元件。"
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "請安裝或修復 V2Route 本地元件"
@@ -1704,7 +1722,7 @@
     "message": "匯入的節點映射到衝突的規則鏈路"
   },
   "error_IMPORT_CLEANUP_FAILED": {
-    "message": "匯入失敗，部分臨時節點或連接埠未能釋放；原有情景已保留"
+    "message": "匯入失敗，部分臨時節點或連接埠未能釋放；原有情境已保留"
   },
   "error_IMPORT_PROFILE_NAME_CONFLICT": {
     "message": "名稱重複或無效，未匯入"
@@ -1779,10 +1797,10 @@
     "message": "此前置代理不適用於所選線路"
   },
   "error_INVALID_PROFILE_NAME": {
-    "message": "情景名稱無效"
+    "message": "情境名稱無效"
   },
   "error_INVALID_PROFILE_REFERENCE": {
-    "message": "情景引用無效"
+    "message": "情境引用無效"
   },
   "error_INVALID_PROXY_AUTH": {
     "message": "代理認證參數無效"
@@ -1806,7 +1824,7 @@
     "message": "規則無效"
   },
   "error_INVALID_RULE_TARGET": {
-    "message": "每條規則請選擇一個有效節點或情景"
+    "message": "每條規則請選擇一個有效節點或情境"
   },
   "error_INVALID_SUBSCRIPTION": {
     "message": "訂閱無效"
@@ -1941,7 +1959,7 @@
     "message": "本地 PAC 解析器不可用，請重新安裝擴充功能"
   },
   "error_PAC_RULE_TARGET_UNSUPPORTED": {
-    "message": "自動規則不能引用內嵌 PAC 情景"
+    "message": "自動規則不能引用內嵌 PAC 情境"
   },
   "error_PAC_SOURCE_LIMIT": {
     "message": "請輸入不超過 {limit} 字元的 PAC 原始碼"
@@ -1962,16 +1980,16 @@
     "message": "訂閱請求不允許存取私有地址或本地地址。"
   },
   "error_PROFILE_NOT_FOUND": {
-    "message": "情景不存在"
+    "message": "情境不存在"
   },
   "error_PROFILE_REFERENCE_CYCLE": {
-    "message": "情景存在循環引用"
+    "message": "情境存在循環引用"
   },
   "error_PROFILE_REFERENCE_DEPTH": {
     "message": "自動規則引用層數不能超過 {limit} 層"
   },
   "error_PROFILE_REFERENCE_MISSING": {
-    "message": "引用的情景不存在：{name}"
+    "message": "引用的情境不存在：{name}"
   },
   "error_PROFILE_SAVE_RESTORE_FAILED": {
     "message": "儲存失敗且線路恢復未完成"
@@ -1989,7 +2007,7 @@
     "message": "代理連線失敗，請檢查所選線路。"
   },
   "error_PROXY_PROFILE_REQUIRED": {
-    "message": "請選擇代理情景"
+    "message": "請選擇代理情境"
   },
   "error_PROXY_ROLLBACK_REFUSED": {
     "message": "瀏覽器拒絕恢復代理"
@@ -2004,13 +2022,13 @@
     "message": "請輸入代理使用者名稱"
   },
   "error_RECOVERY_BINDINGS_LIMIT": {
-    "message": "一次恢復的節點綁定超過 {limit} 個，請分別開啟並儲存所引用的情景"
+    "message": "一次恢復的節點綁定超過 {limit} 個，請分別開啟並儲存所引用的情境"
   },
   "error_REDIRECT_LIMIT": {
     "message": "訂閱重新導向次數過多，請檢查連結。"
   },
   "error_REFERENCED_PROFILE_DELETE": {
-    "message": "該情景被自動規則引用"
+    "message": "該情境被自動規則引用"
   },
   "error_REMOTE_PAC_UNSUPPORTED": {
     "message": "請貼上 PAC 原始碼；不支援遠端 PAC 地址"
@@ -2022,7 +2040,7 @@
     "message": "線路恢復失敗且原綁定尚未完全還原"
   },
   "error_ROUTE_REVISION_CONFLICT": {
-    "message": "線路已在其他視窗修改，請先重新整理"
+    "message": "其他視窗已修改線路或連線設定。請重新整理後再儲存。"
   },
   "error_ROUTE_SAVE_ROLLBACK_FAILED": {
     "message": "線路儲存失敗且恢復未完成"
@@ -2031,7 +2049,7 @@
     "message": "測試線路不可用，請檢查節點與前置設定。"
   },
   "error_RULE_BINDING_MISSING": {
-    "message": "節點規則綁定缺失，請重新開啟並儲存自動規則情景：{name}"
+    "message": "節點規則綁定缺失，請重新開啟並儲存自動規則情境：{name}"
   },
   "error_RULE_NODES_LIMIT": {
     "message": "自動規則最多支援 {limit} 個不同節點"
@@ -2097,7 +2115,7 @@
     "message": "不支援的節點庫請求"
   },
   "error_UNSUPPORTED_PROFILE_TYPE": {
-    "message": "不支援的情景類型"
+    "message": "不支援的情境類型"
   },
   "error_UNSUPPORTED_REQUEST": {
     "message": "不支援的請求"

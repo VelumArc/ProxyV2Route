@@ -8,13 +8,13 @@
 
 ## Get started in three steps
 
-**Store extensions 1.2.75** · Chrome / Firefox　 **Windows companion and local builds 1.2.76**
+**Store extensions 1.2.75** · Chrome / Firefox　 **Windows companion and local builds 1.2.77**
 
 | Step | Instructions |
 | --- | --- |
-| **01** · Add the extension | **Install the browser extension.** Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
+| **01** · Add the extension | **Install the browser extension.** Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). In Firefox, enable **Allow in Private Windows** in the add-on details. Firefox requires this even in regular windows to apply proxy settings. |
 | **02** · Windows companion | **[Install the Windows companion for node routes](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** One installation serves Chrome and Firefox. It includes Python, Xray and MTR. v2rayN is optional. |
-| **03** · Apply a profile | **Check the connection, import and connect.** Open extension **Settings** and click **Check again**. Once connected, import your own nodes or subscriptions, create a profile and click **Apply profile**, then check the exit IP in IP Tools. |
+| **03** · Apply a profile | **Check the connection, import and connect.** Open **Settings**. If the companion is disconnected, select **Check connection**. Import your nodes or subscriptions in **Node Library**. In **Profiles**, select **New profile**, enter a name, pick a route and select **Apply profile**. Check the exit IP in IP Tools. |
 
 **Requirements** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
 
@@ -22,8 +22,8 @@
 
 ### What changed
 
-- The companion can read compatible HY2, WireGuard, MASQUE and selected Xray single-outbound records. It automatically finds a different local port if one is busy.
-- The extension preview reuses the base exit and offers a companion download in Settings. It looks up a verified exit IP’s country or region locally.
+- Switch profiles in the same settings tab without losing your draft. If another window edits the same profile, copy any changes you want to keep and choose **Cancel** to reload.
+- Use both 1.2.77 builds to read large node libraries in chunks. If the first refresh fails after saving a subscription, retry it in **Manage subscriptions**.
 
 [Scan compatibility](docs/OUTBOUND-ADAPTER.md) · [Nodes and subscriptions](docs/NODE-IMPORT.md)
 
@@ -32,7 +32,7 @@
   <img src="docs/assets/workspace-en.png" alt="Proxy V2Route profiles workspace" width="1280">
 </picture>
 
-<sub>Preview of 1.2.76 with synthetic profiles.</sub> [Light](docs/assets/workspace-en.png) · [Dark](docs/assets/dark/workspace-en.png)
+<sub>Preview of 1.2.77 with synthetic profiles.</sub> [Light](docs/assets/workspace-en.png) · [Dark](docs/assets/dark/workspace-en.png)
 
 ## Features
 
@@ -40,7 +40,7 @@
 - **Routing rules** · assign domains, wildcard domains, IP addresses or IP:port pairs to a node or existing profile. Separate multiple addresses with commas in one row.
 - **Nodes and subscriptions** · import, search, hide, group and reorder nodes. Optionally schedule subscription updates.
 - **Predecessors and chains** · basic, predecessor and chain modes retain separate configurations, with per-path latency checks and cancellation.
-- **Network checks** · node measurements, exit IP, download/upload, Ping, TCPing, MTR and website reachability.
+- **Network checks** · node measurements, exit IP, download/upload, Ping, TCPing, MTR and website reachability. Local Ping, TCPing and MTR also require this companion and connect directly from your computer.
 - **Interface and portability** · 55 language/region options, light/dark themes and profile exports with their nodes and paths. Some interface translations remain machine-generated and have not been reviewed by a person.
 
 Direct and System profiles share their saved rules with the toolbar shortcuts. Routing checks bypass addresses first, then the first matching policy, then the profile’s default route.
@@ -51,7 +51,7 @@ Save records edits. Apply profile saves and switches immediately.
 
 ## Privacy and support
 
-Settings and node credentials stay on your device and are not sent to the developer. Network tools contact their providers. Opening the popup or IP Tools, or successfully switching routes, triggers bounded exit-IP checks through ipify. Profile backups contain node credentials and are **not encrypted**. Keep them private. Diagnostic results do not guarantee website, account or regional-service access.
+Settings and node credentials stay on your device and are not sent to the developer. Network tools contact their providers. Opening the popup or IP Tools, or successfully switching routes, may trigger a limited number of exit-IP checks through ipify. Profile backups contain node credentials and are **not encrypted**. Keep them private. Diagnostic results do not guarantee website, account or regional-service access.
 
 [Privacy](docs/PRIVACY.md) · [Browser permissions](docs/PERMISSIONS.md) · [Issues](https://github.com/VelumArc/ProxyV2Route/issues). Include your version and reproduction steps, and remove credentials and personal data. Send sensitive reports to **1313333@gmail.com**.
 

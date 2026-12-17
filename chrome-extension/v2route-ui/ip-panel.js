@@ -1,14 +1,14 @@
 /* One bounded check per IP Tools visit; results stay in page memory. */
 (function(root){
   'use strict';
-  let latestResult=null,family='ipv4',active=null,view=null,generation=0,configurationEpoch=0,entryChecked=false,nativePending=null;
+  let latestResult=null,family='ipv4',active=null,networkJob=null,view=null,generation=0,configurationEpoch=0,entryChecked=false,nativePending=null;
   const t=k=>I18n.t(k),el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
   const button=(label,fn,cls='button subtle')=>{const n=el('button',cls,label);n.type='button';n.onclick=fn;return n;};
   const labelContext=c=>c.name==='direct'?t('direct'):c.name==='system'?t('system'):c.name||t('noProfile');
   const time=result=>new Date(result.checkedAt).toLocaleTimeString(I18n.locale,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const errorText=e=>t(({TIMEOUT:'ipTimeout',CONTEXT_TIMEOUT:'ipContextTimeout',CANCELLED:'ipCancelled',NETWORK:'ipNetwork',HTTP:'ipHttp',INVALID_RESPONSE:'ipInvalid',TOO_LARGE:'ipInvalid',PERMISSION:'ipPing0Permission',CHALLENGE:'ipPublicChallenge',BAD_OPTIONS:'ipInvalid'})[e?.code]||'ipFailure');
   function checkActive(controller){if(controller.signal.aborted){const error=new Error('Cancelled');error.code='CANCELLED';throw error;}}
-  function stop(clearResult=false){root.V2RTools?.close();generation++;active?.abort();active=null;view=null;if(clearResult){latestResult=null;entryChecked=false;}}
+  function stop(clearResult=false){root.V2RTools?.close();generation++;active?.abort();networkJob?.abort();active=networkJob=null;view=null;if(clearResult){latestResult=null;entryChecked=false;}}
   function reportButton(label,url){const control=button(label,async()=>{const feedback=V2RFeedback.begin(control,{key:control});try{await V2RTools.openUrl({title:t('ipPublicReport'),provider:'Ping0',url:control.dataset.url,external:true});}catch{if(view)feedback.show({key:'ipNetwork'},'error');}},'ip-external');control.dataset.url=url;return control;}
   async function context({signal}={}){
     const failure=code=>{const error=new Error(code);error.code=code;return error;};
@@ -105,14 +105,12 @@
     for(const [value,key] of [['node','netNodeArea'],['china','netChina'],['global','netGlobal'],['custom','netCustomTarget']]){
       const option=el('option','',t(key));option.value=value;region.append(option);
     }
-    let contextName=null;
     function setContext(value){
       const node=region.querySelector('option[value=node]'),available=value.kind==='FixedProfile';
       node.hidden=node.disabled=!available;
       if(!available&&region.value==='node'){
         region.value=I18n.language==='zh'?'china':'global';setTargets();
-      }else if(available&&contextName===null){region.value='node';setTargets();}
-      contextName=value.name;
+      }
     }
     function setTargets(){
       target.replaceChildren();
@@ -127,18 +125,22 @@
     region.onchange=setTargets;setTargets();targets.append(region,target);
     const controls=el('div','ip-controls'),ping=button('Ping',()=>run('ping')),tcp=button('TCPing',()=>run('tcp'));
     const mtr=button('MTR',()=>run('mtr')),download=button(t('toolSpeed'),()=>V2RTools.open('speed'),'button primary');
-    const cancel=button(t('netStop'),()=>active?.abort());cancel.hidden=true;
+    const cancel=button(t('netStop'),()=>networkJob?.abort());cancel.hidden=true;
     ping.id='network-ping';tcp.id='network-tcp';mtr.id='network-mtr';download.id='network-download';cancel.id='network-cancel';
     controls.append(ping,tcp,mtr,download,cancel);
     const toolbar=el('div','ip-network-toolbar');toolbar.append(targets,controls,custom);host.append(toolbar);
     const terminal=el('div','network-console');
-    const bar=el('div','network-console-bar'),title=el('span','',t('netConsole')),clear=button(t('netLogClear'),()=>{log.replaceChildren();},'');
+    const bar=el('div','network-console-bar'),title=el('span','',t('netConsole')),clear=button(t('netLogClear'),()=>{
+      log.replaceChildren();tbody.replaceChildren();stats.replaceChildren();stats.title='';
+      if(!networkJob){title.textContent=t('netConsole');log.hidden=false;mtrScroll.hidden=true;message.textContent='';}
+    },'');
     bar.append(title,clear);
     const log=el('div','network-console-log'),stats=el('div','network-console-stats'),mtrScroll=el('div','network-mtr-scroll');
     log.setAttribute('role','log');log.setAttribute('aria-label',t('netConsole'));log.setAttribute('aria-live','off');log.tabIndex=0;
     const table=el('table','network-mtr-table'),thead=el('thead'),head=el('tr'),tbody=el('tbody');
     for(const text of [t('netHop'),t('netAddress'),t('netLoss'),t('netSent'),t('netReceived'),t('netBest'),t('netAverageShort'),t('netWorst'),t('netLast'),t('netStdDev'),t('netLocation')])head.append(el('th','',text));
     thead.append(head);table.append(thead,tbody);mtrScroll.append(table);mtrScroll.hidden=true;
+    mtrScroll.tabIndex=0;mtrScroll.setAttribute('role','region');mtrScroll.setAttribute('aria-label','MTR');
     terminal.append(bar,log,mtrScroll,stats);
     log.append(el('div','network-log-line',t('netStartHelp')));
     const message=el('p','ip-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');
@@ -166,7 +168,7 @@
       try{return await Promise.race([request,deadline]);}finally{clearTimeout(timer);signal.removeEventListener('abort',abort);}
     }
     async function run(kind){
-      if(active)return;
+      if(networkJob)return;
       if(nativePending){message.textContent=t('netFinishing');return;}
       let settings={kind,target:target.value};
       if(kind==='ping'||kind==='tcp')settings.count=1;
@@ -174,7 +176,7 @@
         settings.host=customHost.value.trim();if(!settings.host){message.textContent=t('netHostRequired');customHost.focus();return;}
         if(kind==='tcp'){settings.port=Number(customPort.value);if(!Number.isInteger(settings.port)||settings.port<1||settings.port>65535){message.textContent=t('invalidPort');customPort.focus();return;}}
       }
-      const controller=new AbortController();active=controller;
+      const controller=new AbortController();networkJob=controller;
       const inputs=[region,target,customHost,customPort,ping,tcp,mtr,download];inputs.forEach(b=>b.disabled=true);cancel.hidden=false;
       log.replaceChildren();tbody.replaceChildren();stats.replaceChildren();stats.title='';message.textContent='';message.className='ip-message';
       terminal.hidden=false;log.hidden=false;mtrScroll.hidden=true;log.style.height='';
@@ -256,12 +258,12 @@
         };
         const text=controller.stale||error.code==='STALE'?t('ipStale'):error.code==='CANCELLED'?t('netStopped'):known[error.message]?t(known[error.message]):['TIMEOUT','CONTEXT_TIMEOUT','CANCELLED','NETWORK','HTTP','INVALID_RESPONSE','TOO_LARGE','PERMISSION','CHALLENGE','BAD_OPTIONS'].includes(error.code)?errorText(error):V2R.errorText(error);
         message.textContent=text;appendLine('> '+text,error.code==='CANCELLED'?'':'error');
-      }}finally{if(token===generation){active=null;inputs.forEach(b=>b.disabled=false);cancel.hidden=true;}}
+      }}finally{if(token===generation){networkJob=null;inputs.forEach(b=>b.disabled=false);cancel.hidden=true;}}
     }
     return {setContext};
   }
 
-  function render(host){stop();const token=generation;let currentContext=null;const shell=el('div','ip-tools-layout'),main=el('section','card ip-check-card'),side=el('section','card ip-links-card');const network=el('section','card ip-network-card');const rail=el('aside','ip-side-column');rail.append(side);shell.append(main,rail,network);host.append(shell);
+  function render(host,onControl){stop();const token=generation;let currentContext=null;const shell=el('div','ip-tools-layout'),main=el('section','card ip-check-card'),side=el('section','card ip-links-card');const network=el('section','card ip-network-card');const rail=el('aside','ip-side-column');rail.append(side);shell.append(main,rail,network);host.append(shell);
     const current=el('div','ip-context');current.append(el('span','ip-small muted',t('ipCurrentProfile')),el('strong','',t('loading')));const toolbar=el('div','ip-check-toolbar'),contextBlock=el('div','ip-context-block'),summary=el('div','ip-address-summary');contextBlock.append(current);toolbar.append(contextBlock,summary);main.append(toolbar);
     const disclosure=el('p','ip-disclosure',t('ipDisclosure'));disclosure.id='ip-disclosure';
     const controls=el('div','ip-controls'),mode=el('select');mode.setAttribute('aria-label',t('ipMethod'));mode.setAttribute('aria-describedby','ip-disclosure');for(const [value,text]of [['ipv4','IPv4'],['dual',t('ipDual')]]){const option=el('option','',text);option.value=value;mode.append(option);}mode.value=family;mode.onchange=()=>{family=mode.value;};
@@ -321,7 +323,7 @@
         const meta=el('div','ip-result-meta');
         meta.append(el('span','','IPv'+latest.ipVersion+' · '+latest.durationMs+' ms'),el('time','',time(latest)));
         meta.title=t('ipDurationHelp');summary.append(meta);
-        if(currentContext&&currentContext.fingerprint!==latest.context.fingerprint)result.append(el('p','ip-result-stale ip-small',t('ipStaleResult')));
+        if(latest.stale||(currentContext&&currentContext.fingerprint!==latest.context.fingerprint))result.append(el('p','ip-result-stale ip-small',t('ipStaleResult')));
         const footer=detailRows(result,latest)||el('div','ip-report-footer');
         if(!footer.isConnected)result.append(footer);
         const reportControl=button(t('ipReport'),async()=>{const feedback=V2RFeedback.begin(reportControl,{key:reportControl});
@@ -331,7 +333,16 @@
       }else summary.append(el('p','ip-empty',t('ipNoResult')));
       updateReport();
     };
-    const diagnostics=renderNetwork(network,token);const setContext=c=>{currentContext=c;current.lastElementChild.textContent=labelContext(c);diagnostics.setContext(c);draw();};view={draw,message,setContext};draw();context().then(c=>{if(token===generation)setContext(c);}).catch(()=>{if(token===generation)current.lastElementChild.textContent=t('ipContextUnknown');});
+    const diagnostics=renderNetwork(network,token),initialEpoch=configurationEpoch;
+    const setContext=c=>{
+      if(token!==generation)return;
+      currentContext=c;current.lastElementChild.textContent=labelContext(c);
+      diagnostics.setContext(c);onControl?.(c.controlled);draw();
+    };
+    view={draw,message,setContext};draw();
+    context().then(c=>{if(initialEpoch===configurationEpoch)setContext(c);}).catch(()=>{
+      if(token===generation&&initialEpoch===configurationEpoch)current.lastElementChild.textContent=t('ipContextUnknown');
+    });
     function publicFailure(target,error){
       message.className='ip-message ip-report-failure';
       const source=reportButton(t('ipViewSource'),V2RIP.qualityURL(target.ip));source.classList.add('ip-source-button');
@@ -393,7 +404,7 @@
           const report=await readReport(target,controller);checkActive(controller);
           const latestContext=await context({signal:controller.signal});if(token!==generation)return;checkActive(controller);
           if(controller.stale||before.fingerprint!==latestContext.fingerprint||latestResult!==target){setContext(latestContext);message.textContent=t('ipStale');return;}
-          target.publicReport=report;setContext(latestContext);message.textContent=before.controlled?'':t('externalControl');
+          target.publicReport=report;setContext(latestContext);message.textContent='';
         }catch(error){if(token===generation){if(controller.stale||error.code==='CANCELLED')message.textContent=controller.stale?t('ipStale'):errorText(error);else publicFailure(target,error);}}
       }catch(error){if(token===generation){message.textContent=controller.stale?t('ipStale'):errorText(error);message.className='ip-message'+(error?.code==='CANCELLED'?'':' error');}}
       finally{if(token===generation){active=null;setChecking(false);updateReport();}}
@@ -401,9 +412,19 @@
     if(!entryChecked){entryChecked=true;queueMicrotask(()=>{if(token===generation)run({automatic:true});});}
 
   }
-  chrome.storage.onChanged?.addListener((changes,area)=>{if(area==='local'&&Object.keys(changes).some(key=>key!=='v2routeUi')){configurationEpoch++;if(active){active.stale=true;active.abort();}const target=view;if(target)context().then(c=>{if(view===target)target.setContext(c);}).catch(()=>{});}});
+  function invalidateContext(){
+    const epoch=++configurationEpoch,target=view;
+    for(const job of [active,networkJob])if(job){job.stale=true;job.abort();}
+    if(!target)return;
+    // A browser-level override can change the exit without any profile write.
+    // Mark the old result immediately, even if the follow-up state read fails.
+    if(latestResult&&!latestResult.stale){latestResult.stale=true;target.draw();}
+    context().then(c=>{if(view===target&&epoch===configurationEpoch)target.setContext(c);}).catch(()=>{});
+  }
+  V2R.watchProfiles(invalidateContext);
+  root.chrome?.proxy?.settings?.onChange?.addListener(invalidateContext);
   addEventListener('pagehide',()=>stop(true));
   // Returning from a failed or closed report never starts another check.
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!active?.verifying)active?.abort();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){networkJob?.abort();if(!active?.verifying)active?.abort();}});
   root.V2RIPPanel={render,stop};
 })(globalThis);

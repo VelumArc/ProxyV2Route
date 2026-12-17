@@ -30,7 +30,13 @@ function nativeError(reply,fallbackCode,fallbackMessage,params={},keepMessage=fa
  const code=reply?.error_code||((reply?.error||reply?.status?.error)?generic:fallbackCode);
  return externalError({code,message:String(message),params:reply?.error_params,details:reply?.error_details??String(technical)},fallbackCode,params);
 }
-function nameValid(name){return typeof name==='string'&&name.trim()===name&&name.length>0&&name.length<=128&&!/[\x00-\x1f\x7f]/.test(name)&&!['direct','system','__proto__','constructor','prototype'].includes(name)&&!Object.hasOwn(Object.prototype,name)&&!name.startsWith('_');}
+function nameValid(name,existing=false){
+ if(typeof name!=='string'||name.trim()!==name||!name.length||name.length>128||/[\x00-\x1f\x7f]/.test(name)||
+    ['direct','system','__proto__','constructor','prototype'].includes(name)||Object.hasOwn(Object.prototype,name)||name.startsWith('_'))return false;
+ // Keep joiners used in emoji and scripts. Legacy keys must still be renameable.
+ const visible=name.replace(/[\u200c\u200d]/gu,'');
+ return existing||/[^\p{Z}\p{M}\u115f\u1160\u2800\u3164\uffa0]/u.test(visible)&&!/[\p{C}\p{Zl}\p{Zp}]/u.test(visible);
+}
 function validPort(port){return Number.isInteger(port)&&port>0&&port<65536;}
 function revision(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
 function references(p){return [...(p.profileType==='SwitchProfile'?[p.defaultProfileName]:[]),...(p.rules||[]).filter(r=>!Object.hasOwn(r,'route')).map(r=>r.profileName)];}
@@ -118,7 +124,7 @@ function checkUrlRules(p,firefox,previous){
   const pattern=condition.pattern;
   if(/^\*+$/.test(pattern)||/^[^/\s:]+:\/\/[^/\s?#]+\/\*+$/.test(pattern))return;
   const scheme=/^([^/:]+):\/\//.exec(pattern)?.[1];
-  if(!firefox&&scheme&&!Library.wildcard(scheme,'https'))return;
+  if(!firefox&&scheme&&!Library.wildcard(scheme.toLowerCase(),'https'))return;
   throw error('URL_PATH_RULE_UNSUPPORTED','Rule '+(index+1)+' in '+p.name+' depends on a URL path hidden from '+(firefox?'Firefox':'Chrome HTTPS')+' proxy rules. Use an origin-wide pattern ending in /*','情景“'+p.name+'”的第 '+(index+1)+' 条规则依赖网址路径，'+(firefox?'Firefox':'Chrome 的 HTTPS')+' 代理规则无法读取该路径；请使用以 /* 结尾的整站规则',{browser:firefox?'Firefox':'Chrome',name:p.name,index:index+1});
  });
 }
@@ -194,7 +200,8 @@ function pacFor(name,profiles,snapshot){
   table[key]={type:p.profileType,bypass:(p.bypassList||[]).flatMap(v=>Library.storedRulePatterns({conditionType:'BypassCondition',pattern:typeof v==='string'?v:v.pattern})),rules:(p.rules||[]).map(r=>({patterns:Library.storedRulePatterns(r.condition),urlMode:r.condition.conditionType==='UrlWildcardCondition',...(Object.hasOwn(r,'route')?{proxy:ruleEndpoint(p,r.route)}:{profileName:r.profileName})})),...(p.profileType==='FixedProfile'?{proxy:proxy(p)}:{}),otherwise:p.defaultProfileName};}
  const system=needsSystem(name,profiles)?systemSnapshot(snapshot):null;
  return 'function FindProxyForURL(url,host){var table='+asciiJson(table)+',target='+asciiJson(name)+',system='+asciiJson(system)+';'+(system?systemProxyForURL.toString():'')+Library.addressMatches.toString()+
-  'function match(p,urlMode){return urlMode?shExpMatch(url,p):addressMatches(p,url,host);}' +
+  (Object.values(table).some(p=>p.rules.some(r=>r.urlMode))?Library.urlMatches.toString():'')+
+  'function match(p,urlMode){return urlMode?urlMatches(p,url):addressMatches(p,url,host);}' +
   'function pick(n,depth){if(depth>64)return "PROXY 127.0.0.1:0";var p=table[n];if(!p)return "PROXY 127.0.0.1:0";for(var i=0;i<p.bypass.length;i++)if(match(p.bypass[i],false))return "DIRECT";for(var j=0;j<p.rules.length;j++){var r=p.rules[j];for(var k=0;k<r.patterns.length;k++)if(match(r.patterns[k],r.urlMode))return r.proxy||pick(r.profileName,depth+1);}if(p.type==="DirectProfile")return "DIRECT";if(p.type==="SystemProfile")return systemProxyForURL(url,host,system);if(p.type==="FixedProfile")return p.proxy;if(p.type==="SwitchProfile")return pick(p.otherwise,depth+1);return "PROXY 127.0.0.1:0";}return pick(target,0);}';
 }
 function createController(api, firefox=false){
@@ -203,7 +210,11 @@ function createController(api, firefox=false){
  const library=Library.create({api,
   nativeRequest:async(command,settings)=>{
    let session;
-   try{session=NativeClient.create({api,commands:Library.COMMANDS,timeoutMs:90000});return await session.request(command,settings);}catch(e){throw externalError(e,'COMPANION_OPERATION_FAILED',{command});}finally{session?.close();}
+   try{session=NativeClient.create({api,commands:Library.COMMANDS,timeoutMs:90000});
+      const result=await session.request(command,settings);
+      if(command==='subscriptionContext'&&result?.savedNodeRefs)await syncSavedNodes(true);
+      return result;
+    }catch(e){throw externalError(e,'COMPANION_OPERATION_FAILED',{command});}finally{session?.close();}
   },
   resolveTransport:url=>enqueue(async()=>{
    const before=await connectionState();
@@ -218,12 +229,91 @@ function createController(api, firefox=false){
   })
  });
  const call=(object,method,...args)=>new Promise((resolve,reject)=>{
-  const failed=e=>reject(externalError(e,method==='sendNativeMessage'?'COMPANION_UNAVAILABLE':'BROWSER_API_FAILED',method==='sendNativeMessage'?{method,host:HOST,command:args[1]?.command}:{method}));
+  const failed=e=>reject(method==='sendNativeMessage'?
+   externalError(NativeClient.connectionFailure(e),'COMPANION_UNAVAILABLE',{method,host:HOST,command:args[1]?.command}):
+   externalError(e,'BROWSER_API_FAILED',{method}));
   try{object[method](...args,value=>{const e=api.runtime.lastError;e?failed(e):resolve(value);});}catch(e){failed(e);}
  });
- async function load(){if(!ready)ready=call(api.storage.local,'get',KEY).then(v=>{model=v[KEY]||{version:1,profiles:{},currentProfileName:'system',zeroRouteError:'',zeroRouteErrorInfo:null};}).catch(e=>{ready=null;throw e;});await ready;}
- async function persist(next){await call(api.storage.local,'set',{[KEY]:next});model=next;}
- async function native(command,settings){const request={command};if(settings!==undefined)request.settings=settings;if(new TextEncoder().encode(JSON.stringify(request)).length>900*1024)throw error("COMPANION_MESSAGE_LIMIT",'Settings exceed the Companion message limit','设置超过本地组件传输上限');let c;try{c=await call(api.runtime,'sendNativeMessage',HOST,request);}catch(e){throw error("COMPANION_UNAVAILABLE",'Install or repair the V2Route Companion: '+e.message,'请安装或修复 V2Route 本地组件',{...e.params,command},e.details||e.message);}if(!c?.catalog?.settings||!c?.status)throw nativeError(c,'INVALID_COMPANION_RESPONSE','Invalid companion response / 本地组件返回无效',{command});if(c.ok===false)throw nativeError(c,'COMPANION_OPERATION_FAILED','Companion operation failed / 本地组件操作失败',{command});latest=c;return c;}
+ async function load(){if(!ready)ready=call(api.storage.local,'get',KEY).then(v=>{model=v[KEY]||{version:1,profiles:{},currentProfileName:'system',zeroRouteError:'',zeroRouteErrorInfo:null};durable=model;}).catch(e=>{ready=null;throw e;});await ready;}
+ // A saved path can have no port, and a different path can still be active.
+ // Keep references independent of listeners and never transmit profile names.
+ function referencedNodes(saved){
+  const ids=new Set();
+  const add=value=>{if(typeof value==='string'&&/^node:[A-Za-z0-9_-]{1,128}$/.test(value))ids.add(value.slice(5));};
+  const path=(route,predecessor,chain)=>{add(route);add(predecessor);if(Array.isArray(chain))chain.forEach(add);};
+  for(const profiles of [saved?.profiles,saved?.appliedRoute?.profiles]){
+   for(const p of Object.values(profiles||{})){
+    path(p?._zeroRouteChoice,p?._zeroRoutePredecessor,p?._zeroRouteChain);
+    for(const rule of p?.rules||[])add(rule.route);
+    for(const b of Object.values(p?._zeroRouteRuleBindings||{}))path(b.route,b.predecessor,b.chain);
+   }
+  }
+  return ids;
+ }
+ let durable,owner,registered,renewOwner=false,referenceQueue=Promise.resolve();
+ async function syncSavedNodes(required=false){
+  const work=referenceQueue.then(async()=>{
+   await load();
+   const ids=[...referencedNodes(durable)].filter(id=>id.startsWith('local-')).sort(),signature=ids.join(',');
+   if(!required&&!renewOwner&&registered===signature)return;
+   if(!required&&latest&&!latest.capabilities?.savedNodeRefs)return;
+   const key='v2routeNodeRefOwner';
+   if(owner===undefined)owner=(await call(api.storage.local,'get',key))[key]||null;
+   if(!owner&&!ids.length){registered='';renewOwner=false;return;}
+   // A startup (not a worker wakeup) gives copies made while closed
+   // separate IDs. Persist the handoff before sending so even a lost reply
+   // or a worker restart retries exactly the same pair.
+   // Settle a previous interrupted handoff before assigning the ID for
+   // this startup. A worker restart only needs to finish the first step.
+   do{
+    if(!owner||(renewOwner&&typeof owner==='string')){
+     const id=crypto.randomUUID().replaceAll('-',''),next=owner?{owner:id,previous:owner}:id;
+     await call(api.storage.local,'set',{[key]:next});owner=next;
+     renewOwner=false;
+    }
+    const settings=typeof owner==='string'?{owner,ids}:{owner:owner.owner,previous:owner.previous,ids};
+    const reply=await call(api.runtime,'sendNativeMessage',HOST,{command:'profileNodeRefs',settings});
+    if(!reply?.ok||!Number.isInteger(reply.result?.count))throw nativeError(reply,'COMPANION_OPERATION_FAILED','Unable to protect saved routes');
+    registered=reply.result.count===ids.length?signature:undefined;
+    if(settings.previous||!ids.length){
+     const keyValue=ids.length?settings.owner:null;
+     await call(api.storage.local,'set',{[key]:keyValue});owner=keyValue;
+    }
+   }while(renewOwner&&owner);
+  });
+  // Saving works offline. Retry after reconnection, and never start a
+  // destructive subscription refresh if a supporting host cannot sync.
+  referenceQueue=work.catch(()=>{registered=undefined;});
+  return required?work:referenceQueue;
+ }
+ async function persist(next){
+  await call(api.storage.local,'set',{[KEY]:next});model=durable=next;
+  await syncSavedNodes();
+  // Some Firefox private views miss local storage notifications. Broadcast a
+  // data-free invalidation to our own extension pages after a successful write.
+  if(firefox&&api.runtime.sendMessage){
+   try{api.runtime.sendMessage({v2routeModelChanged:true},()=>{void api.runtime.lastError;});}catch(_){}
+  }
+ }
+ async function native(command,settings){
+  const request={command};if(settings!==undefined)request.settings=settings;
+  if(new TextEncoder().encode(JSON.stringify(request)).length>900*1024)throw error("COMPANION_MESSAGE_LIMIT",'Settings exceed the Companion message limit','设置超过本地组件传输上限');
+  let c,session;
+  try{
+   if(api.runtime.connectNative){
+    // A full catalog can span more than one browser message. A single
+    // per-operation port also handles the original one-frame protocol.
+    session=NativeClient.create({api,commands:[command],timeoutMs:90000,raw:true});
+    c=await session.request(command,settings);
+   }else c=await call(api.runtime,'sendNativeMessage',HOST,request);
+  }catch(e){throw error("COMPANION_UNAVAILABLE",'Install or repair the V2Route Companion: '+e.message,'请安装或修复 V2Route 本地组件',{...e.params,command},e.details||e.message);}
+  finally{session?.close();}
+  if(!c?.catalog?.settings||!c?.status)throw nativeError(c,'INVALID_COMPANION_RESPONSE','Invalid companion response / 本地组件返回无效',{command});
+  if(c.ok===false)throw nativeError(c,'COMPANION_OPERATION_FAILED','Companion operation failed / 本地组件操作失败',{command});
+  latest=c;
+  if(c.capabilities?.savedNodeRefs)await syncSavedNodes();
+  return c;
+ }
  async function bundleNative(command,settings){
   const request={command,settings};
   if(new TextEncoder().encode(JSON.stringify(request)).length>900*1024)throw error("BACKUP_MESSAGE_LIMIT",'Node backup exceeds the Companion message limit','节点备份超过本地组件传输上限');
@@ -235,7 +325,7 @@ function createController(api, firefox=false){
   if(!Array.isArray(nodes)||nodes.length>1500)throw error("INVALID_BACKUP_NODES",'Invalid backup nodes','备份节点无效');
   const ids=new Set();
   for(const n of nodes){
-   if(!n||typeof n!=='object'||Array.isArray(n)||Object.keys(n).some(k=>!['id','name','outbound','country'].includes(k))||typeof n.id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(n.id)||Object.hasOwn(Object.prototype,n.id)||ids.has(n.id)||typeof n.name!=='string'||!n.name.trim()||n.name.length>256||!n.outbound||typeof n.outbound!=='object'||Array.isArray(n.outbound)||(n.country!==undefined&&!/^[a-z]{2}$/.test(n.country)))throw error("INVALID_BACKUP_NODE",'Invalid or duplicate backup node','备份节点无效或重复');
+   if(!n||typeof n!=='object'||Array.isArray(n)||Object.keys(n).some(k=>!['id','name','outbound','country'].includes(k))||typeof n.id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(n.id)||Object.hasOwn(Object.prototype,n.id)||ids.has(n.id)||typeof n.name!=='string'||!n.name.trim()||[...n.name].length>256||!n.outbound||typeof n.outbound!=='object'||Array.isArray(n.outbound)||(n.country!==undefined&&!/^[a-z]{2}$/.test(n.country)))throw error("INVALID_BACKUP_NODE",'Invalid or duplicate backup node','备份节点无效或重复');
    ids.add(n.id);
   }
   return ids;
@@ -251,16 +341,16 @@ function createController(api, firefox=false){
  }
  async function exportProfiles(){
   if(Object.keys(model.profiles).length>500)throw error("BACKUP_PROFILES_LIMIT",'Backup supports at most 500 profiles','备份最多支持 500 个情景',{limit:500});
-  const bindings=[],targets=new Map();let nodeRules=false;const profiles=Object.values(model.profiles).map(p=>{
+  const bindings=[],targets=new Map(),owners=[];let nodeRules=false;const profiles=Object.values(model.profiles).map(p=>{
    const q=clone(p);
    if(q._zeroRouteSlot){
     if(q._v2routeManual){const m=q._v2routeManual;q.fallbackProxy={scheme:m.scheme,host:m.host,port:m.port};q.manualAuth={username:m.username,password:m.password};}
-    else{bindings.push({key:q.name,route:q._zeroRouteChoice,predecessor:q._zeroRoutePredecessor||'inherit',...chainRecord(q._zeroRouteChain)});targets.set(q.name,[q]);delete q.fallbackProxy;}
+    else{owners.push(q.name);bindings.push({key:q.name,route:q._zeroRouteChoice,predecessor:q._zeroRoutePredecessor||'inherit',...chainRecord(q._zeroRouteChain)});targets.set(q.name,[q]);delete q.fallbackProxy;}
     for(const key of ['_zeroRouteSlot','_zeroRouteChoice','_zeroRouteIcon','_zeroRouteCountry','_zeroRoutePredecessor','_zeroRouteChain','_v2routeManual'])delete q[key];
    }
    for(const route of ruleRoutes(p)){
      const b=ruleBinding(p,route,true),key='_rule-'+bindings.length;nodeRules=true;
-    bindings.push({key,route,predecessor:b.predecessor,...chainRecord(b.chain)});targets.set(key,q.rules.filter(r=>r.route===route));
+    owners.push(q.name);bindings.push({key,route,predecessor:b.predecessor,...chainRecord(b.chain)});targets.set(key,q.rules.filter(r=>r.route===route));
    }
    // Portable formats 2/3 snapshot only the effective path, not local drafts.
    delete q._v2routeNodeModes;delete q._zeroRouteRuleBindings;
@@ -269,7 +359,17 @@ function createController(api, firefox=false){
   let nodes=[];
   if(bindings.length){
    if(bindings.length>500)throw error("BACKUP_NODE_PATHS_LIMIT",'Backup supports at most 500 node paths','备份最多支持 500 条节点链路',{limit:500});
-   const bundle=await bundleNative('profileBundleExport',{bindings});
+   // Follow is a live local selection. Portable backups must never freeze it
+   // silently or drop profiles. Identify the affected profiles before any I/O.
+   const dynamic=[...new Set(owners.filter((_,i)=>bindings[i].route==='follow'))];
+   if(dynamic.length)throw error("BACKUP_FOLLOW_UNSUPPORTED",'Choose and save a specific node before exporting','请先选择具体节点并保存，再导出',{profiles:dynamic.slice(0,3).join(' · ')+(dynamic.length>3?' …':'')});
+   let bundle;
+   try{bundle=await bundleNative('profileBundleExport',{bindings});}
+   catch(e){
+    const index=e.params?.binding;
+    if(e.code==='BACKUP_PATH_UNAVAILABLE'&&Number.isInteger(index)&&owners[index])e.params={name:owners[index]};
+    throw e;
+   }
    if(!Array.isArray(bundle.bindings)||bundle.bindings.length!==bindings.length)throw error("BACKUP_NODES_INCOMPLETE",'Incomplete node backup','节点备份不完整');
    const pending=new Set(bindings.map(b=>b.key));
    for(const b of bundle.bindings){
@@ -462,13 +562,14 @@ function createController(api, firefox=false){
   }
   const next=clone(model);delete next.retiredSlots;await persist(next);
  }
-  async function commitProfiles(profiles,currentName=model.currentProfileName){
-   validateGraph(profiles);const before=clone(model),next=clone(model);
+ async function commitProfiles(profiles,currentName=model.currentProfileName){
+  validateGraph(profiles);const next=clone(model);
   next.profiles=profiles;next.currentProfileName=currentName;
-  try{
-   await persist(next);
-   if(currentName!==before.currentProfileName||!next.appliedRoute&&own(profiles,currentName))await apply(currentName);
-  }catch(e){await persist(before);throw e;}
+  // apply already persists its candidate after setting the browser proxy and
+  // restores the previous model on failure. Do not expose an intermediate save.
+  if(currentName!==model.currentProfileName||!next.appliedRoute&&own(profiles,currentName))
+   await apply(currentName,false,next);
+  else await persist(next);
  }
  function savedProfiles(p,from=p.name){
   const profiles=clone(model.profiles);if(from!==p.name)delete profiles[from];profiles[p.name]=p;
@@ -565,7 +666,13 @@ function createController(api, firefox=false){
   if(new TextEncoder().encode(JSON.stringify(value)).length>900*1024)throw error("INVALID_ROUTE_SETTINGS",'Route mode settings exceed the Companion message limit','线路模式设置超过本地组件传输上限');
   const route=value=>typeof value==='string'&&(value===''||value==='follow'||/^node:[A-Za-z0-9_-]{1,128}$/.test(value));
   const predecessor=value=>typeof value==='string'&&(['','inherit','none'].includes(value)||/^node:[A-Za-z0-9_-]{1,128}$/.test(value));
-  if(!modeObject(value,['version','active','base','predecessor','chain'])||value.version!==1||!['base','predecessor','chain'].includes(value.active)||
+  const keys=['version','active','base','predecessor','chain'];
+  if(value&&Object.hasOwn(value,'explicitExits')){
+   const a=value.explicitExits;
+   if(!Array.isArray(a)||a.length>2||a.some(k=>!['predecessor','chain'].includes(k))||new Set(a).size!==a.length)throw error("INVALID_ROUTE_SETTINGS",'Invalid exit selection','出口节点选择无效');
+   keys.push('explicitExits');
+  }
+  if(!modeObject(value,keys)||value.version!==1||!['base','predecessor','chain'].includes(value.active)||
    !modeObject(value.base,['route'])||!route(value.base.route)||!modeObject(value.predecessor,['route','predecessor'])||!route(value.predecessor.route)||!predecessor(value.predecessor.predecessor)||
    !modeObject(value.chain,['route','chain'])||!route(value.chain.route)||!Array.isArray(value.chain.chain)||value.chain.chain.some(item=>typeof item!=='string'||(item!==''&&!/^node:[A-Za-z0-9_-]{1,128}$/.test(item))))throw error("INVALID_ROUTE_SETTINGS",'Invalid route mode settings','线路模式设置无效');
   return clone(value);
@@ -593,15 +700,22 @@ function createController(api, firefox=false){
  function managed(p,c,slot,route){const port=c.catalog.settings.ports[slot];if(!validPort(port))throw error("ROUTE_PORT_UNAVAILABLE",'No port was allocated','未分配有效端口');const country=route==='follow'?'':routeCountry(c,route);const result={...p,revision:revision(),_zeroRouteSlot:slot,_zeroRouteChoice:route,_zeroRouteCountry:country,_zeroRoutePredecessor:c.catalog.settings.buttons[slot]?.predecessor||'inherit',_zeroRouteIcon:route==='follow'?'v2route-ui/icons/follow.svg':country?'v2route-assets/flags/'+country+'.svg':'v2route-ui/icons/route.svg',fallbackProxy:{scheme:'socks5',host:'127.0.0.1',port},proxyDNS:true,bypassList:p.bypassList||[]};const chain=c.catalog.settings.buttons[slot]?.chain;if(chain===undefined)delete result._zeroRouteChain;else result._zeroRouteChain=clone(chain);if(!p._v2routeManual)result._v2routeNodeModes=nodeModes(p,{route,predecessor:result._zeroRoutePredecessor,...chainRecord(chain)});return result;}
   async function repairBindings(c,reapply=true,name=model.currentProfileName,restorePinned=false,transaction=null){
   const profiles=restorePinned?model.appliedRoute.profiles:model.profiles;
-  if(c.catalog.error||!Array.isArray(c.catalog.routes))return c;
+  const partial=c.catalog.errorCode==='NATIVE_CATALOG_UNREADABLE';
+  if((c.catalog.error&&!partial)||!Array.isArray(c.catalog.routes))return c;
   const available=new Map(c.catalog.routes.map(route=>[route.value,route]));
+  // A partial v2rayN catalog still contains the independent library. Only
+  // restore paths entirely accounted for by those records, including rules.
+  const local=id=>available.get(id)?.source==='local';
+  const canRestore=(route,predecessor,chain)=>!partial||local(route)&&
+    (!predecessor||predecessor==='inherit'||predecessor==='none'||local(predecessor))&&
+    (!chain||chain.every(local));
   const wanted=new Set();function include(name){if(wanted.has(name))return;wanted.add(name);const p=profile(name,profiles);if(p)for(const ref of references(p))include(ref);}include(name);
   const settings=clone(c.catalog.settings),plans=[];
   for(const p of Object.values(profiles)){
    if(!wanted.has(p.name))continue;
    for(const route of ruleRoutes(p)){
      const b=ruleBinding(p,route,true),previous=settings.buttons[b.slot];
-     if(b.port===null)continue;
+     if(b.port===null||!canRestore(route,b.predecessor,b.chain))continue;
     // A node rule never adopts another slot's route or falls back to Follow.
     if(!available.has(route)||available.get(route).supported===false||(previous&&!samePath(previous,b))||(b.chain!==undefined&&!c.capabilities?.explicitChains))continue;
     const configure=!previous||!validPort(settings.ports[b.slot]);
@@ -621,7 +735,7 @@ function createController(api, firefox=false){
     route='follow';
    }
    const savedPredecessor=previous?.predecessor||p._zeroRoutePredecessor||'inherit',predecessor=route==='follow'&&!['inherit','none'].includes(savedPredecessor)?'inherit':savedPredecessor,chain=storedChain(previous,p,c);
-   if(chain!==undefined&&!c.capabilities?.explicitChains)continue;
+   if(chain!==undefined&&!c.capabilities?.explicitChains||!canRestore(route,predecessor,chain))continue;
    const configure=!previous||previous.route!==route||!validPort(settings.ports[slot]);
    const metadata=p._zeroRouteChoice!==route||p._zeroRoutePredecessor!==predecessor||JSON.stringify(p._zeroRouteChain)!==JSON.stringify(chain)||p.fallbackProxy?.port!==settings.ports[slot];
    if(!configure&&!metadata)continue;
@@ -683,7 +797,7 @@ function createController(api, firefox=false){
    const from=input?.name,previous=own(model.profiles,from),target=renameTo??from;
    revisionCheck(previous,expected);
    if(Object.hasOwn(builtins,from)&&(!builtinInput(input)||target!==from))throw error('BUILTIN_PROFILE_LOCKED','Built-in profiles keep their name and type','内置情景的名称和类型不可更改');
-   if(!builtinInput(input)&&(!nameValid(from)||!nameValid(target)||target!==from&&own(model.profiles,target)))throw error('PROFILE_NAME_CONFLICT','Invalid or duplicate profile name','名称无效或已存在');
+   if(!builtinInput(input)&&(!nameValid(from,!!previous)||!nameValid(target)||target!==from&&own(model.profiles,target)))throw error('PROFILE_NAME_CONFLICT','Invalid or duplicate profile name','名称无效或已存在');
    const fixed=input.profileType==='FixedProfile';
    if(routing!=null&&(!fixed||typeof routing!=='object'||Array.isArray(routing)||Object.keys(routing).some(k=>!['route','predecessor','auth','chain','modes'].includes(k))||routing.auth!==undefined&&routing.route!=='manual'||routing.modes!==undefined&&routing.route==='manual'))throw error('INVALID_ROUTE_SETTINGS','Invalid route settings','线路设置无效');
    if(routing?.route==='manual'&&routing.chain!==undefined)throw error('MANUAL_CHAIN_UNSUPPORTED','Manual proxies do not accept a node chain','手工代理不能附带节点链');
@@ -757,7 +871,7 @@ function createController(api, firefox=false){
  async function savePolicyProfile(input,expected,routeOptions,renameTo){
    const from=input.name,existing=own(model.profiles,from);revisionCheck(existing,expected);
   const target=renameTo??from,builtin=builtinInput(input);
-  if(!builtin&&(!nameValid(from)||!nameValid(target)||target!==from&&own(model.profiles,target)))throw error('PROFILE_NAME_CONFLICT','Invalid or duplicate profile name','名称无效或已存在');
+  if(!builtin&&(!nameValid(from,!!existing)||!nameValid(target)||target!==from&&own(model.profiles,target)))throw error('PROFILE_NAME_CONFLICT','Invalid or duplicate profile name','名称无效或已存在');
   if(routeOptions===null)routeOptions=undefined;
   if(routeOptions!==undefined&&(!routeOptions||typeof routeOptions!=='object'||Array.isArray(routeOptions)||Object.keys(routeOptions).some(k=>!['route','predecessor','auth','chain','modes'].includes(k))||input.profileType!=='FixedProfile'||routeOptions.auth!==undefined&&routeOptions.route!=='manual'||routeOptions.modes!==undefined&&routeOptions.route==='manual'))throw error('INVALID_ROUTE_SETTINGS','Invalid route settings','线路设置无效');
   const auth=routeOptions?.route==='manual'?manualAuth(routeOptions.auth,input.fallbackProxy?.scheme):null;
@@ -800,7 +914,7 @@ function createController(api, firefox=false){
  }
  async function saveRuleProfile(input,expected,routeOptions,renameTo){
    const from=input?.name,existing=own(model.profiles,from);revisionCheck(existing,expected);
-  const target=renameTo??from;if(!nameValid(from)||!nameValid(target)||(target!==from&&own(model.profiles,target)))throw error("PROFILE_NAME_CONFLICT",'Invalid or duplicate profile name','名称无效或已存在');
+  const target=renameTo??from;if(!nameValid(from,!!existing)||!nameValid(target)||(target!==from&&own(model.profiles,target)))throw error("PROFILE_NAME_CONFLICT",'Invalid or duplicate profile name','名称无效或已存在');
   if(routeOptions!==undefined&&routeOptions!==null)throw error("INVALID_ROUTE_SETTINGS",'Invalid route settings','线路设置无效');
   const p=sanitize({...input,name:target},undefined,existing),routes=ruleRoutes(p),before=clone(model),currentName=model.currentProfileName===from?target:model.currentProfileName;
   savedProfiles(p,from);
@@ -828,7 +942,7 @@ function createController(api, firefox=false){
  }
  async function saveProfileBase(input,expected,routeOptions,renameTo,transaction){
    const from=input?.name,existing=own(model.profiles,from);revisionCheck(existing,expected);
-  const target=renameTo??from;if(!nameValid(from)||!nameValid(target)||(target!==from&&own(model.profiles,target)))throw error("PROFILE_NAME_CONFLICT",'Invalid or duplicate profile name','名称无效或已存在');
+  const target=renameTo??from;if(!nameValid(from,!!existing)||!nameValid(target)||(target!==from&&own(model.profiles,target)))throw error("PROFILE_NAME_CONFLICT",'Invalid or duplicate profile name','名称无效或已存在');
   input={...input,name:target};if(routeOptions===null)routeOptions=undefined;
   if(routeOptions!==undefined&&(!routeOptions||typeof routeOptions!=='object'||Array.isArray(routeOptions)||Object.keys(routeOptions).some(k=>!['route','predecessor','auth','chain','modes'].includes(k))||input?.profileType!=='FixedProfile'||(routeOptions.auth!==undefined&&routeOptions.route!=='manual')||(routeOptions.modes!==undefined&&routeOptions.route==='manual')))throw error("INVALID_ROUTE_SETTINGS",'Invalid route settings','线路设置无效');
   const currentName=model.currentProfileName===from?target:model.currentProfileName;
@@ -904,7 +1018,11 @@ function createController(api, firefox=false){
    return true;
   },
   v2routeImportLinks:async text=>enrich(await native('importLinks',{text})),
-  v2routeRemoveNode:async id=>enrich(await native('removeNode',{id})),
+  v2routeRemoveNode:async id=>{
+   if(typeof id==='string'&&referencedNodes(model).has(id.replace(/^node:/,'')))
+    throw error('NODE_IN_USE','Reassign the saved route before removing this node','请先为引用此节点的情景重新分配线路');
+   return enrich(await native('removeNode',{id}));
+  },
   v2routeHostSettings:async value=>enrich(await native('hostSettings',value)),
   v2routeRescan:async()=>enrich(await native('rescan')),
   v2routeChooseV2Folder:async()=>enrich(await native('chooseV2Folder')),
@@ -919,7 +1037,8 @@ function createController(api, firefox=false){
   v2routeNetworkTest:async settings=>{
    if(!settings||typeof settings!=='object'||Array.isArray(settings))throw error("INVALID_NETWORK_TEST",'Invalid network test','网络检测参数无效');
    let request={...settings};if(request.target==='current'){
-    const live=effectiveRoute(),p=profile(live.name,live.profiles),manual=p?._v2routeManual;
+    // Serialize only the route snapshot. A slow diagnostic must never hold up a switch.
+    const live=await enqueue(()=>effectiveRoute()),p=profile(live.name,live.profiles),manual=p?._v2routeManual;
     if(!p||p.profileType!=='FixedProfile')throw error("NETWORK_TARGET_REQUIRED",'Select a node or manual proxy profile, or enter a custom target','请先切换到节点或手动代理情景，或填写自定义目标');
     request={kind:request.kind,target:'current',...(request.count!==undefined?{count:request.count}:{})};
     if(manual||!p._zeroRouteSlot){const endpoint=manual||p.fallbackProxy;request.host=endpoint.host;request.port=endpoint.port;}
@@ -958,7 +1077,9 @@ function createController(api, firefox=false){
     if(managedPlans.length){
      let c=await native('getState');for(const m of managedPlans)requireChain(c,m.chain);
      if(value.format>=2&&value.nodes.length){
-      importedNodes=await bundleNative('profileBundleImport',{nodes:value.nodes});
+      const request={nodes:value.nodes};
+      if(c.capabilities?.distinctBundleNodes)request.distinct=true;
+      importedNodes=await bundleNative('profileBundleImport',request);
       const {mapping,created,rollbackToken}=importedNodes;
       if(!mapping||typeof mapping!=='object'||Array.isArray(mapping)||!Array.isArray(created)||created.some(id=>typeof id!=='string'||!/^local-[A-Za-z0-9_-]+$/.test(id))||typeof rollbackToken!=='string'||!/^[a-f0-9]{32}$/.test(rollbackToken))throw error("INVALID_NODE_IMPORT_RESPONSE",'Invalid node import response','节点导入返回无效');
       const remap=route=>{const mapped=own(mapping,route.slice(5));if(typeof mapped!=='string'||!/^node:local-[A-Za-z0-9_-]+$/.test(mapped))throw error("NODE_MAPPING_INCOMPLETE",'Node mapping is incomplete','节点映射不完整');return mapped;};
@@ -1014,17 +1135,18 @@ function createController(api, firefox=false){
    browserTransaction=null;
   }
  });queue=work.catch(()=>{});return work;}
- function run(message){if(library.methods.has(message?.method)||['v2routeChainProbe','v2routeClearToolCache','v2routeWaitToolCache','v2routeBrowseV2Folder'].includes(message?.method))return dispatch(message);return enqueue(()=>dispatch(message));}
+ function run(message){if(library.methods.has(message?.method)||['v2routeNetworkTest','v2routeChainProbe','v2routeClearToolCache','v2routeWaitToolCache','v2routeBrowseV2Folder'].includes(message?.method))return dispatch(message);return enqueue(()=>dispatch(message));}
  function attach(){api.runtime.onMessage.addListener((message,sender,respond)=>{if(sender.id!==api.runtime.id)return false;if(library.methods.has(message?.method)&&!String(sender.url||'').startsWith(api.runtime.getURL('v2route-ui/')))return false;run(message).then(result=>respond({result}),e=>respond({error:serializeError(e)}));return true;});
   library.attach();
   const delays=[750,2000,5000];
   let retry=null;
-  const restore=(attempt=0,failedModel=null)=>enqueue(()=>{
+  const restore=(attempt=0,failedModel=null)=>enqueue(async()=>{
    // A later user edit or successful startup supersedes an outstanding retry.
    if(failedModel&&failedModel!==model)return;
    if(retry!==null){clearTimeout(retry);retry=null;}
    browserTransaction.collectRetired=true;
    const live=effectiveRoute();
+   await syncSavedNodes();
    return live.name==='system'&&nativeBuiltin(profile('system',live.profiles))?undefined:apply(live.name,true);
   },async e=>{
    // Restoration, its selection decision and failure handling occupy one queue
@@ -1046,7 +1168,7 @@ function createController(api, firefox=false){
    }catch(_){}finally{if(nextBlob)URL.revokeObjectURL(nextBlob);}}
   });
   api.runtime.onInstalled?.addListener(details=>openFirstInstall(api,details));
-  api.runtime.onStartup?.addListener(()=>{void restore().catch(()=>{});});restore().catch(()=>{});
+  api.runtime.onStartup?.addListener(()=>{renewOwner=true;void restore().catch(()=>{});});restore().catch(()=>{});
  }
  return {run,attach,getModel:()=>clone(model)};
 }

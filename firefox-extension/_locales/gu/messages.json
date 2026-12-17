@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "જોડાયેલ · નિષ્ક્રિય"
   },
+  "routeNotReady": {
+    "message": "પ્રોક્સી રૂટ તૈયાર નથી"
+  },
   "bypass": {
     "message": "બાયપાસ યાદી"
   },
@@ -1035,7 +1038,7 @@
     "message": "સ્વિચ કરી રહ્યું છે..."
   },
   "updatedElsewhere": {
-    "message": "આ પ્રોફાઇલ બીજી વિન્ડોમાં બદલાઈ છે. સાચવતા પહેલા તેને ફરીથી ખોલો."
+    "message": "આ પ્રોફાઇલ બીજી વિન્ડોમાં બદલાઈ છે. રાખવા માંગતા ફેરફારો કૉપિ કરો, પછી ફરી લોડ કરવા માટે “રદ કરો” પસંદ કરો."
   },
   "choose": {
     "message": "પસંદ કરો"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "નોડ નિયમો માટે ફોર્મેટ 3નું પોર્ટેબલ બેકઅપ જરૂરી છે"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} v2rayN ને અનુસરે છે. નિકાસ કરતાં પહેલાં ચોક્કસ નોડ પસંદ કરો અને ફેરફારો સાચવો."
+  },
+  "nlOldSource": {
+    "message": "અગાઉના સબ્સ્ક્રિપ્શનમાંથી જાળવેલ"
+  },
+  "nodeCountOne": {
+    "message": "નોડ"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "બેકઅપમાં સ્વતંત્ર નોડ પાથ હોવો જરૂરી છે"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "બેકઅપમાં વધુમાં વધુ {limit} નોડ પાથ હોઈ શકે છે"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} નિકાસ કરી શકાતું નથી. નોડ અને સાંકળ તપાસો, ફેરફારો સાચવો અને ફરી પ્રયાસ કરો."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "બેકઅપમાં નોડ પાથ અધૂરો છે"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "સ્થાનિક સહાયક ઘટકની ક્રિયા નિષ્ફળ ગઈ. તકનીકી વિગતો જુઓ."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "બ્રાઉઝરે સ્થાનિક ઘટકની ઍક્સેસ નકારી છે."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route સહાયક ઘટક ઇન્સ્ટોલ કરો અથવા રિપેર કરો"

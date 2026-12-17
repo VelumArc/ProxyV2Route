@@ -1,8 +1,8 @@
 # IP and network tools / IP 与网络工具
 
-The popup uses the existing ipify result and a local country table from the Windows companion. Only the address family is requested. No IP is sent to the companion or DB-IP for this lookup. Browser session storage may cache the public table and, for up to 30 minutes of display, a country code, timestamp and profile revision. Flags are approximate. The check never delays saving or switching.
+The popup uses the existing ipify result and a local country table from the Windows companion. Only the address family is requested. No IP is sent to the companion or DB-IP for this lookup. Browser session storage may cache the public table and, for up to 30 minutes of display, a country code, timestamp and profile revision. Flags are approximate. If no measured country is available, the icon may reflect node metadata or a legacy profile name, or use the default symbol. The check never delays saving or switching.
 
-弹窗复用 ipify 检测结果，在浏览器内查表。向 Windows 组件只请求 IPv4 或 IPv6 地址表，查询时不会把 IP 发给组件或 DB-IP。浏览器会话内可以缓存公开地址表、国家或地区代码、时间与情景修订标识。国旗仅供参考，缓存结果最多沿用 30 分钟，保存和切换不等待查询。
+弹窗复用 ipify 检测结果，在浏览器内查表。向 Windows 组件只请求 IPv4 或 IPv6 地址表，查询时不会把 IP 发给组件或 DB-IP。浏览器会话内可以缓存公开地址表、国家或地区代码、时间与情景修订标识。缓存结果最多沿用 30 分钟，保存和切换无需等待查询。国旗仅供参考。没有可用的实测结果时，可能显示节点资料或旧情景名称中的地区，也可能显示默认图标。
 
 [IP Geolocation by DB-IP](https://db-ip.com/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The companion stores a compact conversion of the December 2026 Lite country data. The result describes the detected exit, not a device location. / 组件使用转换后的轻量国家库。该结果对应出口网络，不代表设备所在地。
 
@@ -15,7 +15,9 @@ The popup uses the existing ipify result and a local country table from the Wind
   Windows 配套组件从本机直接探测所选目标或节点端点。IPv6 请用 TCPing。
 - **Website tests / 网站检测**: GreatFire checks domains. The local catalog covers 52 public websites in AI, development, video/music, social, mainland and common-service categories. Check only selected visible entries; four requests run concurrently at most.
 - **Speed / 测速**: one compact Cloudflare dialog offers download + upload or either direction, HTTP latency, live per-second rates and final averages. Each phase has a 10/50/100 MiB limit. FAST.com remains a separate provider.
-- Ping0 report failures offer a gray same-IP source dialog. The dialog has reload and page-maximize controls; maximizing fills the current browser viewport without entering monitor fullscreen. Site verification remains manual; embedded session recovery does not certify that the provider accepted a verification.
+- **Ping0** may retry in a tab on the original site if the report cannot be read directly. If verification is required, open or switch to the Ping0 tab and complete it yourself.
+
+  若无法直接读取报告，扩展可能在 Ping0 原站标签页重试。若网站要求验证，请切换到该标签页自行完成。
 
 Firefox Ping0 reports also require the optional `locationInfo` data permission for IP-based location, not device geolocation access. / Firefox 的 Ping0 报告还需允许可选的 `locationInfo` 数据许可，用于 IP 归属地，不是设备定位权限。
 

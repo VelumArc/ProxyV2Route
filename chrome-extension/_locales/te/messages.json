@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "కనెక్ట్ చేయబడింది · నిష్క్రియంగా ఉంది"
   },
+  "routeNotReady": {
+    "message": "ప్రాక్సీ మార్గం సిద్ధంగా లేదు"
+  },
   "bypass": {
     "message": "బైపాస్ జాబితా"
   },
@@ -1035,7 +1038,7 @@
     "message": "మారుతోంది…"
   },
   "updatedElsewhere": {
-    "message": "ఈ ప్రొఫైల్ మరొక విండోలో మార్చబడింది. సేవ్ చేయడానికి ముందు దాన్ని మళ్లీ తెరవండి."
+    "message": "ఈ ప్రొఫైల్ మరొక విండోలో మారింది. ఉంచుకోవాలనుకునే మార్పులను కాపీ చేసి, మళ్లీ లోడ్ చేయడానికి “రద్దు చేయండి” ఎంచుకోండి."
   },
   "choose": {
     "message": "ఎంచుకోండి"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "నోడ్ నియమాలకు ఫార్మాట్ 3లో పోర్టబుల్ బ్యాకప్ అవసరం"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} v2rayNని అనుసరిస్తోంది. ఎగుమతి చేసే ముందు నిర్దిష్ట నోడ్‌ను ఎంచుకుని మార్పులను సేవ్ చేయండి."
+  },
+  "nlOldSource": {
+    "message": "మునుపటి సభ్యత్వం నుండి ఉంచబడింది"
+  },
+  "nodeCountOne": {
+    "message": "నోడ్"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "బ్యాకప్‌లో స్వతంత్ర నోడ్ మార్గం ఉండాలి"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "బ్యాకప్‌లో గరిష్ఠంగా {limit} నోడ్ మార్గాలు ఉండవచ్చు"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} ఎగుమతి చేయడం సాధ్యపడలేదు. నోడ్‌లు, గొలుసును తనిఖీ చేసి, సేవ్ చేసి మళ్లీ ప్రయత్నించండి."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "బ్యాకప్‌లో నోడ్ మార్గం అసంపూర్తిగా ఉంది"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "స్థానిక సహచర భాగం చర్య విఫలమైంది. సాంకేతిక వివరాలు చూడండి."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "స్థానిక భాగానికి బ్రౌజర్ యాక్సెస్ నిరాకరించింది."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route సహచర భాగాన్ని ఇన్‌స్టాల్ చేయండి లేదా మరమ్మతు చేయండి"

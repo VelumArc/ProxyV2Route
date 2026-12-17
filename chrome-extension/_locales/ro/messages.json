@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Conectat · Inactiv"
   },
+  "routeNotReady": {
+    "message": "Ruta proxy nu este pregătită"
+  },
   "bypass": {
     "message": "Lista de ocolire"
   },
@@ -1035,7 +1038,7 @@
     "message": "Se comută..."
   },
   "updatedElsewhere": {
-    "message": "Acest profil s-a schimbat într-o altă fereastră. Redeschideți-l înainte de a salva."
+    "message": "Profilul a fost modificat în altă fereastră. Copiați ce doriți să păstrați și selectați „Anulează” pentru a reîncărca."
   },
   "choose": {
     "message": "Alegeți"
@@ -1359,7 +1362,7 @@
     "message": "Intrare în lanț"
   },
   "chainTransit": {
-    "message": "Bridge Node"
+    "message": "Nod intermediar"
   },
   "chainUntested": {
     "message": "Nu a fost testat"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Regulile pentru noduri necesită o copie de siguranță portabilă în format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} urmează selecția din v2rayN. Alegeți un nod anume și salvați modificările înainte de export."
+  },
+  "nlOldSource": {
+    "message": "Păstrat dintr-un abonament anterior"
+  },
+  "nodeCountOne": {
+    "message": "nod"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Copia de siguranță trebuie să conțină o cale de noduri independentă"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Copia de siguranță acceptă cel mult {limit} căi de noduri"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Nu se poate exporta „{name}”. Verificați nodurile și lanțul, salvați și încercați din nou."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Cale incompletă în copia de siguranță a nodurilor"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Operația componentei locale a eșuat. Consultați detaliile tehnice."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Browserul a refuzat accesul la componenta locală."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Instalați sau reparați V2Route Companion"

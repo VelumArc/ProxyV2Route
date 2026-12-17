@@ -5,7 +5,7 @@
   else root.V2RHealth=api;
 })(globalThis,function(){
   'use strict';
-  function create({inspect,probe,onChange,onVerified,clock=()=>Date.now(),timer=setTimeout,clear=clearTimeout}){
+  function create({inspect,probe,onChange,onVerified,onReady,clock=()=>Date.now(),timer=setTimeout,clear=clearTimeout}){
     let generation=0,controller=null,closed=false,pending=false;
     let value={status:'unknown',code:'UNVERIFIED',checkedAt:null};
     const emit=next=>{value=next;if(!closed)onChange({...value});};
@@ -30,6 +30,9 @@
       try{
         const before=await boundedInspect(abort.signal);if(!live())return;
         if(before.status!=='ready'){emit({...before,checkedAt:clock()});return;}
+        // Browser control and network reachability are independent. A live
+        // inspection can restore control even when the exit probe later fails.
+        onReady?.();
         const observation=await probe(abort.signal);if(!live())return;
         const after=await boundedInspect(abort.signal);if(!live())return;
         if(after.status!=='ready'){emit({...after,checkedAt:clock()});return;}

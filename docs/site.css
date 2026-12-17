@@ -79,7 +79,8 @@ h1 { margin:.8rem 0 1.1rem; font-size:clamp(2.15rem,4.1vw,3.9rem); letter-spacin
 .button:hover { background:var(--hover); text-decoration:none; }
 .button.secondary { color:var(--ink); background:var(--card); border-color:var(--edge); box-shadow:none; }
 .button.secondary:hover { border-color:var(--accent); }
-.platforms { margin-top:.85rem; }
+.hero-copy .fine { margin-top:.85rem; text-wrap:pretty; }
+.platforms { margin-top:.55rem; }
 .platforms>span,.fine>span { margin-inline:.28rem; }
 .platforms a { font-weight:600; }
 .workspace-preview { min-width:0; position:relative; isolation:isolate; margin:0; padding:.56rem; border-radius:1.15rem; background:var(--card); border:1px solid var(--edge); box-shadow:0 1.65rem 3.6rem -1.4rem var(--shadow),0 .6rem 1.6rem -1rem var(--shadow); }

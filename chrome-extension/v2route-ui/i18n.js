@@ -61,7 +61,7 @@
     refresh:'Refresh', create:'Create profile', name:'Profile name', type:'Profile type', save:'Save', saved:'Saved', saving:'Saving…', cancel:'Cancel', close:'Close',
     deleteProfileAction:"Delete profile", systemV2rayNote:"Bypass → first matching rule → system proxy. Leave both lists empty to follow v2rayN when Windows uses it.", apply:"Apply profile", profileApplied:'Applied',profileDraftPending:'Pending', applied:'Profile switched', active:'Active', delete:'Delete', remove:'Remove', rename:'Rename',
     route:'Proxy route', selectRoute:'Select a route', routeMissing:'Route unavailable — select another', chain:'Connection chain',
-    connection:'Local connection', proxy:'Proxy server', address:'Address', port:'Port', scheme:'Protocol', proxyDns:'SOCKS5 DNS resolves through the proxy.', connectedIdle:'Connected · Idle',
+    connection:'Local connection', proxy:'Proxy server', address:'Address', port:'Port', scheme:'Protocol', proxyDns:'SOCKS5 DNS resolves through the proxy.', connectedIdle:'Connected · Idle', routeNotReady:'Proxy route not ready',
     bypass:'Bypass list', bypassHelp:"One domain, wildcard domain, IP address or IP:port per line.", advanced:'Advanced options',
     searchRoutes:'Search groups or nodes', selectGroup:'Select a group', empty:'No matching items', unavailable:'Unavailable',
     groupHint:'Hold a group for 250 ms, then drag. Alt + ↑ / ↓ also reorders. Changes save automatically.',
@@ -86,7 +86,7 @@
      noSelection:'Select a profile or create one.',
     details:'Details', noNodes:'No nodes yet', noNodesHelp:'Connect v2rayN or import proxy links, JSON or a subscription to get started.',
     openSettings:'Open settings',proxySettings:'Proxy settings', switching:'Switching…',
-    updatedElsewhere:'This profile changed in another window. Reopen it before saving.',
+    updatedElsewhere:'This profile changed in another window. Copy any edits you want to keep, then select Cancel to reload.',
      choose:'Choose', popupIntro:"Connection:",
      invalidPort:'Enter a port from 1 to 65535.',
      externalControl:'Another extension or policy is controlling the browser proxy.',
@@ -152,7 +152,7 @@
     profileIntro:"浏览器独立选线，无需切换 v2rayN 主线路。", nodesIntro:'查看本地 v2rayN 线路和独立导入的节点。', settingsIntro:'管理本地连接、语言和外观。',
     refresh:'刷新', create:'创建情景', name:'情景名称', type:'情景类型', save:'保存', saved:'已保存', saving:'正在保存…', cancel:'取消', close:'关闭',
     deleteProfileAction:"删除情景", systemV2rayNote:"不代理的地址 → 首条匹配策略 → 系统代理。Windows 使用 v2rayN 时，两栏留空即可跟随它。", apply:"应用情景", profileApplied:'已应用',profileDraftPending:'待完成', applied:'已切换情景', active:'使用中', delete:'删除', remove:'移除', rename:'重命名', route:'代理线路', selectRoute:'选择线路', routeMissing:'线路不可用，请重新选择', chain:'连接顺序',
-     connection:'本地连接', proxy:'代理服务器', address:'地址', port:'端口', scheme:'协议', proxyDns:'SOCKS5 DNS 由代理解析。', connectedIdle:'已连接 · 待命', bypass:'不代理的地址', bypassHelp:"每行一个域名、泛域名、IP 或 IP:端口。", advanced:'高级选项',
+     connection:'本地连接', proxy:'代理服务器', address:'地址', port:'端口', scheme:'协议', proxyDns:'SOCKS5 DNS 由代理解析。', connectedIdle:'已连接 · 待命', routeNotReady:'代理线路未就绪', bypass:'不代理的地址', bypassHelp:"每行一个域名、泛域名、IP 或 IP:端口。", advanced:'高级选项',
     searchRoutes:'搜索分组或节点', selectGroup:'选择分组', empty:'没有匹配的内容', unavailable:'不可用',
     groupHint:'长按分组 250 毫秒后拖动，松开自动保存。也可用 Alt + ↑ / ↓ 排序。', searchSort:'请清空搜索后再排序。', dragHint:'上下拖动，松开保存；Esc 取消。', orderSaved:'分组顺序已保存', orderCancelled:'已取消排序',
     loading:'正在加载…', reading:'正在读取本地节点…', nativeMissing:'本地组件未连接', retry:'重试', nativeHelp:"节点线路需 Windows 本地组件；直连、系统代理和手动代理可直接使用。",
@@ -165,7 +165,7 @@
     about:'关于 Proxy V2Route', aboutText:"浏览器独立选线，无需切换 v2rayN 主线路。节点线路需 Windows 本地组件及自备节点。", licenses:'开源声明', version:'版本', fieldRequired:'请输入情景名称。', profileExists:'该情景名称已存在。',
     ruleHelp:'同一行可用逗号分隔多个域名；按顺序使用首个匹配的规则。请保留可用的默认线路。', rules:'切换规则', pattern:'主机匹配规则', target:'规则目标', addRule:'添加规则', defaultRoute:'默认情景',
     pacHelp:'粘贴可信且包含 FindProxyForURL 的 PAC 源码。该脚本决定网站请求的代理路由。', pacUrl:'PAC 网址', pacScript:'PAC 脚本',  noSelection:'选择已有情景，或创建一个新情景。',
-    details:'详情', noNodes:'还没有节点', noNodesHelp:'连接 v2rayN，或导入代理链接、JSON 或订阅即可开始。', openSettings:'打开设置',proxySettings:'代理设置', switching:'正在切换…',  updatedElsewhere:'此情景已在其他窗口修改，请重新打开后再保存。',
+    details:'详情', noNodes:'还没有节点', noNodesHelp:'连接 v2rayN，或导入代理链接、JSON 或订阅即可开始。', openSettings:'打开设置',proxySettings:'代理设置', switching:'正在切换…',  updatedElsewhere:'其他窗口已修改此情景。请先复制要保留的内容，再点“取消”载入最新设置。',
      choose:'选择', popupIntro:"当前连接：",   invalidPort:'请输入 1 到 65535 的端口。',  externalControl:'当前浏览器代理受其他扩展或策略控制。', noNativeRoute:'请先连接本地组件，再创建节点情景。', reload:'重新载入',    rulesError:'每条规则都需要匹配内容和目标情景。', backupDone:'浏览器情景已导出', managed:'节点代理',
   };
     Object.assign(en,{"netRegion": "Target area", "netNodeArea": "Proxy node", "netChina": "Mainland China", "netGlobal": "Global", "netAli": "AliDNS", "netTencent": "DNSPod", "netStartHelp": "Choose a target, then start a live test.", "netConsole": "Live diagnostics", "netStop": "Stop", "netRunning": "Running", "netStopped": "Stopped", "netSent": "Sent", "netLoss": "Loss", "netAverageShort": "Avg", "netLogClear": "Clear", "netFinishing": "Previous probe is finishing…", "netRound": "Round", "netDestination": "Destination", "netHop": "Hop", "netAddress": "IP address", "netLast": "Last",  "netConsoleHelp": "Ping / TCPing / MTR use the system network, not the proxy chain. Missing ICMP replies do not prove traffic loss. Download uses the browser route and selected size limit. Tests stop when you leave or hide this page.", "netDirectShort": "System network", "netIcmpShort": "No ICMP reply",  "netProbeError": "Local probe error", "netNoDestination": "Destination not reached"});
@@ -201,12 +201,16 @@
   "error_ACTIVE_PROFILE_DELETE": "Switch to another profile before deleting",
   "error_BACKUP_BINDING_TYPE": "Only proxy profiles can have route bindings",
   "error_BACKUP_FORMAT3_REQUIRED": "Node rules require a format 3 portable backup",
+  "error_BACKUP_FOLLOW_UNSUPPORTED": "{profiles} uses Follow v2rayN. Choose a specific node and save the changes before exporting.",
+  "nlOldSource": "Retained from an earlier subscription",
+  "nodeCountOne": "node",
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": "Backup must contain an independent node path",
   "error_BACKUP_INTERNAL_BINDINGS": "Backup contains internal bindings",
   "error_BACKUP_MESSAGE_LIMIT": "Node backup exceeds the Companion message limit",
   "error_BACKUP_NODES_INCOMPLETE": "Incomplete node backup",
   "error_BACKUP_NODE_MISSING": "Backup is missing a required node",
   "error_BACKUP_NODE_PATHS_LIMIT": "Backup supports at most {limit} node paths",
+  "error_BACKUP_PATH_UNAVAILABLE": "Cannot export “{name}”. Check its nodes and proxy chain, save, and try again.",
   "error_BACKUP_PATH_INCOMPLETE": "Incomplete node backup path",
   "error_BACKUP_PROFILES_LIMIT": "Backup supports at most {limit} profiles",
   "error_BACKUP_PROXY_CONFLICT": "Backup has conflicting proxy settings",
@@ -223,6 +227,7 @@
   "error_COMPANION_CHAINS_REQUIRED": "Upgrade the local companion to enable ordered chains",
   "error_COMPANION_MESSAGE_LIMIT": "Settings exceed the Companion message limit",
   "error_COMPANION_OPERATION_FAILED": "The local companion operation failed. See technical details.",
+  "error_COMPANION_FORBIDDEN": "The browser denied access to the local component.",
   "error_COMPANION_UNAVAILABLE": "Install or repair the V2Route Companion",
   "error_CONNECTION_CLOSED": "The connection closed before the test finished.",
   "error_CORE_INSTALL_FAILED": "Core installation failed. See technical details.",
@@ -353,7 +358,7 @@
   "error_REMOTE_PAC_UNSUPPORTED": "Use inline PAC source; remote PAC is not supported",
   "error_ROUTE_PORT_UNAVAILABLE": "No port was allocated",
   "error_ROUTE_RECOVERY_RESTORE_FAILED": "Route recovery failed and restoration needs attention",
-  "error_ROUTE_REVISION_CONFLICT": "Route changed in another window. Refresh first",
+  "error_ROUTE_REVISION_CONFLICT": "The route or connection settings changed in another window. Refresh before saving.",
   "error_ROUTE_SAVE_ROLLBACK_FAILED": "Route save failed and rollback needs attention",
   "error_ROUTE_UNAVAILABLE": "The test route is unavailable. Check the node and predecessor settings.",
   "error_RULE_BINDING_MISSING": "Node rule binding is missing. Reopen and save the automatic profile: {name}",
@@ -398,12 +403,16 @@
   "error_ACTIVE_PROFILE_DELETE": "请切换到其他情景后再删除",
   "error_BACKUP_BINDING_TYPE": "仅代理情景可以绑定线路",
   "error_BACKUP_FORMAT3_REQUIRED": "节点规则需要格式 3 的可迁移备份",
+  "error_BACKUP_FOLLOW_UNSUPPORTED": "“{profiles}”正在跟随 v2rayN。请先为该情景选择具体节点并保存，再导出。",
+  "nlOldSource": "旧订阅保留节点",
+  "nodeCountOne": "个节点",
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": "备份必须包含独立节点链路",
   "error_BACKUP_INTERNAL_BINDINGS": "备份含内部绑定标识",
   "error_BACKUP_MESSAGE_LIMIT": "节点备份超过本地组件传输上限",
   "error_BACKUP_NODES_INCOMPLETE": "节点备份不完整",
   "error_BACKUP_NODE_MISSING": "备份缺少情景所需节点",
   "error_BACKUP_NODE_PATHS_LIMIT": "备份最多支持 {limit} 条节点链路",
+  "error_BACKUP_PATH_UNAVAILABLE": "无法导出情景“{name}”。请检查节点和代理链路是否可用，保存后再试。",
   "error_BACKUP_PATH_INCOMPLETE": "节点备份链路不完整",
   "error_BACKUP_PROFILES_LIMIT": "备份最多支持 {limit} 个情景",
   "error_BACKUP_PROXY_CONFLICT": "备份代理设置冲突",
@@ -420,6 +429,7 @@
   "error_COMPANION_CHAINS_REQUIRED": "请升级本地组件以启用多层代理",
   "error_COMPANION_MESSAGE_LIMIT": "设置超过本地组件传输上限",
   "error_COMPANION_OPERATION_FAILED": "本地组件操作失败，请查看技术详情。",
+  "error_COMPANION_FORBIDDEN": "浏览器拒绝了对本地组件的访问。",
   "error_COMPANION_UNAVAILABLE": "请安装或修复 V2Route 本地组件",
   "error_CONNECTION_CLOSED": "测试完成前连接已关闭。",
   "error_CORE_INSTALL_FAILED": "核心安装失败，请查看技术详情。",
@@ -550,7 +560,7 @@
   "error_REMOTE_PAC_UNSUPPORTED": "请粘贴 PAC 源码；不支持远程 PAC 地址",
   "error_ROUTE_PORT_UNAVAILABLE": "未分配有效端口",
   "error_ROUTE_RECOVERY_RESTORE_FAILED": "线路恢复失败且原绑定尚未完全还原",
-  "error_ROUTE_REVISION_CONFLICT": "线路已在其他窗口修改，请先刷新",
+  "error_ROUTE_REVISION_CONFLICT": "其他窗口已修改线路或连接设置。请刷新后再保存。",
   "error_ROUTE_SAVE_ROLLBACK_FAILED": "线路保存失败且恢复未完成",
   "error_ROUTE_UNAVAILABLE": "测试线路不可用，请检查节点与前置设置。",
   "error_RULE_BINDING_MISSING": "节点规则绑定缺失，请重新打开并保存自动规则情景：{name}",
@@ -648,6 +658,7 @@
   // Public, stable codes select messages; raw diagnostics and user text are never parsed.
   function errorText(error){
     let code=typeof error==='string'?error:error?.code||error?.errorCode;
+    if(code==='COMPANION_UNAVAILABLE'&&error?.params?.nativeReason==='FORBIDDEN')return root.I18n.t('error_COMPANION_FORBIDDEN')+' '+root.I18n.t('error_COMPANION_UNAVAILABLE');
     const special={"NETWORK_TARGET_REQUIRED":"netCurrentUnavailable","PROFILE_NAME_CONFLICT":"profileExists","PROFILE_NAME_REQUIRED":"fieldRequired","PROFILE_REVISION_CONFLICT":"updatedElsewhere","SOCKS4_AUTH_UNSUPPORTED":"proxyAuthSocks4","OPERATION_FAILED":"nlOperationFailed","NATIVE_FOLLOW_PREDECESSOR":"preFollowInvalid","INVALID_INTERVAL":"nlIntervalInvalid","NODE_IN_USE":"removeNodeHelp","CANCELLED":"nlStopped","LANGUAGE_LOAD_FAILED":"languageLoadFailed","INVALID_BACKUP_JSON":"invalidBackupJSON"};
     const http=typeof code==='string'?/^HTTP_([1-5][0-9]{2})$/.exec(code):null;
     if(http)code='SUBSCRIPTION_HTTP_STATUS';
@@ -665,6 +676,7 @@
   }
   root.I18n={
     t(key){return (dictionaries.get(language)||en)[key]||en[key]||key;},
+    nodeCount(n){return n+' '+this.t(n===1?'nodeCountOne':'nodeCount');},
     set(value){language=normalize(value);document.documentElement.lang=localeFor(language);document.documentElement.dir=['ar','fa','he'].includes(language)?'rtl':'ltr';},
     load,normalize,available,error:errorText,
     get language(){return language;},get locale(){return localeFor(language);}

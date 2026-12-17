@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Tilkoblet · Inaktiv"
   },
+  "routeNotReady": {
+    "message": "Proxy-ruten er ikke klar"
+  },
   "bypass": {
     "message": "Omkjøringsliste"
   },
@@ -1035,7 +1038,7 @@
     "message": "Bytter..."
   },
   "updatedElsewhere": {
-    "message": "Denne profilen ble endret i et annet vindu. Åpne den på nytt før du lagrer."
+    "message": "Profilen er endret i et annet vindu. Kopier det du vil beholde, og velg Avbryt for å laste inn på nytt."
   },
   "choose": {
     "message": "Velg"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Noderegler krever en flyttbar sikkerhetskopi i format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} følger v2rayN. Velg en bestemt node og lagre endringene før eksport."
+  },
+  "nlOldSource": {
+    "message": "Beholdt fra tidligere abonnement"
+  },
+  "nodeCountOne": {
+    "message": "node"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Sikkerhetskopien må inneholde en uavhengig nodebane"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Sikkerhetskopien støtter høyst {limit} nodebaner"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Kan ikke eksportere «{name}». Kontroller nodene og kjeden, lagre og prøv igjen."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Ufullstendig nodebane i sikkerhetskopien"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Operasjonen i det lokale følgeprogrammet mislyktes. Se tekniske detaljer."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Nettleseren nektet tilgang til den lokale komponenten."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Installer eller reparer V2Route Companion"

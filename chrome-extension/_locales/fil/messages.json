@@ -666,7 +666,7 @@
     "message": "Mga Profile"
   },
   "nodes": {
-    "message": "Node Library"
+    "message": "Aklatan ng mga node"
   },
   "settings": {
     "message": "Mga Setting"
@@ -687,7 +687,7 @@
     "message": "Direktang network"
   },
   "system": {
-    "message": "System proxy"
+    "message": "Proxy ng system"
   },
   "follow": {
     "message": "Sundan v2rayN"
@@ -799,6 +799,9 @@
   },
   "connectedIdle": {
     "message": "Nakakonekta · Idle"
+  },
+  "routeNotReady": {
+    "message": "Hindi pa handa ang ruta ng proxy"
   },
   "bypass": {
     "message": "I-bypass ang listahan"
@@ -1035,7 +1038,7 @@
     "message": "Lumipat…"
   },
   "updatedElsewhere": {
-    "message": "Nagbago ang profile na ito sa isa pang window. Muling buksan ito bago i-save."
+    "message": "Nabago ang profile sa ibang window. Kopyahin ang mga pagbabagong gusto mong itago, saka piliin ang Kanselahin para i-reload."
   },
   "choose": {
     "message": "Pumili"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Kailangan ng mga tuntunin ng node ang portable backup na format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "Sumusunod sa v2rayN ang {profiles}. Pumili ng partikular na node at i-save ang mga pagbabago bago mag-export."
+  },
+  "nlOldSource": {
+    "message": "Mula sa dating subscription"
+  },
+  "nodeCountOne": {
+    "message": "node"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Dapat may hiwalay na path ng node ang backup"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Hanggang {limit} path ng node ang sinusuportahan ng backup"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Hindi ma-export ang {name}. Suriin ang mga node at chain, i-save ang mga pagbabago at subukang muli."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Hindi kumpleto ang path ng node sa backup"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Nabigo ang operasyon ng lokal na kasamang app. Tingnan ang mga teknikal na detalye."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Tinanggihan ng browser ang access sa lokal na bahagi."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "I-install o ayusin ang V2Route Companion"

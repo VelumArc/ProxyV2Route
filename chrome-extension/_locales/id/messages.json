@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Terhubung · Menganggur"
   },
+  "routeNotReady": {
+    "message": "Rute proksi belum siap"
+  },
   "bypass": {
     "message": "Lewati daftar"
   },
@@ -1035,7 +1038,7 @@
     "message": "Beralih…"
   },
   "updatedElsewhere": {
-    "message": "Profil ini diubah di jendela lain. Buka kembali sebelum disimpan."
+    "message": "Profil ini berubah di jendela lain. Salin perubahan yang ingin disimpan, lalu pilih Batal untuk memuat ulang."
   },
   "choose": {
     "message": "Pilih"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Aturan simpul memerlukan cadangan portabel berformat 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} mengikuti v2rayN. Pilih simpul tertentu dan simpan perubahan sebelum mengekspor."
+  },
+  "nlOldSource": {
+    "message": "Dipertahankan dari langganan sebelumnya"
+  },
+  "nodeCountOne": {
+    "message": "node"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Cadangan harus berisi jalur simpul yang independen"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Cadangan mendukung maksimal {limit} jalur simpul"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Tidak dapat mengekspor {name}. Periksa simpul dan rantainya, simpan, lalu coba lagi."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Jalur simpul dalam cadangan tidak lengkap"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Operasi aplikasi pendamping lokal gagal. Lihat detail teknis."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Browser menolak akses ke komponen lokal."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Instal atau perbaiki V2Route Companion"

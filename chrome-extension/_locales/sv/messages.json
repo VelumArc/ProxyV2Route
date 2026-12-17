@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Ansluten · Inaktiv"
   },
+  "routeNotReady": {
+    "message": "Proxyrutten är inte klar"
+  },
   "bypass": {
     "message": "Förbikopplingslista"
   },
@@ -1035,7 +1038,7 @@
     "message": "Byter..."
   },
   "updatedElsewhere": {
-    "message": "Denna profil ändrades i ett annat fönster. Öppna den igen innan du sparar."
+    "message": "Profilen har ändrats i ett annat fönster. Kopiera det du vill behålla och välj Avbryt för att läsa in på nytt."
   },
   "choose": {
     "message": "Välj"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Nodregler kräver en portabel säkerhetskopia i format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} följer v2rayN. Välj en specifik nod och spara ändringarna innan du exporterar."
+  },
+  "nlOldSource": {
+    "message": "Sparad från tidigare prenumeration"
+  },
+  "nodeCountOne": {
+    "message": "nod"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Säkerhetskopian måste innehålla en oberoende nodsökväg"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Säkerhetskopian stöder högst {limit} nodsökvägar"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Det går inte att exportera ”{name}”. Kontrollera noderna och kedjan, spara och försök igen."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Ofullständig nodsökväg i säkerhetskopian"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Åtgärden i det lokala följeprogrammet misslyckades. Se tekniska detaljer."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Webbläsaren nekade åtkomst till den lokala komponenten."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Installera eller reparera V2Route Companion"

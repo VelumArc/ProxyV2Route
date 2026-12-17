@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "เชื่อมต่อแล้ว · ไม่ได้ใช้งาน"
   },
+  "routeNotReady": {
+    "message": "เส้นทางพร็อกซียังไม่พร้อม"
+  },
   "bypass": {
     "message": "รายการบายพาส"
   },
@@ -1035,7 +1038,7 @@
     "message": "กำลังเปลี่ยน..."
   },
   "updatedElsewhere": {
-    "message": "โปรไฟล์นี้เปลี่ยนไปในหน้าต่างอื่น เปิดใหม่ก่อนที่จะบันทึก"
+    "message": "โปรไฟล์นี้เปลี่ยนแปลงในหน้าต่างอื่น คัดลอกส่วนที่ต้องการเก็บไว้ แล้วเลือก “ยกเลิก” เพื่อโหลดใหม่"
   },
   "choose": {
     "message": "เลือก"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "กฎโหนดต้องใช้ข้อมูลสำรองแบบพกพารูปแบบ 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} ใช้โหนดตาม v2rayN โปรดเลือกโหนดที่ต้องการแล้วบันทึกการเปลี่ยนแปลงก่อนส่งออก"
+  },
+  "nlOldSource": {
+    "message": "เก็บไว้จากการสมัครใช้บริการครั้งก่อน"
+  },
+  "nodeCountOne": {
+    "message": "โหนด"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "ข้อมูลสำรองต้องมีเส้นทางโหนดที่เป็นอิสระ"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "ข้อมูลสำรองรองรับเส้นทางโหนดได้สูงสุด {limit} เส้นทาง"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "ส่งออก {name} ไม่ได้ โปรดตรวจสอบโหนดและลำดับพร็อกซี บันทึกแล้วลองอีกครั้ง"
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "เส้นทางโหนดในข้อมูลสำรองไม่ครบถ้วน"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "การดำเนินการของแอปคู่หูในเครื่องล้มเหลว ดูรายละเอียดทางเทคนิค"
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "เบราว์เซอร์ปฏิเสธการเข้าถึงส่วนประกอบในเครื่อง"
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "ติดตั้งหรือซ่อมแซม V2Route Companion"

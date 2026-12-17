@@ -147,7 +147,7 @@
     "message": "الكمون السريع"
   },
   "nlFull": {
-    "message": "تحميل + تحميل"
+    "message": "تنزيل + رفع"
   },
   "nlTraffic": {
     "message": "حجم بيانات الاختبار"
@@ -666,7 +666,7 @@
     "message": "الملفات الشخصية"
   },
   "nodes": {
-    "message": "مكتبة العقدة"
+    "message": "مكتبة العُقد"
   },
   "settings": {
     "message": "الإعدادات"
@@ -799,6 +799,9 @@
   },
   "connectedIdle": {
     "message": "متصل · خامل"
+  },
+  "routeNotReady": {
+    "message": "مسار الوكيل غير جاهز"
   },
   "bypass": {
     "message": "قائمة التجاوز"
@@ -1035,7 +1038,7 @@
     "message": "التبديل…"
   },
   "updatedElsewhere": {
-    "message": "تم تغيير ملف التعريف هذا في نافذة أخرى. أعد فتحه قبل الحفظ."
+    "message": "تغيّر هذا الملف في نافذة أخرى. انسخ ما تريد الاحتفاظ به، ثم اختر «إلغاء» لإعادة التحميل."
   },
   "choose": {
     "message": "اختر"
@@ -1281,10 +1284,10 @@
     "message": "وضع الاختبار"
   },
   "speedBoth": {
-    "message": "تحميل + تحميل"
+    "message": "تنزيل + رفع"
   },
   "speedDownload": {
-    "message": "تحميل"
+    "message": "تنزيل"
   },
   "speedUpload": {
     "message": "رفع"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "تتطلب قواعد العقد نسخة احتياطية محمولة بالتنسيق 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "يتبع {profiles} إعدادات v2rayN. اختر عقدة محددة واحفظ التغييرات قبل التصدير."
+  },
+  "nlOldSource": {
+    "message": "محفوظ من اشتراك سابق"
+  },
+  "nodeCountOne": {
+    "message": "عقدة"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "يجب أن تتضمن النسخة الاحتياطية مسار عقدة مستقلًا"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "تدعم النسخة الاحتياطية {limit} مسار عقدة كحد أقصى"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "تعذّر تصدير {name}. تحقّق من العقد وسلسلة الاتصال ثم احفظ التغييرات وأعد المحاولة."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "مسار العقدة في النسخة الاحتياطية غير مكتمل"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "فشلت عملية المكوّن المحلي المرافق. راجع التفاصيل التقنية."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "منع المتصفح الوصول إلى المكوّن المحلي."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "ثبّت المكوّن المرافق لـ V2Route أو أصلحه"

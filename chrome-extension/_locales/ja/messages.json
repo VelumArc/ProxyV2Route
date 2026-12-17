@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "接続済み · アイドル状態"
   },
+  "routeNotReady": {
+    "message": "プロキシ経路の準備ができていません"
+  },
   "bypass": {
     "message": "バイパスリスト"
   },
@@ -1035,7 +1038,7 @@
     "message": "切り替え中…"
   },
   "updatedElsewhere": {
-    "message": "このプロファイルは別のウィンドウで変更されました。保存する前に再度開きます。"
+    "message": "このプロファイルは別のウィンドウで変更されました。残したい編集内容をコピーし、「キャンセル」を選んで再読み込みしてください。"
   },
   "choose": {
     "message": "選択してください"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "ノードルールには形式3のポータブルバックアップが必要です"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} は v2rayN に追従しています。エクスポートする前に特定のノードを選択して保存してください。"
+  },
+  "nlOldSource": {
+    "message": "以前のサブスクリプションから保持"
+  },
+  "nodeCountOne": {
+    "message": "ノード"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "バックアップには独立したノード経路が必要です"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "バックアップに含められるノード経路は最大{limit}件です"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "「{name}」をエクスポートできません。ノードとプロキシチェーンを確認し、保存してから再試行してください。"
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "バックアップのノード経路が不完全です"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "ローカルコンパニオンの操作に失敗しました。技術的な詳細を確認してください。"
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "ブラウザーがローカルコンポーネントへのアクセスを拒否しました。"
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Routeコンパニオンをインストールまたは修復してください"

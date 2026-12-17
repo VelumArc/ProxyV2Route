@@ -8,11 +8,11 @@
 
 ## Empieza en tres pasos
 
-**Extensiones en las tiendas 1.2.75** · Chrome / Firefox　 **Componente de Windows y versiones de prueba locales 1.2.76**
+**Extensiones en las tiendas 1.2.75** · Chrome / Firefox　 **Componente de Windows y versiones de prueba locales 1.2.77**
 
 | Paso | Instrucciones |
 | --- | --- |
-| **01** · Extensión | **Instala la extensión del navegador.** Descárgala desde [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) o [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). |
+| **01** · Extensión | **Instala la extensión del navegador.** Descárgala desde [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) o [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). En Firefox, permite que la extensión se ejecute en ventanas privadas desde los detalles del complemento. Este permiso también es necesario para aplicar el proxy en ventanas normales. |
 | **02** · Componente de Windows | **[Instala el componente de Windows para las rutas con nodos](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Una sola instalación sirve para Chrome y Firefox. Incluye Python, Xray y MTR. v2rayN es opcional. |
 | **03** · Perfil | **Comprueba la conexión, importa y conecta.** Abre la configuración de la extensión y vuelve a comprobar la conexión. Una vez conectado el componente, importa tus nodos o suscripciones, crea un perfil y aplícalo. Comprueba después la IP de salida en las herramientas IP. |
 
@@ -22,8 +22,8 @@
 
 ### Novedades
 
-- El componente admite nodos HY2, WireGuard y MASQUE compatibles y ciertas salidas individuales de Xray. Si el puerto local está ocupado, busca otro disponible.
-- La versión preliminar de la extensión conserva la salida base, permite descargar el componente desde Ajustes y consulta localmente el país o región de la IP de salida verificada.
+- Al cambiar de perfil en la misma pestaña se conserva el borrador. Si el perfil cambia en otra ventana, copia tus cambios y pulsa **Cancelar** para volver a cargarlo.
+- Con la extensión y el componente 1.2.77, las listas grandes de nodos se cargan por partes. Si falla la primera actualización de una suscripción guardada, vuelve a intentarlo en la gestión de suscripciones.
 
 [Compatibilidad de lectura](docs/OUTBOUND-ADAPTER.md) · [Nodos y suscripciones](docs/NODE-IMPORT.md)
 
@@ -32,7 +32,7 @@
   <img src="docs/assets/workspace-en.png" alt="Perfiles de Proxy V2Route" width="1280">
 </picture>
 
-<sub>Vista previa de 1.2.76 en inglés con perfiles ficticios.</sub> [Claro](docs/assets/workspace-en.png) · [Oscuro](docs/assets/dark/workspace-en.png)
+<sub>Vista previa de 1.2.77 en inglés con perfiles ficticios.</sub> [Claro](docs/assets/workspace-en.png) · [Oscuro](docs/assets/dark/workspace-en.png)
 
 ## Funciones
 
@@ -40,7 +40,7 @@
 - **Reglas de enrutamiento** · asigna dominios, dominios con comodines, direcciones IP o pares IP:puerto a un nodo o perfil existente. Separa varias direcciones con comas en una fila.
 - **Nodos y suscripciones** · importa, busca, oculta, agrupa y ordena nodos. Las actualizaciones periódicas de suscripciones son opcionales.
 - **Proxies previos y cadenas** · los modos básico, proxy previo y cadena conservan configuraciones independientes. Todos permiten medir la latencia por tramo y detener la prueba.
-- **Diagnóstico de red** · mediciones de nodos, IP de salida, descarga/subida, Ping, TCPing, MTR y acceso a sitios web.
+- **Diagnóstico de red** · mediciones de nodos, IP de salida, descarga/subida, Ping, TCPing, MTR y acceso a sitios web. Las pruebas locales de Ping, TCPing y MTR requieren este componente y se realizan directamente desde el equipo.
 - **Interfaz y migración** · 55 opciones de idioma/región, temas claro/oscuro y exportación de perfiles con sus nodos y rutas. Algunas traducciones de la interfaz se han generado automáticamente y aún no se han revisado manualmente.
 
 Los perfiles de conexión directa y del sistema comparten sus reglas guardadas con los accesos de la barra de herramientas. Primero se aplican las exclusiones, después la primera regla coincidente y, por último, la ruta predeterminada del perfil.
@@ -51,7 +51,7 @@ Los perfiles de conexión directa y del sistema comparten sus reglas guardadas c
 
 ## Privacidad y soporte
 
-La configuración y las credenciales de los nodos se guardan en tu equipo y no se envían al desarrollador. Las herramientas de red contactan con sus proveedores. Abrir la ventana emergente o la sección IP, o cambiar de ruta correctamente, inicia comprobaciones limitadas de la IP de salida a través de ipify. Las copias de los perfiles contienen credenciales y **no están cifradas**. Guárdalas de forma segura. Los resultados no garantizan el acceso a sitios, cuentas o servicios regionales.
+La configuración y las credenciales de los nodos se guardan en tu equipo y no se envían al desarrollador. Las herramientas de red contactan con sus proveedores. Abrir la ventana emergente o la sección IP, o cambiar de ruta correctamente, puede iniciar un número limitado de comprobaciones de la IP de salida con ipify. Las copias de los perfiles contienen credenciales y **no están cifradas**. Guárdalas de forma segura. Los resultados no garantizan el acceso a sitios, cuentas o servicios regionales.
 
 [Privacidad](docs/PRIVACY.md) · [Permisos del navegador](docs/PERMISSIONS.md) · [Problemas](https://github.com/VelumArc/ProxyV2Route/issues). Incluye la versión y los pasos para reproducir el problema. Elimina credenciales y datos personales. Para informes confidenciales: **1313333@gmail.com**.
 

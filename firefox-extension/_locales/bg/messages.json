@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Свързан · Неактивен"
   },
+  "routeNotReady": {
+    "message": "Прокси маршрутът не е готов"
+  },
   "bypass": {
     "message": "Списък за байпас"
   },
@@ -1035,7 +1038,7 @@
     "message": "Превключване..."
   },
   "updatedElsewhere": {
-    "message": "Този профил е променен в друг прозорец. Отворете го отново, преди да го запазите."
+    "message": "Профилът е променен в друг прозорец. Копирайте важните промени и изберете „Отказ“, за да презаредите."
   },
   "choose": {
     "message": "Изберете"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Правилата за възли изискват преносимо резервно копие във формат 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} следва v2rayN. Изберете конкретен възел и запазете промените преди експортиране."
+  },
+  "nlOldSource": {
+    "message": "Запазен от предишен абонамент"
+  },
+  "nodeCountOne": {
+    "message": "възел"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Резервното копие трябва да съдържа независим път от възли"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Резервното копие поддържа най-много {limit} пътя от възли"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Неуспешно експортиране на {name}. Проверете възлите и веригата, запазете и опитайте отново."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Непълен път от възли в резервното копие"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Операцията на локалния придружаващ компонент е неуспешна. Вижте техническите подробности."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Браузърът отказа достъп до локалния компонент."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Инсталирайте или поправете придружаващия компонент на V2Route"

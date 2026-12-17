@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Connectat · Inactiu"
   },
+  "routeNotReady": {
+    "message": "La ruta del servidor intermediari no està a punt"
+  },
   "bypass": {
     "message": "Llista de derivacions"
   },
@@ -1035,7 +1038,7 @@
     "message": "S'està canviant..."
   },
   "updatedElsewhere": {
-    "message": "Aquest perfil ha canviat en una altra finestra. Torneu-lo a obrir abans de desar-lo."
+    "message": "El perfil ha canviat en una altra finestra. Copia el que vulguis conservar i tria «Cancel·la» per tornar-lo a carregar."
   },
   "choose": {
     "message": "Tria"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Les regles de nodes requereixen una còpia portable de format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} segueix el v2rayN. Trieu un node concret i deseu els canvis abans d’exportar."
+  },
+  "nlOldSource": {
+    "message": "Conservat de la subscripció anterior"
+  },
+  "nodeCountOne": {
+    "message": "node"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "La còpia ha de contenir una ruta de nodes independent"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "La còpia admet com a màxim {limit} rutes de nodes"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "No es pot exportar {name}. Reviseu els nodes i la cadena, deseu els canvis i torneu-ho a provar."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Ruta de nodes incompleta a la còpia"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "L'operació del component local ha fallat. Consulta els detalls tècnics."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "El navegador ha denegat l’accés al component local."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Instal·la o repara el component V2Route Companion"

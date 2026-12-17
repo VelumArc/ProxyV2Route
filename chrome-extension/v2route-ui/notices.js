@@ -15,7 +15,7 @@
   translate();policy.value=I18n.language.startsWith('zh')?'zh':'en';showPolicy();policy.onchange=showPolicy;
   language.onchange=async()=>{
     if(language.disabled)return;language.disabled=true;const choice=language.value,message=V2RFeedback.begin(language,{key:'notice-language'});
-    try{await I18n.load(choice);const latest=await V2R.prefsGet();prefs={...latest,language:choice};await V2R.prefsSet(prefs);translate();}
+    try{await I18n.load(choice);prefs=await V2R.updatePrefs(()=>({language:choice}));translate();}
     catch(error){language.value=I18n.language;message.error(error);}
     finally{language.disabled=false;}
   };

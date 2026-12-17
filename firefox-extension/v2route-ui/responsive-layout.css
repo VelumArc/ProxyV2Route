@@ -65,7 +65,18 @@ select option, select optgroup { background-color: var(--surface); color: var(--
   background: var(--aurora-glass); box-shadow: var(--polish-shadow);
 }
 .profile-list > input { height: 44px; min-height: 44px; margin-bottom: 13px; font-size: 14px; }
-.profile-items { gap: 6px; }
+.profile-items {
+  position: relative;
+  gap: 6px;
+  max-height: clamp(174px, 100vh - 290px, 960px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.profile-items > .profile-item { flex-shrink: 0; }
+@media (max-width: 1020px) {
+  .profile-list > .profile-items { max-height: clamp(132px, 28vh, 220px); }
+}
 .profile-item { min-height: 62px; padding: 11px 10px; gap: 10px; }
 .profile-item strong { font-size: 14px; }
 .profile-item small { font-size: 12px; margin-top: 4px; }

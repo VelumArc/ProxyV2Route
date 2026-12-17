@@ -10,7 +10,11 @@ Proxy V2Route 对用户数据的使用遵守 [Chrome Web Store 用户数据政�
 
 Profiles and preferences stay in the browser. The companion stores imported nodes and credentials on your computer. When scanning v2rayN, it reads the local settings, node database and supported single-outbound files. It generates local Xray configurations for selected routes. The browser catalog excludes node credentials. The extension sends no analytics or configuration to the developer. Browser traffic follows the applied proxy.
 
+To keep subscription updates from removing nodes still in use, the extension shares a random browser profile identifier and the local node IDs referenced by saved and active routes with the companion on this computer. These references stay on this device and are excluded from exported profiles.
+
 情景和偏好保存在浏览器，导入节点及账密由配套组件保存在本机。扫描 v2rayN 时，组件读取本机设置、节点数据库和支持的单出站文件，为所选线路生成本地 Xray 配置。扩展节点列表不含账密，浏览器流量经过所选代理。扩展不向开发者上传配置或统计数据。
+
+为避免订阅更新误删节点，扩展会把当前浏览器配置的随机标识和已保存、使用中的线路引用的本地节点编号交给配套组件。这份引用记录仅保存在本机，不随情景导出。
 
 ## Profile backups / 情景备份
 
@@ -26,13 +30,13 @@ Only clicking Download installer requests access to api.github.com and release-a
 
 ## Exit IP and external tools / 出口 IP 与外部工具
 
-The popup uses the existing ipify result and a local country table from the Windows companion. Only the address family is requested. No IP is sent to the companion or DB-IP for this lookup. Browser session storage may cache the public table and, for up to 30 minutes of display, a country code, timestamp and profile revision. Flags are approximate. The check never delays saving or switching.
+The popup uses the existing ipify result and a local country table from the Windows companion. Only the address family is requested. No IP is sent to the companion or DB-IP for this lookup. Browser session storage may cache the public table and, for up to 30 minutes of display, a country code, timestamp and profile revision. Flags are approximate. If no measured country is available, the icon may reflect node metadata or a legacy profile name, or use the default symbol. The check never delays saving or switching.
 
-弹窗复用 ipify 检测结果，在浏览器内查表。向 Windows 组件只请求 IPv4 或 IPv6 地址表，查询时不会把 IP 发给组件或 DB-IP。浏览器会话内可以缓存公开地址表、国家或地区代码、时间与情景修订标识。国旗仅供参考，缓存结果最多沿用 30 分钟，保存和切换不等待查询。
+弹窗复用 ipify 检测结果，在浏览器内查表。向 Windows 组件只请求 IPv4 或 IPv6 地址表，查询时不会把 IP 发给组件或 DB-IP。浏览器会话内可以缓存公开地址表、国家或地区代码、时间与情景修订标识。缓存结果最多沿用 30 分钟，保存和切换无需等待查询。国旗仅供参考。没有可用的实测结果时，可能显示节点资料或旧情景名称中的地区，也可能显示默认图标。
 
-Opening the popup or IP workspace, successfully switching routes, or requesting status triggers bounded exit-IP checks through ipify. Ping0 reports require optional site access. Firefox also requires the optional locationInfo data permission for IP-based location in these reports; this is not device geolocation access. IP tools pre-fill the current browser exit IP; Globalping sends the displayed target to up to three probes in the selected region only after Start, including a China option. Probe availability varies; ICMP loss alone does not establish filtering. Domain checks use GreatFire. FAST.com is a separate embedded speed provider. Each provider receives normal connection data and handles it under its own privacy policy.
+Opening the popup or IP workspace, successfully switching routes, or requesting status may trigger a limited number of exit-IP checks through ipify. Local Ping, TCPing and MTR use the Windows companion to contact the target directly from this computer. Ping0 reports require optional site access. Firefox also requires the optional locationInfo data permission for IP-based location in these reports; this is not device geolocation access. IP tools pre-fill the current browser exit IP; Globalping sends the displayed target to up to three probes in the selected region only after Start, including a China option. Probe availability varies; ICMP loss alone does not establish filtering. Domain checks use GreatFire. FAST.com is a separate embedded speed provider. Each provider receives normal connection data and handles it under its own privacy policy.
 
-打开弹窗或 IP 工具页、成功切换线路或执行状态检查时，会向 ipify 发起有时限的出口 IP 检测。Ping0 报告需允许对应站点访问。Firefox 还需允许可选的 locationInfo 数据许可，用于报告中的 IP 归属地；这不是设备定位权限。IP 工具默认填写当前出口 IP；Globalping 点击开始才向所选区域的最多三个探针发送目标，支持选择中国；可用探针会变化，ICMP 丢包本身不能证明被墙。域名检测使用 GreatFire，FAST.com 为独立嵌入测速站点。服务商会接收常规连接信息，并按自身政策处理。
+打开弹窗或 IP 工具页、成功切换线路或执行状态检查时，可能通过 ipify 检测出口 IP。本机 Ping、TCPing 和 MTR 由 Windows 组件直接连接目标，结果只代表本机直连情况。Ping0 报告需允许对应站点访问。Firefox 还需允许可选的 locationInfo 数据许可，用于报告中的 IP 归属地；这不是设备定位权限。IP 工具默认填写当前出口 IP；Globalping 点击开始才向所选区域的最多三个探针发送目标，支持选择中国；可用探针会变化，ICMP 丢包本身不能证明被墙。域名检测使用 GreatFire，FAST.com 为独立嵌入测速站点。服务商会接收常规连接信息，并按自身政策处理。
 
 The Ping.pe tool can pre-fill the current browser exit IP. On submission, the selected target IP is sent to ping.pe for ICMP or to tcp.ping.pe with the selected TCP port for TCP.
 

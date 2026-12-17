@@ -50,17 +50,31 @@
       const row=el('label','ip-site-result'),selected=el('input'),label=el('strong','',site.name),value=el('span','',t('toolReady'));
       selected.type='checkbox';selected.checked=true;row.dataset.group=site.group;row.append(selected,label,value);grid.append(row);return {...site,row,selected,value};
     });
-    body.append(summary,controls,grid);filter.onchange=()=>rows.forEach(x=>{x.row.hidden=!!filter.value&&filter.value!==x.group;});
-    let running=null;const cancel=()=>running?.abort();stop.onclick=cancel;signal.addEventListener('abort',cancel,{once:true});
+    body.append(summary,controls,grid);
+    let running=null;
+    const selectedRows=()=>rows.filter(x=>!x.row.hidden&&x.selected.checked);
+    function syncControls(){
+      start.disabled=!!running||!selectedRows().length;
+      stop.hidden=!running;filter.disabled=!!running;
+      for(const x of rows)x.selected.disabled=!!running;
+    }
+    filter.onchange=grid.onchange=()=>{
+      for(const x of rows)x.row.hidden=!!filter.value&&filter.value!==x.group;
+      summary.textContent=t('toolSiteHelp');syncControls();
+    };
+    syncControls();
+    const cancel=()=>running?.abort();stop.onclick=cancel;
     start.onclick=async()=>{
-      if(running)return;const controller=new AbortController();running=controller;signal.addEventListener('abort',cancel,{once:true});
-      start.disabled=true;stop.hidden=false;const queue=rows.filter(x=>!x.row.hidden&&x.selected.checked);let at=0,finished=0;
+      const queue=selectedRows();
+      if(running||!queue.length||signal.aborted)return;
+      const controller=new AbortController();running=controller;signal.addEventListener('abort',cancel,{once:true});
+      syncControls();let at=0,finished=0;summary.textContent='0 / '+queue.length+' · '+t('toolSiteHelp');
       queue.forEach(x=>{x.row.removeAttribute('data-outcome');x.value.textContent=t('toolReady');});
       await Promise.all(Array.from({length:Math.min(4,queue.length)},async()=>{
         while(at<queue.length&&!controller.signal.aborted){const item=queue[at++];item.value.textContent=t('ipChecking');const value=await probe(item.url,controller.signal);
           if(!dialog.open||signal.aborted)return;finished++;item.row.dataset.outcome=value.ok?'ok':'error';item.value.textContent=controller.signal.aborted?t('netStopped'):value.ok?t('toolResponded')+' · '+value.duration+' ms':t('toolNoResponse');summary.textContent=finished+' / '+queue.length+' · '+t('toolSiteHelp');}
       }));
-      signal.removeEventListener('abort',cancel);running=null;if(dialog.open){start.disabled=false;stop.hidden=true;}
+      signal.removeEventListener('abort',cancel);running=null;if(dialog.open)syncControls();
     };
   }
 

@@ -12,7 +12,7 @@ function wildcard(pattern,value){
  return new RegExp('^'+escaped+'$').test(value);
 }
 function matches(pattern,urlMode,url){
- return urlMode?wildcard(pattern,url.href):addressMatches(pattern,url.href,url.hostname);
+ return urlMode?urlMatches(pattern,url.href):addressMatches(pattern,url.href,url.hostname);
 }
 // This function is embedded verbatim in PAC files. It must not rely on URL,
 // browser APIs, DNS lookups or other functions from this module.
@@ -85,15 +85,59 @@ function ruleHost(pattern){
   }).join('.')+suffix;
  }catch(_){invalid();}
 }
+// Normalize one URL rule to one pattern. Keep default ports until matching:
+// the effective port depends on the actual protocol when the scheme is a glob.
+function urlPatterns(pattern){
+ const parsed=/^([a-z*?][a-z0-9+.*?-]*):\/\/([^/#]+)(.*)$/i.exec(pattern);
+ if(!parsed)return [pattern];
+ const endpoint=parsed[2],portGlob=endpoint.match(/:[0-9*?]*[*?][0-9*?]*$/)?.[0]||'';
+ const raw=endpoint.slice(0,endpoint.length-portGlob.length);
+ let authority=ruleHost(raw);
+ if(/\.(?::\d+)?$/.test(raw))authority=authority.replace(/(:\d+)?$/,'.$1');
+ const suffix=parsed[3].replace(/[^\x21-\x7e]+/g,value=>encodeURI(value));
+ return [parsed[1].toLowerCase()+'://'+authority+portGlob+suffix];
+}
+// Embedded verbatim in PAC. Match each part separately so a wildcard in
+// the host can never consume a slash, a query, or part of the path.
+function urlMatches(pattern,url){
+ function glob(p,s){
+  var i=0,j=0,star=-1,retry=0;
+  while(j<s.length){
+   if(p.charAt(i)==='*'){star=i++;retry=j;}
+   else if(p.charAt(i)==='?'||p.charAt(i)===s.charAt(j)){i++;j++;}
+   else if(star<0)return false;
+   else{i=star+1;j=++retry;}
+  }
+  while(p.charAt(i)==='*')i++;
+  return i===p.length;
+ }
+ var rule=/^([a-z*?][a-z0-9+.*?-]*):\/\/([^/#]+)(.*)$/i.exec(pattern);
+ if(!rule)return glob(pattern,url);
+ var actual=/^([a-z][a-z0-9+.-]*):\/\/([^/?#]*)(.*)$/i.exec(url);
+ if(!actual)return false;
+ var scheme=actual[1].toLowerCase(),endpoint=actual[2].split('@').pop().toLowerCase();
+ if(!glob(rule[1].toLowerCase(),scheme))return false;
+ var host=rule[2].toLowerCase(),port=host.match(/:([0-9*?]+)$/);
+ if(port){
+  var explicit=endpoint.match(/:(\d+)$/),number=explicit?explicit[1]:({http:'80',https:'443',ws:'80',wss:'443',ftp:'21'})[scheme];
+  if(!number||!glob(port[1],number))return false;
+  host=host.slice(0,-port[0].length);
+  if(explicit)endpoint=endpoint.slice(0,-explicit[0].length);
+ }
+ return glob(host,endpoint)&&(rule[3]?glob(rule[3],actual[3]):!actual[3]||/\*$/.test(pattern));
+}
 function rulePatterns(condition){
  const pattern=condition.pattern;
  // Commas are valid URL characters. Only host rules treat them as separators.
- return condition.conditionType==='HostWildcardCondition'||condition.conditionType==='BypassCondition'?addressPatterns(pattern):[pattern];
+ return condition.conditionType==='HostWildcardCondition'||condition.conditionType==='BypassCondition'?addressPatterns(pattern):urlPatterns(pattern);
 }
 // Older versions stored unvalidated bypass and host patterns. Keep their text
 // and continue routing if a legacy pattern cannot be parsed as an address.
 function storedRulePatterns(condition){
- if(condition.conditionType==='UrlWildcardCondition')return [condition.pattern];
+ if(condition.conditionType==='UrlWildcardCondition'){
+  try{return urlPatterns(condition.pattern);}
+  catch(e){if(e.code!=='INVALID_DOMAIN_PATTERNS')throw e;return [condition.pattern];}
+ }
  const result=new Set();
  for(const raw of condition.pattern.split(/[,，]/)){
   const token=raw.trim();
@@ -183,7 +227,7 @@ async function transportFor(model,target,readSystem){
  return pick(model.currentProfileName);
 }
 function create({api,nativeRequest,resolveTransport}){
- let running=false,attached=false,scheduleRevision=-1,scheduleTail=Promise.resolve();
+ let running=false,attached=false,scheduleRevision=-1,scheduleEnabled=null,scheduleTail=Promise.resolve();
  const call=(object,method,...args)=>new Promise((resolve,reject)=>{try{object[method](...args,value=>api.runtime.lastError?reject(error('BROWSER_SCHEDULING_UNAVAILABLE','Browser scheduling unavailable / 浏览器调度不可用',api.runtime.lastError.message||'')):resolve(value));}catch(e){reject(error('BROWSER_SCHEDULING_UNAVAILABLE',e.message||String(e),e.details||e.message||String(e)));}});
  function schedule(operation){
   const result=scheduleTail.then(operation);
@@ -197,15 +241,30 @@ function create({api,nativeRequest,resolveTransport}){
    scheduleRevision=state.revision;
   }
   const rows=Array.isArray(state?.subscriptions)?state.subscriptions:[],enabled=rows.filter(s=>s.enabled===true);
-  await call(api.storage.local,'set',{[SCHEDULE_KEY]:{enabled:enabled.length>0}});
+  const hasEnabled=enabled.length>0;
+  if(scheduleEnabled!==hasEnabled){
+   await call(api.storage.local,'set',{[SCHEDULE_KEY]:{enabled:hasEnabled}});
+   scheduleEnabled=hasEnabled;
+  }
   if(!api.alarms)return;
   if(!enabled.length){await call(api.alarms,'clear',ALARM);return;}
   const due=enabled.map(s=>Number(s.next_due)).filter(n=>Number.isFinite(n)&&n>0);
   const when=Math.max(Date.now()+60000,due.length?Math.min(...due):Date.now()+300000);
-  // Chrome 120 and Firefox accept when. Avoid newer persistence-only fields.
+  // Polling the library must not restart the minimum delay on every read.
+  // An earlier one-shot alarm is safe: tick rechecks enabled sources and due times.
+  if(api.alarms.get){
+   const existing=await call(api.alarms,'get',ALARM);
+   if(Number.isFinite(existing?.scheduledTime)&&existing.scheduledTime<=when)return;
+  }
   await api.alarms.create(ALARM,{when});
  });}
- async function state(){const value=await nativeRequest('subscriptionState',{});await saveSchedule(value);return value;}
+ async function withSchedule(value){
+  // The library operation has already committed. A browser alarm failure
+  // must not ask a user to repeat an import or create a second subscription.
+  try{await saveSchedule(value);return value;}
+  catch(_){return {...value,schedule_error:'BROWSER_SCHEDULING_UNAVAILABLE'};}
+ }
+ async function state(){return withSchedule(await nativeRequest('subscriptionState',{}));}
  async function refresh(id,trigger='manual'){
   if(typeof id!=='string'||!id||id.length>128)throw error('INVALID_SUBSCRIPTION','Invalid subscription / 订阅无效');
   const context=await nativeRequest('subscriptionContext',{id});
@@ -214,8 +273,7 @@ function create({api,nativeRequest,resolveTransport}){
    try{transport=await resolveTransport(context.url);}catch(_){transport=unavailable('proxy_unavailable');}
   }
   const value=await nativeRequest('subscriptionRefresh',{id,transport,trigger,expected_generation:context.generation});
-  await saveSchedule(value);
-  return value;
+  return withSchedule(value);
  }
  async function run(method,value={}){
   if(method==='v2routeSubscriptionRefresh'){
@@ -226,8 +284,15 @@ function create({api,nativeRequest,resolveTransport}){
   if(!command)throw error('UNSUPPORTED_LIBRARY_REQUEST','Unsupported library request / 不支持的节点库请求');
   if(method==='v2routeLibraryState')return state();
   const result=await nativeRequest(command,value);
-  if(Array.isArray(result?.subscriptions)){await saveSchedule(result);return result;}
-  return {...await state(),...result};
+  if(Array.isArray(result?.subscriptions))return withSchedule(result);
+  // Older companions commit imports before returning a catalog-only receipt.
+  // Only re-read state. Never retry a committed write or mix two revisions.
+  if(command==='libraryImport'&&result?.import_result){
+   const receipt={import_result:result.import_result,created_group_id:result.created_group_id};
+   try{return {...await state(),...receipt};}
+   catch(e){return {...receipt,refresh_error:e?.code||'COMPANION_OPERATION_FAILED'};}
+  }
+  return {...result,...await state()};
  }
  function scheduleFailure(){return schedule(async()=>{
   try{
@@ -244,7 +309,7 @@ function create({api,nativeRequest,resolveTransport}){
    for(const source of (before.subscriptions||[]).filter(s=>s.enabled===true&&Number(s.next_due)<=now).slice(0,10)){
     try{await refresh(source.id,'automatic');}catch(_){}
    }
-   await state();
+   if((await state()).schedule_error)await scheduleFailure();
   }catch(_){await scheduleFailure();}
   finally{running=false;}
  }
@@ -262,7 +327,7 @@ function create({api,nativeRequest,resolveTransport}){
  }
  return {run,attach,refresh,tick,saveSchedule,methods:new Set([...Object.keys(METHODS),'v2routeSubscriptionRefresh'])};
 }
-const exported={create,transportFor,checksDefaultExit,wildcard,rulePatterns,storedRulePatterns,addressPatterns,addressMatches,systemProxyForURL,ALARM,SCHEDULE_KEY,COMMANDS};
+const exported={create,transportFor,checksDefaultExit,wildcard,rulePatterns,storedRulePatterns,addressPatterns,addressMatches,urlMatches,systemProxyForURL,ALARM,SCHEDULE_KEY,COMMANDS};
 root.V2RouteLibrary=exported;
 if(typeof module==='object'&&module.exports)module.exports=exported;
 })(typeof globalThis==='object'?globalThis:this);

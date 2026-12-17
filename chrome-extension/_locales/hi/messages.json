@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "कनेक्टेड · निष्क्रिय"
   },
+  "routeNotReady": {
+    "message": "प्रॉक्सी रूट तैयार नहीं है"
+  },
   "bypass": {
     "message": "बाईपास सूची"
   },
@@ -1035,7 +1038,7 @@
     "message": "स्विचिंग…"
   },
   "updatedElsewhere": {
-    "message": "यह प्रोफ़ाइल दूसरी विंडो में बदल गई। सहेजने से पहले इसे दोबारा खोलें."
+    "message": "यह प्रोफ़ाइल दूसरी विंडो में बदली गई है। जो बदलाव रखने हैं उन्हें कॉपी करें, फिर दोबारा लोड करने के लिए “रद्द करें” चुनें।"
   },
   "choose": {
     "message": "चुनें"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "नोड नियमों के लिए फ़ॉर्मैट 3 का पोर्टेबल बैकअप चाहिए"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} v2rayN का अनुसरण करता है। निर्यात करने से पहले कोई निश्चित नोड चुनें और बदलाव सहेजें।"
+  },
+  "nlOldSource": {
+    "message": "पिछली सदस्यता से रखा गया"
+  },
+  "nodeCountOne": {
+    "message": "नोड"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "बैकअप में एक स्वतंत्र नोड पथ होना चाहिए"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "बैकअप में अधिकतम {limit} नोड पथ हो सकते हैं"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} एक्सपोर्ट नहीं किया जा सका। नोड और चेन जाँचें, बदलाव सहेजें और दोबारा कोशिश करें।"
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "बैकअप का नोड पथ अधूरा है"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "स्थानीय सहयोगी घटक की कार्रवाई विफल रही। तकनीकी विवरण देखें।"
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "ब्राउज़र ने स्थानीय घटक को ऐक्सेस करने की अनुमति नहीं दी।"
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route का सहयोगी घटक इंस्टॉल करें या उसकी मरम्मत करें"

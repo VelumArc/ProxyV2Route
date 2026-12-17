@@ -10,7 +10,7 @@
     return profiles.slice().sort((a,b)=>(positions.get(key(a))??10000)-(positions.get(key(b))??10000));
   }
   function attach(host,{save,canStart=()=>true,onError=()=>{},onSaved=()=>{}}){
-    let session=null,frame=0,saving=false,suppressClick=false;
+    let session=null,frame=0,saving=false,suppressClick=null;
     const rows=()=>[...host.children].filter(row=>row.classList.contains('popup-profile'));
     const restore=order=>{host.append(...order.filter(row=>row.parentElement===host));};
     async function commit(before,row){
@@ -49,14 +49,16 @@
       if(current.row.hasPointerCapture?.(current.id))current.row.releasePointerCapture(current.id);
       if(!current.active)return;
       if(current.row.parentElement!==host)return;
-      suppressClick=true;setTimeout(()=>{suppressClick=false;},0);
+      // Escape may arrive long before pointerup. Firefox still emits a click
+      // on release, even after the cancelled row was moved back into place.
+      suppressClick={id:current.id};
       const box=host.getBoundingClientRect(),outside=event&&(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom);
       if(cancel||outside){restore(current.before);current.row.focus();}else void commit(current.before,current.row);
     }
     function down(event){
       const row=event.target.closest('.popup-profile');
       if(event.button!==0||!row||row.parentElement!==host||row.disabled||saving||!canStart())return;
-      finish(true);
+      finish(true);suppressClick=null;
       const current={row,id:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,before:rows(),active:false};session=current;
       current.timer=setTimeout(()=>{
         if(session!==current)return;if(row.parentElement!==host){finish(true);return;}current.active=true;host.dataset.dragging='true';row.classList.add('order-dragging');
@@ -71,13 +73,18 @@
       if(!current.active){if(Math.hypot(current.x-current.startX,current.y-current.startY)>6)finish(true);return;}
       event.preventDefault();
     }
-    function up(event){if(session?.id===event.pointerId)finish(false,event);}
-    function cancel(event){if(!event||session?.id===event.pointerId)finish(true);}
-    function click(event){if(suppressClick||session?.active){event.preventDefault();event.stopImmediatePropagation();}}
+    function released(event){
+      const pending=suppressClick;
+      if(pending?.id===event.pointerId)setTimeout(()=>{if(suppressClick===pending)suppressClick=null;},0);
+    }
+    function up(event){if(session?.id===event.pointerId)finish(false,event);released(event);}
+    function cancel(event){if(!event||session?.id===event.pointerId)finish(true);if(event)released(event);}
+    function click(event){if((suppressClick&&event.detail!==0)||session?.active){event.preventDefault();event.stopImmediatePropagation();}}
     function keyboard(event){
       if(event.key==='Escape'&&session){event.preventDefault();event.stopPropagation();finish(true);return;}
-      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-2,ArrowDown:2}[event.key],row=event.target.closest('.popup-profile');
-      if(!event.altKey||!delta||!row||row.parentElement!==host||saving||!canStart())return;
+      const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-2,ArrowDown:2}[event.key],row=event.target.closest('.popup-profile');
+      if(!event.altKey||!step||!row||row.parentElement!==host||saving||!canStart())return;
+      const delta=Math.abs(step)===1&&getComputedStyle(host).direction==='rtl'?-step:step;
       event.preventDefault();const before=rows(),index=before.indexOf(row),next=index+delta;
       if(next<0||next>=before.length)return;
       const target=before[next];if(delta>0)target.after(row);else target.before(row);void commit(before,row);

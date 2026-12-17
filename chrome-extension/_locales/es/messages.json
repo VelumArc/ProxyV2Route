@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Conectado · Inactivo"
   },
+  "routeNotReady": {
+    "message": "La ruta del proxy no está lista"
+  },
   "bypass": {
     "message": "Lista de omisiones"
   },
@@ -1035,7 +1038,7 @@
     "message": "Cambiando…"
   },
   "updatedElsewhere": {
-    "message": "Este perfil cambió en otra ventana. Vuelva a abrirlo antes de guardar."
+    "message": "El perfil cambió en otra ventana. Copia los cambios que quieras conservar y elige «Cancelar» para volver a cargarlo."
   },
   "choose": {
     "message": "Elegir"
@@ -1236,7 +1239,7 @@
     "message": "Habilitar acceso al sitio"
   },
   "toolPermission": {
-    "message": "Allow access to this site for embedded session compatibility."
+    "message": "Permite el acceso a este sitio para que funcione la vista integrada."
   },
   "toolAsia": {
     "message": "Asia"
@@ -1293,7 +1296,7 @@
     "message": "HTTP latencia"
   },
   "speedBudget": {
-    "message": "{n} MiB per phase · {total} MiB total, plus small latency samples."
+    "message": "{n} MiB por fase · {total} MiB en total, más pequeñas muestras de latencia."
   },
   "siteCategory": {
     "message": "Categoría de sitio web"
@@ -1371,7 +1374,7 @@
     "message": "No se puede resolver la cadena heredada. Repair the predecessor settings or choose a custom chain."
   },
   "chainUpgrade": {
-    "message": "Update the local companion to enable ordered chains."
+    "message": "Actualiza el componente local para usar cadenas de proxy."
   },
   "chainBusy": {
     "message": "Se está ejecutando otra prueba de cadena"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Las reglas de nodos requieren una copia portátil en formato 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} sigue a v2rayN. Elige un nodo específico y guarda los cambios antes de exportar."
+  },
+  "nlOldSource": {
+    "message": "Conservado de una suscripción anterior"
+  },
+  "nodeCountOne": {
+    "message": "nodo"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "La copia debe contener una ruta de nodos independiente"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "La copia admite como máximo {limit} rutas de nodos"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "No se puede exportar «{name}». Revisa los nodos y la cadena, guarda los cambios y vuelve a intentarlo."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Ruta de nodos incompleta en la copia"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "La operación del componente auxiliar local falló. Consulte los detalles técnicos."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "El navegador ha denegado el acceso al componente local."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Instale o repare el componente auxiliar de V2Route"

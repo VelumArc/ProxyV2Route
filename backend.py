@@ -12,7 +12,6 @@ import os
 from windows_state import replace_state
 from pathlib import Path
 import local_ports
-import sqlite3
 import subprocess as S
 import sys
 import threading
@@ -85,8 +84,7 @@ def build_multi(settings=None,allow_invalid=False,strict_slots=None,location=Non
     ports=settings['ports']
     if set(ports)!=set(settings['buttons']):raise ValueError('线路尚未分配完整端口')
     location=location or routes.location()
-    try:data=routes.snapshot(location['selected'],discover=False)
-    except (OSError,ValueError,sqlite3.Error):data=routes.snapshot(discover=False)
+    data=routes.snapshot(location['selected'],discover=False)
     result={'log':{'loglevel':'error','access':'none'},'inbounds':[],'outbounds':[],
             'routing':{'domainStrategy':'AsIs','rules':[]}}
     statuses={}
@@ -153,7 +151,7 @@ class Controller:
             return {'ok':healthy,'running':running,'pid':self.child.pid if self.child else None,
               'helper_pid':os.getpid(),'ports':dict(self.ports),'relocated':dict(self.relocated) if self.ports else {},'slots':slots,'error':issue,'idle':idle}
     def combined(self):
-        with self.lock:return {'ok':True,'status':self.status(),'catalog':routes.catalog(),'capabilities':{'explicitChains':True,'chainProbe':True,'bulkReleaseSlots':True}}
+        with self.lock:return {'ok':True,'status':self.status(),'catalog':routes.catalog(),'capabilities':{'explicitChains':True,'chainProbe':True,'bulkReleaseSlots':True,'guardedHostSettings':True}}
     def validate(self,config,core):
         path=PRIVATE/'candidate.json';atomic_json(path,config)
         check=S.run([str(core),'run','-test','-config',str(path)],cwd=core.parent,
@@ -246,7 +244,20 @@ class Controller:
     def host_settings(self,value):
         from core_manager import settings_lock
         with self.lock, settings_lock(routes.HOST_SETTINGS):
-            if not isinstance(value,dict) or set(value)-{'v2raynRoot','corePath'} or any(not isinstance(v,str) or len(v)>1024 or '\0' in v for v in value.values()):
+            def valid(paths):
+                return (isinstance(paths,dict) and set(paths)<={'v2raynRoot','corePath'} and
+                        all(isinstance(v,str) and len(v)<=1024 and '\0' not in v for v in paths.values()))
+            if isinstance(value,dict) and 'expected' in value:
+                # Check only the fields that this editor changed under the same
+                # lock as the write. Older clients still send a plain patch.
+                value=dict(value)
+                expected=value.pop('expected')
+                if not valid(value) or not valid(expected) or set(expected)!=set(value):
+                    raise ValueError('Invalid companion settings / 本地组件设置无效')
+                current=routes.host_settings(routes.location())
+                if any((current.get(k) or '')!=v for k,v in expected.items()):
+                    raise routes.route_error('ROUTE_REVISION_CONFLICT','Connection settings changed. Refresh first / 连接设置已更改，请先刷新')
+            if not valid(value):
                 raise ValueError('Invalid companion settings / 本地组件设置无效')
             candidate=json.loads(routes.HOST_SETTINGS.read_text(encoding='utf-8')) if routes.HOST_SETTINGS.exists() else {}
             if value.get('v2raynRoot'):
@@ -325,10 +336,20 @@ class Controller:
             if not isinstance(value,dict) or value.get('revision')!=old['revision']:raise ValueError('设置已在另一窗口修改，请重新打开设置')
             order=value.get('groups');catalog=routes.catalog();populated={r['group_id'] for r in catalog['routes'] if r['value']!='follow'}
             valid=populated|{g['id'] for g in catalog.get('groups',[])}
-            if not isinstance(order,list) or any(not isinstance(g,str) for g in order) or len(order)!=len(set(order)) or not populated.issubset(set(order)) or not set(order).issubset(valid):raise ValueError('分组列表已变化，请重新打开设置后排序')
-            # Older pickers only submit populated groups. Keep empty local
-            # groups in the shared order without making those pickers fail.
-            order=order+[g for g in old.get('group_order',[]) if g in valid and g not in order]+sorted(valid-set(order)-set(old.get('group_order',[])))
+            if not isinstance(order,list) or any(not isinstance(g,str) for g in order):
+                raise ValueError('分组列表已变化，请重新打开设置后排序')
+            submitted=set(order)
+            if len(order)!=len(submitted) or not populated<=submitted<=valid:
+                raise ValueError('分组列表已变化，请重新打开设置后排序')
+            # A picker may omit empty groups. An unavailable external source
+            # also hides its groups temporarily. Keep their existing positions.
+            partial=bool(catalog.get('errorCode') or (catalog.get('discovery') or {}).get('error_code'))
+            previous=[g for g in old['group_order'] if g in valid or
+                      (partial and not g.startswith('local-group-'))]
+            incoming=iter(order)
+            order=[next(incoming) if g in submitted else g for g in previous]
+            order.extend(incoming)
+            order.extend(sorted(valid-set(order)))
             value=routes.normalize_settings({**old,'group_order':order,'revision':old['revision']+1})
             atomic_json(routes.SETTINGS,value)
             return self.combined()
@@ -336,9 +357,11 @@ class Controller:
 def request(command,settings=None):
     key=(PRIVATE/'control.key').read_bytes()
     with Client(PIPE,family='AF_PIPE',authkey=key) as connection:
-        connection.send_bytes(json.dumps({'command':command,'settings':settings}).encode())
+        connection.send_bytes(json.dumps({'command':command,'settings':settings},ensure_ascii=False,separators=(',',':')).encode())
         if not connection.poll(65):raise TimeoutError('线路后台没有及时响应')
-        return json.loads(connection.recv_bytes(2*1024*1024))
+        # This private pipe carries the full catalog. The browser bridge
+        # splits larger replies into bounded native messages.
+        return json.loads(connection.recv_bytes(16*1024*1024))
 
 def serve(controller,key,done):
     with Listener(PIPE,family='AF_PIPE',authkey=key) as listener:
@@ -365,7 +388,7 @@ def serve(controller,key,done):
                         elif command=='stop':controller.stopping=True;result={'ok':True,'stopped':True}
                         else:raise ValueError('Unsupported command')
                     except Exception as exc:result={'ok':False,'error':str(exc),**routes.error_info(exc)}
-                    connection.send_bytes(json.dumps(result,ensure_ascii=False).encode())
+                    connection.send_bytes(json.dumps(result,ensure_ascii=False,separators=(',',':')).encode())
             except (EOFError,OSError):pass
             if controller.stopping:done();return
 

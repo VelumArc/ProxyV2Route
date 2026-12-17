@@ -3,11 +3,13 @@
 Network work happens outside the library lock. Public replies never include
 subscription URLs, account credentials, core outbounds or raw network errors.
 """
+from collections import Counter
 import copy
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import time
@@ -73,9 +75,40 @@ def _new_group(data, name):
     return ident
 
 
+def save_references(value):
+    """Synchronize only local IDs. No listener, profile name or proxy data."""
+    _request(value, {'owner', 'ids', 'previous'})
+    previous = value.get('previous')
+    owner, ids = value.get('owner'), value.get('ids')
+    if (not isinstance(owner, str) or not re.fullmatch(r'[0-9a-f]{32}', owner)
+            or previous is not None and (not isinstance(previous, str) or not re.fullmatch(r'[0-9a-f]{32}', previous))
+            or not isinstance(ids, list) or len(ids) > MAX_TOTAL
+            or any(not isinstance(node, str) or not re.fullmatch(r'local-[a-zA-Z0-9_-]{1,122}', node) for node in ids)):
+        _error('INVALID_LIBRARY_REQUEST')
+    _secure()
+    with store.locked():
+        data = store.read()
+        refs = store.read_references()
+        retained = sorted(set(ids).intersection(data['nodes']))
+        # Two profiles copied while closed can start with the same previous
+        # owner. Each replaces that entry at most once, never the other copy.
+        # An offline edit can change every ID between startup and reconnect.
+        # The previous opaque owner (not a matching path) identifies the entry.
+        rotate = previous and previous != owner and previous in refs
+        if rotate:
+            del refs[previous]
+        if rotate or retained != refs.get(owner, []):
+            if retained:
+                refs[owner] = retained
+            else:
+                refs.pop(owner, None)
+            store.write_references(refs)
+    return {'count': len(retained)}
+
+
 def _refs():
     import routes
-    values = set()
+    values = {key for ids in store.read_references().values() for key in ids}
     for item in routes.load_settings()['buttons'].values():
         values.update(v.removeprefix('node:') for v in [item.get('route', ''), item.get('predecessor', ''), *item.get('chain', [])] if isinstance(v, str) and v.startswith('node:'))
     return values
@@ -112,11 +145,17 @@ def state(value=None, include_catalog=True):
         _request(value, set())
     data = store.read()
     now = _now()
-    visible_nodes = [node for node in data['nodes'].values() if not node_import.is_notice_label(node.get('Remarks'))]
+    group_counts, subscription_counts = Counter(), Counter()
+    for node in data['nodes'].values():
+        if node_import.is_notice_label(node.get('Remarks')):
+            continue
+        group_counts[node.get('Subid', store.DEFAULT_GROUP)] += 1
+        if node.get('_subscription') and not node.get('_subscription_stale'):
+            subscription_counts[node['_subscription']] += 1
     groups = []
     for ident, group in store.groups(data).items():
         groups.append({'id': ident, 'name': group['name'], 'source': 'local', 'readonly': ident == store.DEFAULT_GROUP,
-                       'count': sum(node.get('Subid', store.DEFAULT_GROUP) == ident for node in visible_nodes)})
+                       'count': group_counts[ident]})
     subscriptions = []
     due = []
     for ident, item in data['subscriptions'].items():
@@ -125,14 +164,16 @@ def state(value=None, include_catalog=True):
             status = 'idle'
         public = {key: item.get(key) for key in ('name', 'group_id', 'enabled', 'interval_minutes', 'policy', 'generation', 'last_attempt', 'last_success', 'next_due', 'error_code', 'last_transport')}
         public.update(id=ident, hostname=urlsplit(item['url']).hostname, status=status,
-                      count=sum(node.get('_subscription') == ident and not node.get('_subscription_stale') for node in visible_nodes))
+                      count=subscription_counts[ident])
         subscriptions.append(public)
         if item['enabled'] and (item.get('next_due') or 0) <= now and item.get('_lease_until', 0) <= now:
             due.append(ident)
     result = {'revision': data['revision'], 'groups': groups, 'subscriptions': subscriptions, 'due': due}
     if include_catalog:
         import routes
-        result['catalog'] = routes.catalog()
+        # A concurrent browser may import during v2rayN discovery. Build the
+        # catalog from the same revision as its group and subscription counts.
+        result['catalog'] = routes.catalog(library=data)
     return result
 
 
@@ -191,15 +232,20 @@ def save(value):
         group = value.get('group_id', old.get('group_id'))
         group = _group_id(data, group) if group else _new_group(data, name)
         ident = ident or 'subscription-' + uuid.uuid4().hex
+        history = old if old.get('url') == url else {}
         item = {**old, 'name': name, 'url': url, 'group_id': group, 'enabled': enabled, 'interval_minutes': interval,
                 'policy': policy, 'generation': old.get('generation', 0) + 1, 'status': 'idle', 'error_code': '',
-                'last_attempt': old.get('last_attempt'), 'last_success': old.get('last_success'),
-                'last_transport': old.get('last_transport'), 'next_due': _now() + interval * 60000 if enabled else None,
+                'last_attempt': history.get('last_attempt'), 'last_success': history.get('last_success'),
+                'last_transport': history.get('last_transport'), 'next_due': _now() + interval * 60000 if enabled else None,
                 '_lease': '', '_lease_until': 0}
         data['subscriptions'][ident] = item
         for node in data['nodes'].values():
             if node.get('_subscription') == ident:
                 node['Subid'] = group
+                if old and old.get('url') != url:
+                    # Keep active paths usable until the new source refreshes,
+                    # but never count the old nodes as fetched from the new URL.
+                    node['_subscription_stale'] = True
         store.write(data)
     return {**state(), 'created_id': ident}
 
@@ -212,7 +258,7 @@ def context(value):
     item = store.read()['subscriptions'].get(value.get('id'))
     if not item:
         _error('SUBSCRIPTION_NOT_FOUND')
-    return {'url': item['url'], 'generation': item['generation'], 'policy': item['policy']}
+    return {'url': item['url'], 'generation': item['generation'], 'policy': item['policy'], 'savedNodeRefs': True}
 
 
 def remove(value):
@@ -240,7 +286,43 @@ def remove(value):
     return state()
 
 
-def import_links(value):
+def _reuse_moved_nodes(current, incoming, group):
+    # Removing a group preserves IDs. A backup can also have an ID from
+    # another allocator. Reuse a unique exact match without changing its ID.
+    names = {node['Remarks'] for key, node in incoming.items() if key not in current}
+    if not names:
+        return incoming
+    import routes
+    def identity(node):
+        try:
+            outbound = routes.translate(node, 'independent', {'CoreBasicItem': {}, 'Inbound': []})
+            return node['Remarks'], json.dumps(outbound, sort_keys=True, allow_nan=False)
+        except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
+            return None
+
+    matches = {}
+    for key, node in current.items():
+        if (node.get('Subid', store.DEFAULT_GROUP) != group or node.get('Remarks') not in names
+                or node.get('_source') != 'local' or node.get('_subscription') or node.get('IndexId') != key):
+            continue
+        signature = identity(node)
+        if signature:
+            matches[signature] = key if signature not in matches else None
+    if not matches:
+        return incoming
+    result = {}
+    for key, node in incoming.items():
+        old = matches.get(identity(node)) if key not in current else None
+        if old and old not in incoming:
+            # Keep metadata from the restored record, but adopt this node so
+            # another window cannot roll it back after an explicit import.
+            key, node = old, dict(current[old])
+            node.pop('_profileBundle', None)
+        result[key] = node
+    return result
+
+
+def import_links(value, *, include_state=False):
     """Import into an existing group or atomically create a named group."""
     _request(value, {'text', 'group_id', 'group_name', 'revision'})
     if 'group_name' in value and 'group_id' in value:
@@ -261,12 +343,17 @@ def import_links(value):
                 updated[node['IndexId']] = node
             incoming = updated
         current = data['nodes']
+        if not group_name:
+            incoming = _reuse_moved_nodes(current, incoming, group)
         if len(set(current) | set(incoming)) > MAX_TOTAL:
             _error('NODE_LIMIT')
         result = {'added': len(set(incoming) - set(current)), 'updated': len(set(incoming) & set(current)), 'ids': list(incoming)}
         data['nodes'] = {**current, **incoming}
         store.write(data)
-    return {'import_result': result, 'catalog': state()['catalog'],
+    # Return the same snapshot to the node library. A second read could fail
+    # after a successful commit or mix a newer revision with older routes.
+    snapshot = state()
+    return {**(snapshot if include_state else {'catalog': snapshot['catalog']}), 'import_result': result,
             **({'created_group_id': group} if group_name is not None else {})}
 
 
@@ -380,10 +467,11 @@ def refresh(value, fetcher=net.fetch, validator=_validate_nodes):
 
 
 def handle(command, settings=None):
-    handlers = {'libraryGroups': groups, 'subscriptionSave': save,
+    handlers = {'profileNodeRefs': save_references, 'libraryGroups': groups, 'subscriptionSave': save,
                 'subscriptionRemove': remove, 'subscriptionRefresh': refresh,
                 'subscriptionState': state, 'subscriptionContext': context,
-                'libraryImport': import_links, 'importLinks': import_links, 'removeNode': remove_node}
+                'libraryImport': lambda value: import_links(value, include_state=True),
+                'importLinks': import_links, 'removeNode': remove_node}
     if command not in handlers:
         _error('INVALID_LIBRARY_COMMAND')
     return handlers[command]({} if settings is None else settings)

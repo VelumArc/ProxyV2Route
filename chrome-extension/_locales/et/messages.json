@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Ühendatud · Tühikäik"
   },
+  "routeNotReady": {
+    "message": "Puhverserveri marsruut pole valmis"
+  },
   "bypass": {
     "message": "Möödasõiduloend"
   },
@@ -1035,7 +1038,7 @@
     "message": "Vahetamine…"
   },
   "updatedElsewhere": {
-    "message": "Seda profiili muudeti teises aknas. Enne salvestamist avage see uuesti."
+    "message": "Profiili muudeti teises aknas. Kopeeri vajalikud muudatused ja vali uuesti laadimiseks „Tühista“."
   },
   "choose": {
     "message": "Valige"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Sõlmereeglid vajavad vormingu 3 teisaldatavat varukoopiat"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} järgib v2rayN-i valikut. Vali enne eksportimist kindel sõlm ja salvesta muudatused."
+  },
+  "nlOldSource": {
+    "message": "Säilitatud eelmisest tellimusest"
+  },
+  "nodeCountOne": {
+    "message": "sõlm"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Varukoopia peab sisaldama sõltumatut sõlmeteed"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Varukoopia toetab kuni {limit} sõlmeteed"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Profiili {name} ei saa eksportida. Kontrolli sõlmi ja ahelat, salvesta muudatused ja proovi uuesti."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Varukoopia sõlmetee on puudulik"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "Kohaliku kaasrakenduse toiming ebaõnnestus. Vaata tehnilisi üksikasju."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Brauser keelas juurdepääsu kohalikule komponendile."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Paigalda või paranda V2Route Companion"

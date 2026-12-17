@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Connesso · Inattivo"
   },
+  "routeNotReady": {
+    "message": "Percorso proxy non pronto"
+  },
   "bypass": {
     "message": "Elenco esclusi"
   },
@@ -1035,7 +1038,7 @@
     "message": "Cambio…"
   },
   "updatedElsewhere": {
-    "message": "Questo profilo è stato modificato in un'altra finestra. Riaprilo prima di salvare."
+    "message": "Il profilo è cambiato in un’altra finestra. Copia le modifiche che vuoi conservare e scegli «Annulla» per ricaricarlo."
   },
   "choose": {
     "message": "Scegli"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Le regole dei nodi richiedono un backup portabile in formato 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} segue v2rayN. Scegli un nodo specifico e salva le modifiche prima di esportare."
+  },
+  "nlOldSource": {
+    "message": "Mantenuto da un abbonamento precedente"
+  },
+  "nodeCountOne": {
+    "message": "nodo"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "Il backup deve contenere un percorso di nodi indipendente"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "Il backup supporta al massimo {limit} percorsi di nodi"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Impossibile esportare «{name}». Controlla i nodi e la catena, salva e riprova."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Percorso del backup dei nodi incompleto"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "L'operazione del componente locale non è riuscita. Consulta i dettagli tecnici."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Il browser ha negato l’accesso al componente locale."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Installa o ripara V2Route Companion"

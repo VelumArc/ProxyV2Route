@@ -102,12 +102,12 @@ def _clash(value):
         return formats.parse_object(value)
     shared = {'name', 'type', 'server', 'port', 'udp', 'network', 'tls', 'servername', 'sni',
               'client-fingerprint', 'alpn', 'skip-cert-verify', 'ws-opts', 'grpc-opts'}
-    if value.get('skip-cert-verify'):
+    if formats.flag(value.get('skip-cert-verify')):
         raise FormatError('UNSUPPORTED_OPTIONS')
     address = node_import.host(value.get('server'))
     port = node_import.integer(value.get('port'), 'port', 1, 65535)
     label = node_import.text(value.get('name') or str(kind).upper() + ' proxy', 'name', 200)
-    options = {'type': value.get('network') or 'tcp', 'security': 'tls' if value.get('tls') else 'none'}
+    options = {'type': value.get('network') or 'tcp', 'security': 'tls' if formats.flag(value.get('tls')) else 'none'}
     if value.get('servername') or value.get('sni'):
         options['sni'] = value.get('servername') or value['sni']
     if value.get('client-fingerprint'):
@@ -188,7 +188,7 @@ def parse(value):
         value = re.sub(r'^```(?:json|ya?ml|text)?\s*\n', '', value, flags=re.I)
         value = re.sub(r'\n```\s*$', '', value).strip()
     try:
-        if value.startswith(('{', '[')):
+        if formats.looks_like_json(value):
             data = json.loads(value, object_pairs_hook=node_import.unique_object, parse_constant=lambda _: (_ for _ in ()).throw(FormatError()))
         elif re.search(r'(?m)^\s*(?:proxies|proxy-providers)\s*:', value):
             data = _yaml(value)

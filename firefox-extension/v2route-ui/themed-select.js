@@ -59,6 +59,9 @@
       if(trigger.disabled||control.hidden||!trigger.getClientRects().length)close();
     }
     function rebuild(){
+      // Keep the focused value across a live refresh, never its old row.
+      const focused=opened===api?rows[active]?.element.dataset.value:undefined;
+      active=-1;trigger.removeAttribute('aria-activedescendant');
       menu.replaceChildren();let group=null;
       rows=Array.from(select.options,(option,index)=>{
         if(option.parentElement.tagName==='OPTGROUP'&&option.parentElement!==group){group=option.parentElement;const title=node('div','themed-select-group');title.textContent=group.label;title.setAttribute('role','presentation');menu.append(title);}
@@ -66,7 +69,7 @@
         element.id=id+'-option-'+index;element.setAttribute('role','option');element.dataset.value=option.value;element.hidden=option.hidden;name.textContent=option.label;check.setAttribute('aria-hidden','true');element.append(name,check);menu.append(element);
         element.addEventListener('pointermove',()=>{if(opened===api){menu.dataset.inputMode='pointer';focusOption(index,false);}});element.addEventListener('click',event=>{event.preventDefault();choose(index);});
         return{option,element,disabled:false};
-      });sync();if(opened===api){position();focusOption(select.selectedIndex);}
+      });sync();if(opened===api){position();focusOption(rows.findIndex(row=>row.option.value===focused));}
     }
     trigger.addEventListener('click',event=>{event.preventDefault();menu.dataset.inputMode='pointer';opened===api?close():open();});
     trigger.addEventListener('keydown',event=>{

@@ -16,7 +16,7 @@ FILES += ('node_measure.py','library_store.py','subscriptions.py','subscription_
 FILES += ('vendor-html/package.json','vendor-html/package-lock.json','vendor-html/entry.js','vendor-html/build.mjs','vendor-html/README.md')
 FILES += ('LICENSE','build_country.py','assets/ip-country-4.zlib','assets/ip-country-6.zlib')
 FILES += ('windows_state.py','local_ports.py','tests/test_windows_bindings.py','tests/test_dynamic_ports.cjs','tests/test_browser_package.py')
-FILES += ('tests/test_protocol_compatibility.py','tests/test_exit_country.cjs','tests/test_companion_setup.cjs')
+FILES += ('tests/test_protocol_compatibility.py','tests/test_exit_country.cjs','tests/test_companion_setup.cjs','tests/test_native_catalog.py','tests/test_interaction_state.cjs')
 OPTIONAL_SOURCE=('node_import.py','render_ui_icons.py')
 EXT_ROOT=('manifest.json','v2route-background.js','v2route-library.js','v2route-tool-cache.js','v2route-validation.js','LICENSE','COPYING','NOTICES.md','v2route-assets/FLAG-ICONS-LICENSE','v2route-assets/PROVENANCE.json')
 # Explicit locales contain manifest descriptions and bundled UI translations.

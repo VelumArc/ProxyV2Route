@@ -33,13 +33,13 @@ body:not(.popup-body) :is(input,select,textarea):focus-visible{outline:2px solid
 .sidebar .brand.brand-integrated>small{position:absolute;left:86px;top:59px;font-size:12px;line-height:1.3;color:var(--muted,#60769a)}
 html.popup-document .popup-header>.brand-symbol{position:absolute;left:12px;top:8px;width:72px;height:72px;max-width:none;pointer-events:none}
 html.popup-document .popup-header>.popup-wordmark{position:absolute;left:98px;top:19px;font-size:22px;pointer-events:none}
-html.popup-document .popup-header .popup-brand-caption{position:absolute;left:76px;top:58px}
+html.popup-document .popup-header{display:grid;grid-template-columns:fit-content(88px) minmax(0,1fr);align-items:center;gap:12px;padding:47px 12px 0 76px}
+html.popup-document .popup-header .popup-brand-caption{min-width:0;overflow-wrap:anywhere}
 html.popup-document .popup-header #popup-intro{font-size:11px;line-height:16px;margin:0;color:var(--connection-caption,#29476a);font-weight:500}
 html.popup-document .popup-actions #popup-settings>img{width:20px;height:20px;content:url('icons/popup-settings-light.svg');filter:none}
 html.popup-document[data-theme=dark] .popup-actions #popup-settings>img{content:url('icons/popup-settings.svg');filter:brightness(0) invert(79%)}
 @media(prefers-color-scheme:dark){html.popup-document[data-theme=auto] .popup-actions #popup-settings>img{content:url('icons/popup-settings.svg');filter:brightness(0) invert(79%)}}
-html.popup-document .popup-header #popup-connection{left:143px;right:12px;top:56px;gap:8px;min-height:20px;padding:0}
-html.popup-document[lang=en] .popup-header #popup-connection{left:156px;gap:7px}
+html.popup-document .popup-header #popup-connection{position:static;gap:7px;min-height:20px;padding:0}
 html.popup-document .popup-header #popup-current{font-size:12px;line-height:17px;color:var(--connection-text,#19365f)}
 html.popup-document .popup-header .local-dot{width:8px;height:8px;min-width:8px;flex-basis:8px;margin:0}
 html.popup-document .popup-header .popup-current .popup-icon-slot{width:19px;min-width:19px;flex-basis:19px}

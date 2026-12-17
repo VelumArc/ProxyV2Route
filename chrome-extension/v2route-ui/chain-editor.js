@@ -6,14 +6,22 @@
     const modeNames={simple:'base',predecessor:'predecessor',custom:'chain'},views={base:'simple',predecessor:'predecessor',chain:'custom'};
     const memory=modeMemory||{version:1,active:modeNames[draft?.view]||(Array.isArray(initial)?'chain':getLegacyPredecessor()==='none'?'base':'predecessor'),base:{route:getRoute()},predecessor:{route:getRoute(),predecessor:draft?.predecessor??getLegacyPredecessor()},chain:{route:getRoute(),chain:draft?.items||initial||[]}};
     let view=views[memory.active],custom=view==='custom',items=memory.chain.chain.map(value=>({id:crypto.randomUUID(),value})),pickers=[],generation=0,testing=false,stopping=false,destroyed=false;
+    // Older profiles can have "follow" as the unused initial value. A real
+    // selection of the same entry must survive mode changes and a save.
+    function selectExit(){
+      const mode=modeNames[view];
+      if(mode==='base'||memory.explicitExits?.includes(mode))return;
+      memory.explicitExits=[...(memory.explicitExits||[]),mode].sort();
+    }
+    if(view!=='simple'&&getRoute()==='follow'&&memory.base.route.startsWith('node:'))selectExit();
     function remember(){
       const active=modeNames[view],route=getRoute();
-      if(active==='base'&&route.startsWith('node:')&&route!==memory.base.route){
+      if(active==='base'&&(route==='follow'||route.startsWith('node:'))&&route!==memory.base.route){
         // Only untouched exits track a new base. Keep independent choices and
         // configured paths, including IDs temporarily absent from the catalog.
         const previous=memory.base.route,pre=memory.predecessor,chain=memory.chain;
-        if(pre.route===previous&&pre.predecessor==='none')pre.route=route;
-        if(chain.route===previous&&!chain.chain.length)chain.route=route;
+        if(!memory.explicitExits?.includes('predecessor')&&pre.route===previous&&pre.predecessor==='none')pre.route=route;
+        if(!memory.explicitExits?.includes('chain')&&chain.route===previous&&!chain.chain.length)chain.route=route;
       }
       memory.active=active;
       memory[active]={route,...(custom?{chain:items.map(item=>item.value)}:view==='predecessor'?{predecessor:getLegacyPredecessor()}:{})};
@@ -22,7 +30,7 @@
       if(view===next)return;remember();view=next;custom=view==='custom';memory.active=modeNames[view];const saved=memory[memory.active];
       // Older profiles may still contain the initial follow/empty placeholder.
       const placeholder=!saved.route||saved.route==='follow'&&(custom||saved.predecessor==='none');
-      const reuse=view!=='simple'&&placeholder&&memory.base.route.startsWith('node:');
+      const reuse=view!=='simple'&&placeholder&&!memory.explicitExits?.includes(memory.active)&&memory.base.route.startsWith('node:');
       setRoute(reuse?memory.base.route:saved.route);
       setLegacyPredecessor(view==='predecessor'?saved.predecessor:'none');
       if(custom)items=saved.chain.map(value=>({id:crypto.randomUUID(),value}));
@@ -93,21 +101,34 @@
       const target=index===choices()?.length?landing:custom?list.children[index]:legacy.element;
       if(target){target.dataset.chainState=state;const label=target===landing?exitStatus:target.querySelector('.chain-hop-state');if(label)label.textContent=text;}
     }
-    function draw(){
+    function draw(keepHops=false){
       host.classList.toggle('has-proxy-sequence',view==='predecessor'||(custom&&items.length>0));
-      pickers.forEach(p=>p.destroy());pickers=[];list.replaceChildren();legacy.element.hidden=view!=='predecessor';list.hidden=!custom;tools.hidden=!custom;title.hidden=!custom;bar.hidden=!custom;shell.dataset.mode=view;landing.dataset.routeView=view;badge.hidden=view==='simple';exitStatus.hidden=!custom;exitHeading.textContent=t(view==='custom'?'chainEgress':view==='predecessor'?'chainExit':'chainBase');
+      if(!keepHops){pickers.forEach(p=>p.destroy());pickers=[];list.replaceChildren();}
+      legacy.element.hidden=view!=='predecessor';list.hidden=!custom;tools.hidden=!custom;title.hidden=!custom;bar.hidden=!custom;shell.dataset.mode=view;landing.dataset.routeView=view;badge.hidden=view==='simple';exitStatus.hidden=!custom;exitHeading.textContent=t(view==='custom'?'chainEgress':view==='predecessor'?'chainExit':'chainBase');
       base.setAttribute('aria-pressed',String(view==='simple'));pre.setAttribute('aria-pressed',String(view==='predecessor'));multi.setAttribute('aria-pressed',String(custom));
       add.disabled=!capable()||testing;test.disabled=!valid()||testing;base.disabled=testing;pre.disabled=testing;multi.disabled=!capable()||testing;
       if(!capable())status.textContent=t('chainUpgrade');
       const available=names();
-      if(custom){
+      if(custom&&keepHops){
+        const next=catalog();
+        for(const [index,picker] of pickers.entries()){
+          const value=items[index].value;
+          picker.update(next,value||'unselected');
+          if(value&&!available.has(value)){
+            const card=list.children[index];card.dataset.chainState='error';card.querySelector('.chain-hop-state').textContent=t('chainMissing');
+          }
+        }
+      }else if(custom){
         items.forEach((item,index)=>{
           const card=el('section','editor-panel chain-hop proxy-row'),head=el('div','editor-panel-header chain-hop-header'),icon=layerIcon(index===0),role=el('h3','',t(index===0?'chainEntry':'chainTransit')+(index<2?'':' '+index)),state=el('span','chain-hop-state'),remove=el('button','chain-remove','×'),body=el('div','editor-panel-body'),pickerHost=el('div');
           remove.type='button';remove.title=t('remove');remove.setAttribute('aria-label',t('remove')+' '+(index+1));head.append(icon,role);body.append(pickerHost);card.append(head,body,state,remove,connector());list.append(card);
           if(item.value&&!available.has(item.value)){card.dataset.chainState='error';state.textContent=t('chainMissing');}
           else state.textContent=t('chainUntested');
-          remove.onclick=()=>{items=items.filter(x=>x.id!==item.id);publish();draw();};
-          const picker=new RoutePicker(pickerHost,{catalog:catalog(),hiddenValues,value:item.value||'unselected',placeholder:t('chainChooseNode'),onChange:r=>{item.value=r.value;publish();draw();},onRefresh:async()=>{await refreshCatalog();return{catalog:catalog()};},onOrder:async(order,revision)=>{await onOrder(order,revision);return{catalog:catalog()};},onError:()=>{}});pickers.push(picker);
+          remove.onclick=()=>{
+            items.splice(index,1);publish();draw();
+            (list.children[Math.min(index,items.length-1)]?.querySelector('.route-trigger')||add).focus();
+          };
+          const picker=new RoutePicker(pickerHost,{catalog:catalog(),hiddenValues,value:item.value||'unselected',placeholder:t('chainChooseNode'),onChange:r=>{item.value=r.value;publish();draw();list.children[index]?.querySelector('.route-trigger')?.focus({preventScroll:true});},onRefresh:async()=>{await refreshCatalog();return{catalog:catalog()};},onOrder:async(order,revision)=>{await onOrder(order,revision);return{catalog:catalog()};},onError:()=>{}});pickers.push(picker);
         });
       }
       if(custom&&!exitStatus.textContent)exitStatus.textContent=t('chainUntested');
@@ -142,7 +163,13 @@
     test.onclick=diagnose;stop.onclick=()=>{stopping=true;stop.disabled=true;status.textContent=t('chainStopping');};
     const hidden=()=>{if(document.hidden)stopping=true;};document.addEventListener('visibilitychange',hidden);
     draw();
-    return{capture(){remember();return{view,seeded:true,predecessor:memory.predecessor.predecessor,items:memory.chain.chain.slice()};},refresh(){if(destroyed)return;invalidate();draw();},diagnose,destroy(){destroyed=true;stopping=true;generation++;pickers.forEach(p=>p.destroy());document.removeEventListener('visibilitychange',hidden);modeLabel.remove();modes.remove();preview.remove();previewByIndex.clear();previewResults.clear();badge.remove();exitStatus.remove();landingLink.remove();legacyLink.remove();host.classList.remove('has-proxy-sequence');}};
+    return{selectExit,capture(){remember();return{view,seeded:true,predecessor:memory.predecessor.predecessor,items:memory.chain.chain.slice()};},refresh(orderOnly=false){
+      if(destroyed)return;
+      if(orderOnly){const next=catalog();for(const p of pickers)p.update(next,p.value);return;}
+      // A catalog or exit refresh does not alter the hop list. Keep its
+      // pickers mounted so the open search, selection and focus survive.
+      invalidate();draw(true);
+    },diagnose,destroy(){destroyed=true;stopping=true;generation++;pickers.forEach(p=>p.destroy());document.removeEventListener('visibilitychange',hidden);modeLabel.remove();modes.remove();preview.remove();previewByIndex.clear();previewResults.clear();badge.remove();exitStatus.remove();landingLink.remove();legacyLink.remove();host.classList.remove('has-proxy-sequence');}};
   }
   root.V2RChainEditor=Object.freeze({mount});
 })(globalThis);

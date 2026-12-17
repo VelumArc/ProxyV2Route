@@ -666,7 +666,7 @@
     "message": "Profilok"
   },
   "nodes": {
-    "message": "Node Library"
+    "message": "Csomóponttár"
   },
   "settings": {
     "message": "Beállítások"
@@ -799,6 +799,9 @@
   },
   "connectedIdle": {
     "message": "Csatlakoztatva · Tétlen"
+  },
+  "routeNotReady": {
+    "message": "A proxy útvonala nem áll készen"
   },
   "bypass": {
     "message": "Kikerülési lista"
@@ -1035,7 +1038,7 @@
     "message": "Váltás…"
   },
   "updatedElsewhere": {
-    "message": "Ez a profil egy másik ablakban módosult. Mentés előtt nyissa meg újra."
+    "message": "A profil egy másik ablakban módosult. Másolja ki a megtartandó módosításokat, majd válassza a Mégse gombot az újratöltéshez."
   },
   "choose": {
     "message": "Válasszon"
@@ -1359,7 +1362,7 @@
     "message": "Láncbejegyzés"
   },
   "chainTransit": {
-    "message": "Bridge Node"
+    "message": "Köztes csomópont"
   },
   "chainUntested": {
     "message": "Nincs tesztelve"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "A csomópontszabályokhoz 3-as formátumú hordozható biztonsági mentés szükséges"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "A(z) {profiles} a v2rayN beállítását követi. Exportálás előtt válasszon egy konkrét csomópontot, és mentse a módosításokat."
+  },
+  "nlOldSource": {
+    "message": "Korábbi előfizetésből megtartva"
+  },
+  "nodeCountOne": {
+    "message": "csomópont"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "A biztonsági mentésnek önálló csomópontútvonalat kell tartalmaznia"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "A biztonsági mentés legfeljebb {limit} csomópontútvonalat támogat"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "A(z) {name} nem exportálható. Ellenőrizze a csomópontokat és a láncot, mentse a módosításokat, majd próbálja újra."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Hiányos csomópontútvonal a biztonsági mentésben"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "A helyi kísérőalkalmazás művelete sikertelen. Tekintse meg a műszaki részleteket."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "A böngésző megtagadta a hozzáférést a helyi összetevőhöz."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Telepítse vagy javítsa a V2Route Companion alkalmazást"

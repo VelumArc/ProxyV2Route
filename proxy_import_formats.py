@@ -279,13 +279,18 @@ def hysteria_uri(u,address,options,label):
 def parse_uri(link):
     # Scheme-less vendor account lines have a documented HTTP default.
     if '://' not in link:
-        if '@' in link:link='http://'+link
-        else:
-            m=re.fullmatch(r'(\[[^\]]+\]|[^:\s]+):(\d+)(?::([^:]+):(.*))?',link)
-            if not m:fail('Expected a proxy link or host:port:user:password','请填写代理链接或 地址:端口:账号:密码')
+        # An @ in the password of host:port:user:password belongs to that
+        # field. Treat the server and port as a pair before parsing userinfo.
+        m=re.fullmatch(r'(\[[^\]]+\]|[^:@/?#\s]+):(\d+)(?::([^:]*):(.*))?',link)
+        if m:
             from urllib.parse import quote
-            login=(quote(m[3],safe='')+':'+quote(m[4],safe='')+'@') if m[3] is not None else ''
+            if m[3] is not None and (not m[3] or not m[4]):
+                fail('Both username and password are required','账号和密码须同时填写')
+            # Preserve existing percent escapes for credential() to decode once.
+            login=(quote(m[3],safe='%')+':'+quote(m[4],safe='%')+'@') if m[3] is not None else ''
             link='http://'+login+m[1]+':'+m[2]
+        elif '@' in link:link='http://'+link
+        else:fail('Expected a proxy link or host:port:user:password','请填写代理链接或 地址:端口:账号:密码')
     scheme=link.split('://',1)[0].lower()
     if scheme in ('socks4','socks4a'):
         fail('SOCKS4 is browser-manual only; bundled core supports SOCKS5','SOCKS4 请用浏览器手动代理；随包核心仅支持 SOCKS5')
@@ -353,7 +358,7 @@ def hysteria_object(value, address, port, name):
            'obfs-max-packet-size':'maxPacketSize'}
     api().unknown_fields(value,{'name','remarks','type','protocol','scheme','server','host','address',
         'port','server_port','password','udp','alpn','skip-cert-verify','up','down',*names})
-    if value.get('skip-cert-verify'):
+    if flag(value.get('skip-cert-verify')):
         fail('Certificate verification must remain enabled','必须保留证书验证')
     options={}
     for key,target in names.items():
@@ -379,6 +384,14 @@ def hysteria_object(value, address, port, name):
     return parse_uri(f'hy2://{secret}@{host}:{port}?'+urlencode(options)+'#'+quote(label,safe=''))
 
 
+def flag(value):
+    """Accept explicit account-file booleans, including quoted YAML scalars."""
+    if isinstance(value, str):value=value.strip().casefold()
+    if value is None or value in ('', '0', 'false') or type(value) in (int,bool) and value==0:return False
+    if value in ('1', 'true') or type(value) in (int,bool) and value==1:return True
+    fail('Expected a boolean option','请使用明确的布尔选项')
+
+
 def parse_object(value):
     if not isinstance(value,dict):fail('Expected a proxy object','请提供代理对象')
     if 'protocol' in value and 'settings' in value:
@@ -399,9 +412,9 @@ def parse_object(value):
         login=quote(username,safe='')+':'+quote(password,safe='')+'@' if username or password else ''
         address=api().host(address);address='['+address+']' if ':' in address else address
         options={}
-        if value.get('tls'):options['security']='tls'
+        if flag(value.get('tls')):options['security']='tls'
         if value.get('sni'):options['sni']=value['sni']
-        if value.get('skip-cert-verify'):options['insecure']='1'
+        if flag(value.get('skip-cert-verify')):options['insecure']='1'
         return parse_uri(kind+'://'+login+address+':'+str(port)+('?' + urlencode(options) if options else '')+'#'+quote(name))
     if kind=='shadowsocks':
         api().unknown_fields(value,{'type','protocol','server','address','port','server_port','cipher','method','password','name','remarks','udp'})
@@ -409,12 +422,18 @@ def parse_object(value):
     fail('Use a share link or Xray outbound JSON for this proxy object','此代理对象请使用分享链接或 Xray 出站 JSON')
 
 
+def looks_like_json(value):
+    # A URL list may start with a bracketed IPv6 address, even in a one-line file.
+    return value.startswith('{') or value.startswith('[') and not re.match(
+        r'^\[[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*\]:\d+(?:$|[:\s])',value)
+
+
 def parse_document(value):
-    value=value.strip()
+    value=value.strip().lstrip('\ufeff').strip()
     if value.startswith('```'):
         value=re.sub(r'^```(?:json|text)?\s*\n','',value,flags=re.I)
         value=re.sub(r'\n```\s*$','',value).strip()
-    if value.startswith(('{','[')):
+    if looks_like_json(value):
         try:data=json.loads(value,object_pairs_hook=api().unique_object,parse_constant=lambda _:fail('Nonfinite JSON number','JSON 数值无效'))
         except (json.JSONDecodeError,RecursionError):fail('Invalid proxy JSON','代理 JSON 无效')
         if isinstance(data,dict) and 'outbounds' in data:data=data['outbounds']
@@ -425,7 +444,7 @@ def parse_document(value):
         return values
     if '://' not in value and re.fullmatch(r'[A-Za-z0-9_+/=\s-]+',value):
         try:
-            decoded=api().b64(re.sub(r'\s','',value))
-            if '://' in decoded:return [x.strip() for x in decoded.splitlines() if x.strip()]
+            decoded=api().b64(re.sub(r'\s','',value)).lstrip('\ufeff').strip()
+            if ':' in decoded:return [x.strip() for x in decoded.splitlines() if x.strip()]
         except ValueError:pass
     return [line.strip() for line in value.splitlines() if line.strip()]

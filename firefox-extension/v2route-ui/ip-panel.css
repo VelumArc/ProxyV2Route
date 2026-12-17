@@ -159,77 +159,49 @@
   padding-inline: 10px;
 }
 
-/* MTR keeps hop/metrics columns compact so long addresses never widen the
- * desktop card; the scroll container handles narrower windows. */
-.ip-tools-layout .ip-network-card .network-mtr-table { table-layout:fixed; min-width:832px; }
-.ip-tools-layout .ip-network-card .network-mtr-table th,
-.ip-tools-layout .ip-network-card .network-mtr-table td { overflow:hidden; text-overflow:ellipsis; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(1) { width:42px; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(2) { width:180px; max-width:180px; text-align:left; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(3) { width:90px; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(4),
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(5) { width:80px; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(n+6) { width:90px; }
+/* Keep every provider field usable when the port and translated labels are visible. */
+@media (max-width: 840px) {
+  .ip-tool-dialog[data-kind=pingpe] .ip-tool-body { overflow: auto; }
+  .ip-pingpe .ip-pingpe-controls { flex-wrap: wrap; align-items: end; }
+  .ip-pingpe .ip-pingpe-controls label { flex-direction: column; align-items: stretch; }
+  .ip-pingpe .ip-pingpe-target { flex: 1 0 100%; }
+  .ip-pingpe .ip-pingpe-method, .ip-pingpe .ip-pingpe-port { flex: 1 1 100px; }
+  .ip-pingpe .ip-pingpe-method .themed-select, .ip-pingpe .ip-pingpe-port input { width: 100%; }
+  .ip-pingpe .ip-pingpe-controls > button { flex: 1 0 auto; white-space: normal; min-height: 44px; height: auto; }
+}
 
 /* The report and tools share their natural grid-row height. */
 .ip-tools-layout > .ip-check-card,
 .ip-tools-layout > .ip-side-column { align-self:stretch; }
 .ip-tools-layout > .ip-side-column { align-content:stretch; grid-template-rows:1fr; }
 .ip-tools-layout > .ip-side-column > .ip-links-card { align-self:stretch; }
-.ip-tools-layout .ip-brief { margin:0; color:var(--support-ink,var(--muted)); font-size:12px; line-height:1.6; white-space:nowrap; }
+.ip-tools-layout .ip-brief { margin:0; color:var(--support-ink,var(--muted)); font-size:12px; line-height:1.6; white-space:normal; overflow-wrap:anywhere; }
 .ip-side-column .ip-tools-brief { margin-top:14px; }
 
 .ip-tools-layout .ip-check-card .ip-check-toolbar { grid-template-columns:minmax(0,1fr) 288px; grid-template-areas:'context context' 'summary controls'; align-items:start; gap:8px 18px; }
-.ip-tools-layout .ip-check-toolbar .ip-context-block { display:flex; grid-area:context; min-width:0; gap:10px; align-items:center; }
+.ip-tools-layout .ip-check-toolbar .ip-context-block { display:flex; grid-area:context; min-width:0; gap:10px; align-items:center; flex-wrap:wrap; overflow-wrap:anywhere; }
 .ip-tools-layout .ip-check-toolbar .ip-context-block .ip-disclosure { margin-left:auto; }
 .ip-tools-layout .ip-check-toolbar > .ip-address-summary { grid-area:summary; }
 .ip-tools-layout .ip-check-toolbar > .ip-controls { grid-area:controls; display:grid; grid-template-columns:140px 140px; width:288px; max-width:100%; margin:0; gap:8px; }
 .ip-tools-layout .ip-check-toolbar > .ip-controls > :is(.themed-select,select,.button) { width:100%; min-width:0; }
-.ip-tools-layout .ip-check-card .ip-context { flex-wrap:nowrap; min-height:34px; }
-.ip-tools-layout .ip-check-card .ip-context .ip-small { flex:none; }
+.ip-tools-layout .ip-check-card .ip-context { flex-wrap:wrap; min-height:34px; max-width:100%; }
+.ip-tools-layout .ip-check-card .ip-context .ip-small { min-width:0; white-space:normal; }
 .ip-tools-layout .ip-check-card .ip-context strong { min-width:0; }
 .ip-tools-layout .ip-check-card .ip-disclosure { margin:0; }
 .ip-tools-layout .ip-check-card .ip-address-summary {
   box-sizing:border-box;
   width:100%;
-  height:64px;
   min-height:64px;
   align-self:start;
 }
 .ip-tools-layout .ip-check-card .ip-address-line { min-height:42px; }
 .ip-tools-layout .ip-check-card .ip-result-meta { min-height:20px; line-height:20px; margin-top:2px; }
 .ip-tools-layout .ip-check-card .ip-copy-feedback:empty { display:none; margin:0; min-height:0; }
-/* MTR compact columns: keep the address and location readable without reserving a
- * large empty spacer. Native MTR returns hop IPs only; location stays an honest
- * dash unless an upstream supplies a location field. */
-.network-mtr-table { min-width:0 !important; width:100%; }
-.network-mtr-table th:nth-child(1),.network-mtr-table td:nth-child(1) { width:4% !important; }
-.network-mtr-table th:nth-child(2),.network-mtr-table td:nth-child(2) { width:18% !important; max-width:none; }
-.network-mtr-table th:nth-child(3),.network-mtr-table td:nth-child(3) { width:7% !important; }
-.network-mtr-table th:nth-child(4),.network-mtr-table td:nth-child(4),
-.network-mtr-table th:nth-child(5),.network-mtr-table td:nth-child(5) { width:7% !important; }
-.network-mtr-table th:nth-child(6),.network-mtr-table td:nth-child(6),
-.network-mtr-table th:nth-child(7),.network-mtr-table td:nth-child(7),
-.network-mtr-table th:nth-child(8),.network-mtr-table td:nth-child(8),
-.network-mtr-table th:nth-child(9),.network-mtr-table td:nth-child(9),
-.network-mtr-table th:nth-child(10),.network-mtr-table td:nth-child(10) { width:8% !important; }
-.network-mtr-table th:nth-child(11),.network-mtr-table td:nth-child(11) { width:16% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table { min-width:0 !important; width:100%; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(1) { width:4% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(2) { width:18% !important; max-width:none; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(3) { width:7% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(4),
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(5) { width:7% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(n+6):nth-child(-n+10) { width:8% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(11) { width:16% !important; }
-
-
-/* Final compact MTR sizing: keep hop IP/location visible without a forced spacer. */
-.ip-tools-layout .ip-network-card .network-mtr-table { table-layout:fixed; min-width:0 !important; width:100% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(1) { width:4% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(2) { width:18% !important; max-width:none !important; text-align:left; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(3) { width:7% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(4),
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(5) { width:7% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(n+6):nth-child(-n+10) { width:8% !important; }
-.ip-tools-layout .ip-network-card .network-mtr-table :is(th,td):nth-child(11) { width:16% !important; text-align:left; }
+.ip-tools-layout .ip-check-card { container:ip-check / inline-size; }
+.ip-tools-layout .ip-check-toolbar .ip-controls .button { white-space:normal; overflow-wrap:anywhere; height:auto; }
+@container ip-check (max-width:600px) {
+  .ip-tools-layout .ip-check-card .ip-check-toolbar { grid-template-columns:minmax(0,1fr); grid-template-areas:'context' 'summary' 'controls'; }
+  .ip-tools-layout .ip-check-toolbar .ip-context-block .ip-disclosure { margin-inline:0; }
+  .ip-tools-layout .ip-check-card .ip-address-summary { height:auto; min-height:0; }
+  .ip-tools-layout .ip-check-toolbar > .ip-controls { grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+}

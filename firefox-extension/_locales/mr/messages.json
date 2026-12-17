@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "कनेक्ट केलेले · निष्क्रिय"
   },
+  "routeNotReady": {
+    "message": "प्रॉक्सी मार्ग तयार नाही"
+  },
   "bypass": {
     "message": "बायपास यादी"
   },
@@ -1035,7 +1038,7 @@
     "message": "स्विच करत आहे..."
   },
   "updatedElsewhere": {
-    "message": "हे प्रोफाइल दुसऱ्या विंडोमध्ये बदलले आहे. सेव्ह करण्यापूर्वी ते पुन्हा उघडा."
+    "message": "ही प्रोफाइल दुसऱ्या विंडोमध्ये बदलली आहे. ठेवायचे बदल कॉपी करा आणि पुन्हा लोड करण्यासाठी “रद्द करा” निवडा."
   },
   "choose": {
     "message": "निवडा"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "नोड नियमांसाठी स्वरूप 3 मधील पोर्टेबल बॅकअप आवश्यक आहे"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} v2rayN चे अनुसरण करते. निर्यात करण्यापूर्वी विशिष्ट नोड निवडा आणि बदल जतन करा."
+  },
+  "nlOldSource": {
+    "message": "आधीच्या सदस्यत्वातून ठेवलेले"
+  },
+  "nodeCountOne": {
+    "message": "नोड"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "बॅकअपमध्ये स्वतंत्र नोड मार्ग असणे आवश्यक आहे"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "बॅकअपमध्ये जास्तीत जास्त {limit} नोड मार्ग असू शकतात"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "{name} निर्यात करता आले नाही. नोड आणि साखळी तपासा, बदल जतन करा आणि पुन्हा प्रयत्न करा."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "बॅकअपमधील नोड मार्ग अपूर्ण आहे"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "स्थानिक सहचर घटकाची क्रिया अयशस्वी झाली. तांत्रिक तपशील पहा."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "ब्राउझरने स्थानिक घटकाचा प्रवेश नाकारला."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "V2Route सहचर घटक स्थापित करा किंवा दुरुस्त करा"

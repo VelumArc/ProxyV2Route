@@ -45,10 +45,10 @@
     "message": "Latence : faible à élevée"
   },
   "nlSortDownload": {
-    "message": "Téléchargement : de haut en bas"
+    "message": "Réception décroissante"
   },
   "nlSortUpload": {
-    "message": "Téléchargement : de haut en bas"
+    "message": "Envoi décroissant"
   },
   "nlSingle": {
     "message": "Nœud unique"
@@ -147,7 +147,7 @@
     "message": "Latence rapide"
   },
   "nlFull": {
-    "message": "Télécharger + charger"
+    "message": "Réception + envoi"
   },
   "nlTraffic": {
     "message": "Taille des données de test"
@@ -800,6 +800,9 @@
   "connectedIdle": {
     "message": "Connecté · Inactif"
   },
+  "routeNotReady": {
+    "message": "La route du proxy n’est pas prête"
+  },
   "bypass": {
     "message": "Liste de contournement"
   },
@@ -1035,7 +1038,7 @@
     "message": "Commutation…"
   },
   "updatedElsewhere": {
-    "message": "Ce profil a été modifié dans une autre fenêtre. Rouvrez-le avant de sauvegarder."
+    "message": "Ce profil a changé dans une autre fenêtre. Copiez les modifications à conserver, puis choisissez « Annuler » pour le recharger."
   },
   "choose": {
     "message": "Choisir"
@@ -1281,13 +1284,13 @@
     "message": "Mode test"
   },
   "speedBoth": {
-    "message": "Télécharger + charger"
+    "message": "Réception + envoi"
   },
   "speedDownload": {
-    "message": "Télécharger"
+    "message": "Réception"
   },
   "speedUpload": {
-    "message": "Télécharger"
+    "message": "Envoi"
   },
   "speedLatency": {
     "message": "HTTP latence"
@@ -1565,6 +1568,15 @@
   "error_BACKUP_FORMAT3_REQUIRED": {
     "message": "Les règles de nœuds nécessitent une sauvegarde portable au format 3"
   },
+  "error_BACKUP_FOLLOW_UNSUPPORTED": {
+    "message": "{profiles} suit v2rayN. Choisissez un nœud précis et enregistrez les modifications avant l’exportation."
+  },
+  "nlOldSource": {
+    "message": "Conservé d’un abonnement antérieur"
+  },
+  "nodeCountOne": {
+    "message": "nœud"
+  },
   "error_BACKUP_INDEPENDENT_PATH_REQUIRED": {
     "message": "La sauvegarde doit contenir un chemin de nœuds indépendant"
   },
@@ -1582,6 +1594,9 @@
   },
   "error_BACKUP_NODE_PATHS_LIMIT": {
     "message": "La sauvegarde peut contenir au maximum {limit} chemins de nœuds"
+  },
+  "error_BACKUP_PATH_UNAVAILABLE": {
+    "message": "Impossible d’exporter « {name} ». Vérifiez les nœuds et la chaîne, enregistrez et réessayez."
   },
   "error_BACKUP_PATH_INCOMPLETE": {
     "message": "Chemin de nœuds incomplet dans la sauvegarde"
@@ -1630,6 +1645,9 @@
   },
   "error_COMPANION_OPERATION_FAILED": {
     "message": "L’opération du composant compagnon local a échoué. Consultez les détails techniques."
+  },
+  "error_COMPANION_FORBIDDEN": {
+    "message": "Le navigateur a refusé l’accès au composant local."
   },
   "error_COMPANION_UNAVAILABLE": {
     "message": "Installez ou réparez le composant compagnon V2Route"

@@ -3,10 +3,10 @@
 Only the user's requested routes are exported. Credentials belong in this private
 native response and the user's backup, never in logs, catalogs or error details.
 """
+from collections import defaultdict, deque
 import hashlib
 import json
 import re
-import sqlite3
 import uuid
 
 import library_store as store
@@ -26,6 +26,14 @@ RESERVED = {'__proto__', 'constructor', 'prototype', '__defineGetter__',
 
 def _fail(message):
     raise ValueError(message)
+
+
+def _path_error(index, message):
+    # Only the extension maps an ordinal back to a profile name. Keep all
+    # labels, node identifiers and outbound values out of diagnostics.
+    error = routes.route_error('BACKUP_PATH_UNAVAILABLE', message)
+    error.params = {'binding': index}
+    raise error from None
 
 
 def _encoded(value):
@@ -108,7 +116,7 @@ def _validate_core(nodes):
     if not nodes:
         return
     if not routes.location().get('core_path'):
-        _fail('Install the local core before migrating nodes / 请先安装本地核心，再迁移节点')
+        raise routes.route_error('NATIVE_CORE_MISSING', 'Install the local core before migrating nodes / 请先安装本地核心，再迁移节点')
     # This writes only a temporary private test configuration; no route starts
     # and no network requests are issued. Errors never contain core output.
     subscriptions._secure()
@@ -145,24 +153,19 @@ def export_bundle(value):
     # One consistent library snapshot, with the source application's defaults
     # materialized into each outbound rather than copied as machine metadata.
     with store.locked():
-        try:
-            snapshot = routes.snapshot()
-        except (OSError, ValueError, sqlite3.Error):
-            # A moved/uninstalled source application does not invalidate the
-            # independent library. Missing external chain hops still fail below.
-            snapshot = routes.snapshot(discover=False)
+        snapshot = routes.snapshot()
     gui, source_nodes, groups = snapshot
     nodes = []
     mapped = {}
     result_bindings = []
-    for key, route, predecessor, chain in checked:
+    for index, (key, route, predecessor, chain) in enumerate(checked):
         try:
             _, meta = routes.build_choice(route, snapshot, predecessor=predecessor, chain=chain)
         except (ValueError, TypeError, KeyError, AttributeError):
-            _fail('Profile chain is missing, unsupported or invalid / 情景链路缺失、不受支持或配置无效')
+            _path_error(index, 'Profile chain is missing, unsupported or invalid / 情景链路缺失、不受支持或配置无效')
         choices = meta.get('chain_values')
         if not choices or choices[-1] != route:
-            _fail('Cannot resolve the complete profile chain / 无法解析完整情景链路')
+            _path_error(index, 'Cannot resolve the complete profile chain / 无法解析完整情景链路')
         for choice in choices:
             if choice in mapped:
                 continue
@@ -174,8 +177,11 @@ def export_bundle(value):
             try:
                 raw = routes.translate(original, 'portable', gui)
             except (ValueError, TypeError, KeyError, AttributeError):
-                _fail('Source node cannot be migrated / 源节点无法迁移')
-            outbound = _outbound(raw)
+                _path_error(index, 'Source node cannot be migrated / 源节点无法迁移')
+            try:
+                outbound = _outbound(raw)
+            except ValueError as exc:
+                _path_error(index, str(exc))
             ident = 'portable-' + uuid.uuid4().hex
             name = _text(original.get('Remarks') or outbound['protocol'].upper(), 256)
             country = original.get('_country') or routes.describe(name, groups.get(str(original.get('Subid')), {}).get('Remarks', '')).get('country')
@@ -193,7 +199,10 @@ def export_bundle(value):
 
 
 def import_bundle(value):
-    _request(value, {'nodes'})
+    _request(value, {'nodes', 'distinct'})
+    distinct = value.get('distinct', False)
+    if not isinstance(distinct, bool):
+        _fail('Invalid profile backup request / 情景备份请求无效')
     incoming = value.get('nodes')
     if not isinstance(incoming, list) or len(incoming) > MAX_NODES:
         _fail('Too many or invalid backup nodes / 备份节点无效或超过 1500 个')
@@ -217,22 +226,39 @@ def import_bundle(value):
     adopted = False
     with store.locked(timeout=30):
         data = store.read()
-        known = {}
+        known = defaultdict(deque)
+        groups = store.groups(data) if distinct else {}
+
+        def identity_for(node, outbound):
+            fingerprint = _fingerprint(outbound)
+            # Older clients deduplicate purely by endpoint. In particular,
+            # a renamed item must never replace an existing label or country.
+            if not distinct:
+                return fingerprint
+            group = groups.get(str(node.get('Subid')), {}).get('name', '')
+            country = node.get('_country')
+            if not isinstance(country, str) or not re.fullmatch('[a-z]{2}', country):
+                country = routes.describe(node['Remarks'], group).get('country')
+            return fingerprint, node['Remarks'], country or None
         # Only independent local nodes are deduplication targets. Subscription
         # nodes can disappear or change on refresh and must not own a backup.
         for ident, node in data['nodes'].items():
             if (not isinstance(node, dict) or node.get('_source') != 'local' or
-                    node.get('_subscription') or node.get('IndexId') != ident):
+                    node.get('_subscription') or node.get('IndexId') != ident or not isinstance(node.get('Remarks'), str)):
                 continue
             try:
                 _id(ident)
                 outbound = _outbound(routes.translate(node, 'portable', {'CoreBasicItem': {}, 'Inbound': []}))
             except (ValueError, TypeError, KeyError, AttributeError):
                 continue
-            known.setdefault(_fingerprint(outbound), ident)
+            known[identity_for(node, outbound)].append(ident)
         for portable_id, node in prepared:
-            fingerprint = _fingerprint(node['_outbound'])
-            ident = known.get(fingerprint)
+            # Two rules may use the same endpoint with different predecessors.
+            # Reuse each pre-existing identity at most once within a backup.
+            matches = known[identity_for(node, node['_outbound'])]
+            ident = None
+            if matches:
+                ident = matches.popleft() if distinct else matches[0]
             if ident is None:
                 ident = node['IndexId']
                 # Even a malformed or manually edited existing record must
@@ -242,8 +268,9 @@ def import_bundle(value):
                     node['IndexId'] = ident
                 node['_profileBundle'] = token
                 data['nodes'][ident] = node
-                known[fingerprint] = ident
                 created.append(ident)
+                if not distinct:
+                    matches.append(ident)
             elif data['nodes'][ident].get('_profileBundle') not in (None, token):
                 # Another import now owns a valid mapping to this node, even
                 # before its asynchronous configure request persists references.
