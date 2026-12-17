@@ -65,6 +65,23 @@ class PortTests(unittest.TestCase):
                 self.assertNotIn(port, reserved)
                 reserved.add(port)
 
+    def test_busy_udp_block_uses_independent_os_candidates(self):
+        original = local_ports.reserve
+        candidates = []
+        def reserve(port=0, kind=socket.SOCK_STREAM):
+            if port and kind == socket.SOCK_DGRAM:
+                raise OSError(10048, 'UDP already bound in the TCP candidate block')
+            sock = original(port, kind)
+            if not port and kind == socket.SOCK_DGRAM:
+                candidates.append(sock.getsockname()[1])
+            return sock
+
+        with patch('local_ports.reserve', side_effect=reserve):
+            selected = local_ports.allocate()
+        self.assertIn(selected, candidates)
+        with original(selected), original(selected, socket.SOCK_DGRAM):
+            pass
+
     def test_upgrade_needs_proof_for_a_changed_binding(self):
         saved = {'buttons': {'ph': {}}, 'ports': {'ph': 12345}}
         status = {'slots': {'ph': {'ok': True, 'port': 54321}},

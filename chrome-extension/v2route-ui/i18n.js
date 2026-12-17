@@ -614,6 +614,9 @@
     try{return new Intl.DisplayNames([localeFor(id)],{type:'language'}).of(localeFor(id))||id;}catch(_){return id;}
   };
   const available=localeCodes.map(folder=>{const id=idFor(folder);return {id,folder,label:nameFor(id)};});
+  // Browser packages share this key list across all translations. The
+  // source tree keeps full WebExtension dictionaries for editing.
+  const packedKeys=null;
   const dictionaries=new Map([['en',en],['zh',zh]]),pending=new Map();
   const scriptURL=document.currentScript?.src||document.baseURI;
   let language=normalize();
@@ -622,11 +625,16 @@
     if(dictionaries.has(id))return id;
     if(!pending.has(id))pending.set(id,(async()=>{
       const folder=available.find(item=>item.id===id).folder;
-      const response=await fetch(new URL('../_locales/'+folder+'/messages.json',scriptURL));
+      const file=packedKeys?'languages/'+folder+'.json':'../_locales/'+folder+'/messages.json';
+      const response=await fetch(new URL(file,scriptURL));
       if(!response.ok)throw new Error('Language file HTTP '+response.status);
-      const messages=await response.json(),dictionary={};
+      const values=await response.json(),dictionary={};
+      if(packedKeys&&(!Array.isArray(values)||values.length!==packedKeys.length))throw new Error('Incomplete language: '+id);
+      const messages=packedKeys?Object.fromEntries(packedKeys.map((k,i)=>[k,values[i]])):values;
       for(const key of Object.keys(en)){
-        const message=messages[key.replaceAll('-','_')]?.message;
+        const name=key.replaceAll('-','_');
+        const message=packedKeys?messages[name]:messages[name]?.message;
+        if(packedKeys&&message===null){dictionary[key]=en[key];continue;}
         if(typeof message!=='string'||!message.trim())throw new Error('Incomplete language: '+id);
         dictionary[key]=message.replaceAll('$$','$');
       }

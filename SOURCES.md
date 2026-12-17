@@ -35,9 +35,9 @@ GitHub's file list shows the commit title of the last change to each path. Any v
 
 ## 许可与依赖 / Licenses and dependencies
 
-Chrome、Firefox 扩展及 Windows 配套组件的自有代码均在本仓库公开，采用 **GPL-3.0-or-later**。第三方组件保留各自许可与署名。浏览器源码为可读 JavaScript、HTML、CSS，直接复制到扩展包。
+Chrome、Firefox 扩展及 Windows 配套组件的自有代码均在本仓库公开，采用 **GPL-3.0-or-later**。第三方组件保留各自许可与署名。浏览器源码为可读的 JavaScript、HTML 与 CSS。打包过程只对语言资源、SVG 和商店清单做下述处理。
 
-The project code for the Chrome and Firefox extensions and the Windows companion is published in this repository under **GPL-3.0-or-later**. Third-party components retain their licenses and notices. Readable JavaScript, HTML and CSS browser sources are copied directly into extension packages.
+The project code for the Chrome and Firefox extensions and the Windows companion is published in this repository under **GPL-3.0-or-later**. Third-party components retain their licenses and notices. Browser source is readable JavaScript, HTML and CSS. Packaging adjusts the language data, SVG whitespace and Chrome store manifest as described below.
 
 | 组件 / Component | 固定版本 / Pinned version | 许可与来源 / License and source |
 | --- | --- | --- |
@@ -89,6 +89,14 @@ python build_setup.py
 python prepare_source_bundle.py
 python pack_portable.py --output V2Route-local.zip --store-dir browser-packages
 ```
+
+## Browser package size / 扩展打包
+
+`pack_portable.browser_package()` keeps each browser description in `_locales` and puts the shared translation key list into `v2route-ui/i18n.js`. English and Simplified Chinese are built in. Other languages load a local JSON array on demand. A null value uses the identical English string. The packager strips formatting whitespace only from eligible SVG files when that reduces the ZIP size. The Chrome store ZIP also omits the local manifest key. The original translation files and artwork remain in the source archive.
+
+打包时保留各语言的商店描述，把共用的翻译键表写入 `i18n.js`。英语和简体中文已内置，其余语言按需读取本地 JSON 数组，与英语相同的文案用空值表示。仅在压缩后更小时才移除符合条件的 SVG 元素间排版空白。Chrome 商店包另行移除本地开发用的清单公钥。源码包保留完整翻译字典与原始 SVG。
+
+Run `python -B -m unittest discover -s tests -p test_browser_package.py` with Node.js installed to compare the source and packaged translations. / 安装 Node.js 后可运行此命令，逐条核对源码与打包后的译文。
 
 ## IP country data / 国家与地区数据
 

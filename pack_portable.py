@@ -1,5 +1,5 @@
 """V2Route clean allowlist packager. No state or legacy extension engines."""
-import argparse, base64, hashlib, io, json, re, stat, zipfile
+import argparse, base64, hashlib, io, json, re, stat, zipfile, zlib
 from pathlib import Path, PurePosixPath
 ROOT=Path(__file__).resolve().parent
 FILES=('backend.py','routes.py','route_labels.py','discovery.py','native_host.py','NativeHost.cs','build_host.py','build_runtime.py','build_core.py','install_host.py','portable_install.py','setup.py','pack_portable.py','prepare_source_bundle.py','assemble_public_repo.py','product.json','extension-id.json','install.cmd','uninstall.cmd','select-v2.cmd','README.md','SOURCES.md','LICENSE-GPL-3.0.txt','docs/RUNTIME-AND-INSTALLATION.md','docs/NODE-IMPORT.md')
@@ -15,7 +15,7 @@ FILES += ('profile_bundle.py',)
 FILES += ('node_measure.py','library_store.py','subscriptions.py','subscription_fetch.py','subscription_formats.py')
 FILES += ('vendor-html/package.json','vendor-html/package-lock.json','vendor-html/entry.js','vendor-html/build.mjs','vendor-html/README.md')
 FILES += ('LICENSE','build_country.py','assets/ip-country-4.zlib','assets/ip-country-6.zlib')
-FILES += ('windows_state.py','local_ports.py','tests/test_windows_bindings.py','tests/test_dynamic_ports.cjs')
+FILES += ('windows_state.py','local_ports.py','tests/test_windows_bindings.py','tests/test_dynamic_ports.cjs','tests/test_browser_package.py')
 FILES += ('tests/test_protocol_compatibility.py','tests/test_exit_country.cjs','tests/test_companion_setup.cjs')
 OPTIONAL_SOURCE=('node_import.py','render_ui_icons.py')
 EXT_ROOT=('manifest.json','v2route-background.js','v2route-library.js','v2route-tool-cache.js','v2route-validation.js','LICENSE','COPYING','NOTICES.md','v2route-assets/FLAG-ICONS-LICENSE','v2route-assets/PROVENANCE.json')
@@ -95,6 +95,54 @@ def extension_files(browser):
     if 'local.v2route' not in payload['v2route-background.js'].decode():raise RuntimeError('Wrong native host')
     if any(n.startswith(('js/','css/','lib/','vendor/','popup/')) for n in payload):raise RuntimeError('Legacy engine excluded')
     return payload,manifest
+def browser_package(files):
+    """Factor repeated locale keys out of browser ZIPs, preserving editable sources.
+
+    Chromium and Firefox resolve appDescription through _locales. The UI has
+    built-in English and Simplified Chinese and loads one other language at a
+    time. A null in a translation row means the original text equals English.
+    """
+    result = dict(files)
+    js = 'v2route-ui/i18n.js'
+    marker = b'const packedKeys=null;'
+    if files[js].count(marker) != 1:
+        raise ValueError('Unexpected language loader')
+    def encode(obj):
+        return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    def messages(locale):
+        return json.loads(files[f'_locales/{locale}/messages.json'])
+    base = messages('en')
+    keys = sorted(base)
+    if 'appDescription' not in base or not all(re.fullmatch('[a-zA-Z0-9_]+', k) for k in keys):
+        raise ValueError('Unexpected locale keys')
+    # Only insert the shared list of names, never translated text or code.
+    result[js] = files[js].replace(marker, b'const packedKeys=' + encode(keys) + b';')
+    for folder in LOCALES:
+        catalog = messages(folder)
+        if (catalog.keys() != base.keys() or
+                any(not isinstance(v, dict) or set(v) != {'message'} or
+                    not isinstance(v['message'], str) or not v['message'].strip()
+                    for v in catalog.values())):
+            raise ValueError('Incomplete or unsupported locale: ' + folder)
+        result[f'_locales/{folder}/messages.json'] = encode({'appDescription': catalog['appDescription']})
+        if folder not in ('en', 'zh_CN'):
+            name = f'v2route-ui/languages/{folder}.json'
+            if name in files:
+                raise ValueError('Generated locale conflicts with a source file')
+            result[name] = encode([None if catalog[k] == base[k] else catalog[k]['message'] for k in keys])
+    # Trim formatting between graphical SVG elements only. Keep text,
+    # geometry, colors, metadata and attribution intact. Skip files where
+    # whitespace can affect rendering or the archive would not shrink.
+    for name, data in files.items():
+        if not name.endswith('.svg') or re.search(
+                br'<(?:text|tspan|style|script|foreignObject)\b|xml:space|<!\[CDATA\[', data):
+            continue
+        slim = re.sub(br'>[ \r\n\t]+<', b'><', data.strip())
+        if len(slim) < len(data) and len(zlib.compress(slim, 9)) < len(zlib.compress(data, 9)):
+            result[name] = slim
+    return result
+
+
 def archive_bytes(payload,prefix=''):
     output=io.BytesIO()
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
@@ -181,7 +229,8 @@ def collect():
         if name not in payload or digest(payload[name])!=expected:
             raise RuntimeError('Sources changed; regenerate source archive / 源码已变化，请重建源码包: '+name)
     version=cm['version']
-    packages={f'Proxy-V2Route-Chrome-{version}.zip':archive_bytes(chrome),f'Proxy-V2Route-Firefox-{version}-unsigned.xpi':archive_bytes(firefox)}
+    packages={f'Proxy-V2Route-Chrome-{version}.zip':archive_bytes(browser_package(chrome)),
+              f'Proxy-V2Route-Firefox-{version}-unsigned.xpi':archive_bytes(browser_package(firefox))}
     payload.update(packages)
     manifest={'format':1,'product':product,'version':version,'firefox_signed':False,'store_status':product['store_status'],'runtime':runtime['version'],'core':core['version'],'files':{n:{'sha256':digest(b),'bytes':len(b)} for n,b in sorted(payload.items())}}
     payload['PACKAGE-MANIFEST.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()

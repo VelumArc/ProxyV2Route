@@ -306,7 +306,8 @@ class Manager:
             rejected=set()
             for attempt in range(local_ports.RETRIES):
                 control.check()
-                port=local_ports.allocate(rejected)
+                try:port=local_ports.allocate(rejected)
+                except (ValueError,OSError):raise MeasureError('CORE_START_FAILED') from None
                 explicit_chain.reject_entrance_loops(config,{port})
                 config['inbounds'][0]['port']=port
                 path.write_text(json.dumps(config),'utf-8')

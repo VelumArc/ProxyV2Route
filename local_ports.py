@@ -37,14 +37,17 @@ def conflicts(ports):
 
 def allocate(reserved=()):
     """Let Windows use its configured dynamic pool, honoring local exclusions."""
-    for _ in range(32):
+    # Windows may hand out a long run of TCP ports occupied by UDP, or
+    # vice versa. Use both independent OS allocators and verify the pair.
+    tcp, udp = socket.SOCK_STREAM, socket.SOCK_DGRAM
+    for attempt in range(32):
+        first, second = (tcp, udp) if attempt % 2 == 0 else (udp, tcp)
         try:
-            with reserve() as probe:
+            with reserve(0, first) as probe:
                 port = probe.getsockname()[1]
                 if port < 1024 or port in reserved:
                     continue
-                # Leave services which also use UDP on the same number alone.
-                with reserve(port, socket.SOCK_DGRAM):
+                with reserve(port, second):
                     return port
         except OSError as exc:
             if not in_use(exc):
