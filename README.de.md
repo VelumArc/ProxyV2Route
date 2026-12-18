@@ -8,7 +8,7 @@
 
 ## In drei Schritten starten
 
-**Erweiterungen in den Stores 1.2.75** · Chrome / Firefox　 **Windows-Komponente und lokale Testversionen 1.2.77**
+**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows-Komponente 1.2.77**
 
 | Schritt | Anleitung |
 | --- | --- |

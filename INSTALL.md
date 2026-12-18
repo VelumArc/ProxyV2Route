@@ -4,11 +4,11 @@
 
 [简体中文](#zh-install) · [English](#en-install) · [下载 / Downloads](#downloads) · [自行构建 / Build from source](SOURCES.md)
 
-**Chrome / Firefox 商店版 · Store extensions 1.2.75**　 **Windows 配套组件及本地测试版 · Companion and local builds 1.2.77**
+**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows 配套组件 / Companion 1.2.77**
 
-商店版可以配合新版组件使用。扩展内下载、出口国旗和自动沿用出口需要新版扩展。节点很多时，请将扩展和组件都更新到 1.2.77，以便分批读取目录。
+Firefox 已上架 1.2.77。Chrome 1.2.77 已送审，当前商店版可继续配合新版组件使用。若「设置」中还没有下载按钮，请用下方链接安装组件。本地匹配出口国旗、切换代理模式时沿用出口和分批读取大型节点库，需要扩展和组件均为 1.2.77 或更高版本。
 
-The store builds work with the new companion. In-extension downloads, measured exit flags and automatic exit reuse require the new extension. For large catalogs, use extension and companion 1.2.77 together to receive the complete list in chunks.
+Firefox 1.2.77 is available. Chrome 1.2.77 is in review. The current Chrome release works with the new companion. If Settings has no download button, use the installer link below. Use version 1.2.77 or later of both the extension and companion for local flag lookup, automatic exit reuse and large node libraries.
 
 <a id="windows-companion"></a>
 
@@ -31,13 +31,18 @@ The Windows installer is unsigned. Compare its SHA-256 with the checksum publish
 | <a id="chrome"></a>日常安装 Chrome / Install Chrome extension | [Chrome 应用商店 / Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) |
 | <a id="firefox"></a>日常安装 Firefox / Install Firefox extension | [Firefox 附加组件商店 / Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/) |
 | Windows 节点组件 / Windows node companion | [安装器 1.2.77 / Installer](#windows-companion) |
-| Firefox 离线安装 / Offline Firefox installation | [Firefox 1.2.75 · Mozilla 签名 / Signed XPI](https://addons.mozilla.org/firefox/downloads/file/5292672/proxy_v2route-1.2.75.xpi) |
-| 离线组合包 / Offline bundle | [Windows 1.2.77 + Firefox 1.2.75 签名版 / signed + 安装说明 / guide](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-1.2.77-Customer.zip) |
+| Firefox 离线安装 / Offline Firefox installation | [Firefox 1.2.77 · Mozilla 签名 / Signed XPI](https://addons.mozilla.org/firefox/downloads/file/5426704/proxy_v2route-1.2.77.xpi) |
 | 本地测试与源码 / Local testing and source | [完整本地包、源码与校验信息 / Release files](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77) |
 
 打不开 GitHub 时，可在其他设备用上方链接下载，核对校验值后复制到目标电脑。无需登录 GitHub。
 
 If GitHub is unreachable, download on another device, check the digest and copy the installer to the target PC. No GitHub account is needed.
+
+**Firefox 离线安装 / Offline Firefox**　打开 Firefox 附加组件管理器，从齿轮菜单选择「从文件安装附加组件」，选择上表的签名 XPI。
+
+In the Firefox Add-ons Manager, open the gear menu, choose **Install Add-on From File** and select the signed XPI linked above.
+
+**Firefox XPI SHA-256**　`987cb073da2a79e45f18beaeafa41d1f4a6794f4866c58b0840ea21479629d05`
 
 <a id="zh-install"></a>
 

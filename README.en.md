@@ -8,7 +8,7 @@
 
 ## Get started in three steps
 
-**Store extensions 1.2.75** · Chrome / Firefox　 **Windows companion and local builds 1.2.77**
+**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows companion 1.2.77**
 
 | Step | Instructions |
 | --- | --- |

@@ -1,6 +1,6 @@
 # 运行环境 / Runtime requirements
 
-**Chrome / Firefox 商店版 · Store extensions 1.2.75**　 **Windows 配套组件及本地测试版 · Companion and local builds 1.2.77**
+**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows 配套组件 / Companion 1.2.77**
 
 | 项目 / Component | 要求 / Requirement |
 | --- | --- |
@@ -15,7 +15,7 @@
 
 导入节点通过随包核心运行。“跟随 v2rayN”需要它的本地代理正在运行。若手动选择 v2rayN 文件夹，请在扩展「设置」中先点「保存连接设置」，再点「重新扫描 V2rayN 节点」。
 
-两款浏览器共用当前 Windows 用户下的组件。1.2.77 测试版扩展可在「设置」下载并校验安装器，仍需本人运行并确认。若 GitHub 接口不可达，可检查现有网络及系统代理，或在其他设备下载安装器后离线安装。
+两款浏览器共用当前 Windows 用户下的组件。使用 1.2.77 或更新版本的扩展，可在「设置」下载并校验安装器。请手动打开安装器，在 Windows 中确认安装。若 GitHub 接口不可达，可检查现有网络及系统代理，或在其他设备下载安装器后离线安装。
 
 安装、升级、扩展加载与停用见[安装说明](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md)。权限和数据处理见[权限说明](PERMISSIONS.md)与[隐私说明](PRIVACY.md)。
 
@@ -31,7 +31,7 @@ The complete Windows package includes Python, Xray and the `local.v2route` Nativ
 
 Imported nodes run through the bundled core. Follow v2rayN requires its running local proxy. If you choose a v2rayN folder manually in Settings, select **Save connection settings** before **Rescan v2rayN nodes**.
 
-One installation serves both browsers for the current Windows user. The 1.2.77 extension preview can download and verify the installer in Settings. Open it and confirm in Windows. If GitHub is unreachable, check the current network and system proxy or copy the installer from another device.
+One installation serves both browsers for the current Windows user. In extension version 1.2.77 or later, open Settings to download and verify the installer. Run the file and confirm installation in Windows. If GitHub is unreachable, check the current network and system proxy or copy the installer from another device.
 
 ### Local ports
 

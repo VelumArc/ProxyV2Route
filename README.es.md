@@ -8,7 +8,7 @@
 
 ## Empieza en tres pasos
 
-**Extensiones en las tiendas 1.2.75** · Chrome / Firefox　 **Componente de Windows y versiones de prueba locales 1.2.77**
+**Chrome 1.2.75** · **Firefox 1.2.77** · **Componente de Windows 1.2.77**
 
 | Paso | Instrucciones |
 | --- | --- |
