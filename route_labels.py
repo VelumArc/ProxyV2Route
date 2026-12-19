@@ -68,11 +68,11 @@ def describe(label,group=''):
     return {'country':code,'country_name':name,'suggested_label':suggested}
 
 if __name__=='__main__':
-    examples={'🇹🇼 ①台湾 | TWN [解锁/GPT] x1.2{Ver11S}':'台湾1',
-      '🇹🇼 ②台湾 | TWN [解锁/GPT] x1.2{Ver11S}':'台湾2','TW-7':'台湾7','TW-10':'台湾10',
-      '🇹🇼 TWN | Direct Access [海外用户] x1.2{Ver5}':'台湾 - 海外用户',
-      '🇺🇸美国01|V6中转|1x':'美国1','US-1TCP':'美国1','HK2-HY2':'香港2',
-      '🇯🇵日本|高速|x1.2{Ver11S}':'日本','菲律宾ALI':'菲律宾','上海to香港A':'香港',
-      'SJC-REALITY':'美国','斯巴达VMS':'斯巴达VMS'}
+    examples={'🇹🇼 ①台湾 | TWN [示例] x1.2{DemoA}':'台湾1',
+      '🇹🇼 ②台湾 | TWN [示例] x1.2{DemoA}':'台湾2','TW-8':'台湾8','TW-12':'台湾12',
+      '🇹🇼 TWN | Sample [海外用户] x1.2{DemoB}':'台湾 - 海外用户',
+      '🇺🇸美国01|示例|1x':'美国1','US-1TCP':'美国1','HK2-HY2':'香港2',
+      '🇯🇵日本|示例|x1.2{DemoA}':'日本','菲律宾Demo':'菲律宾','示例to香港A':'香港',
+      'SJC-SAMPLE':'美国','演示节点Q':'演示节点Q'}
     for raw,expected in examples.items():assert describe(raw)['suggested_label']==expected,(raw,describe(raw),expected)
     print(json.dumps({'examples_passed':len(examples)},ensure_ascii=False))
