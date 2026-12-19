@@ -3,7 +3,7 @@
   "artifact_kind": "public-source-export",
   "product": "Proxy V2Route",
   "version": "1.2.77",
-  "source_archive_sha256": "2ecc92b07036df6baf64a2014bd9f71875c1c380a66781fc1f30519f59499a92",
+  "source_archive_sha256": "4c8ac799f7596e8c2f069d005beaecfd72b360ffbd52a20686be8f7c3c12c52a",
   "repository": "https://github.com/VelumArc/ProxyV2Route",
   "executables_included": false,
   "files": {
