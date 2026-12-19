@@ -4,11 +4,11 @@
 
 [简体中文](#zh-install) · [English](#en-install) · [下载 / Downloads](#downloads) · [自行构建 / Build from source](SOURCES.md)
 
-**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows 配套组件 / Companion 1.2.77**
+**[1.2.77](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77)** · Chrome · Firefox · Windows 配套组件 / Windows companion
 
-Firefox 已上架 1.2.77。Chrome 1.2.77 已送审，当前商店版可继续配合新版组件使用。若「设置」中还没有下载按钮，请用下方链接安装组件。本地匹配出口国旗、切换代理模式时沿用出口和分批读取大型节点库，需要扩展和组件均为 1.2.77 或更高版本。
+Chrome 和 Firefox 扩展均已上架。浏览器更新扩展时不会自动升级 Windows 组件。若已安装 1.2.77 组件，无需重复安装。旧版用户请同时升级扩展和组件，以便在本地匹配出口国旗、分批读取大型节点库。
 
-Firefox 1.2.77 is available. Chrome 1.2.77 is in review. The current Chrome release works with the new companion. If Settings has no download button, use the installer link below. Use version 1.2.77 or later of both the extension and companion for local flag lookup, automatic exit reuse and large node libraries.
+Both extensions are available in their stores. Browser updates leave the Windows companion in place. If you already have companion 1.2.77, skip the installer. For local flag lookup and large node libraries, update both the extension and the companion.
 
 <a id="windows-companion"></a>
 
@@ -51,7 +51,7 @@ In the Firefox Add-ons Manager, open the gear menu, choose **Install Add-on From
 ### 三步开始使用
 
 1. **安装扩展。** 从上方 Chrome 或 Firefox 商店安装。在 Firefox 扩展详情中启用「允许在隐私窗口中运行」，普通窗口应用代理也需要此权限。如需在 Chrome 无痕窗口使用，请在扩展详情中允许无痕访问。每个浏览器配置文件需分别启用扩展。
-2. **安装节点必备组件。** 运行上方 [Windows 安装器](#windows-companion)，选择可长期保留的可写空目录并确认安装。新版扩展还可在「设置」点击「下载安装器」，按需允许 GitHub 下载域名。进度条完成并通过校验后，打开下载的 EXE，按 Windows 提示确认安装。
+2. **安装节点必备组件。** 运行上方 [Windows 安装器](#windows-companion)，选择可长期保留的可写空目录并确认安装。首次安装也可在扩展「设置」中点「下载安装器」。按提示允许访问 `api.github.com` 和 `release-assets.githubusercontent.com`。校验通过后手动运行安装器。若没有下载按钮，直接使用上方链接。
 3. **连接、导入并应用。** 返回扩展「设置」。如未连接，点击「检查连接」。
    - **添加线路。** 在「节点库」点击「导入代理 / 订阅」。若使用 v2rayN，可直接扫描。若手动选择了文件夹，先点击「保存连接设置」，再点击「重新扫描 V2rayN 节点」。
    - **应用情景。** 在「情景模式」点击「新建情景」，输入名称，选择节点并点击「应用情景」。可在 IP 工具核对出口。项目不提供代理服务器或订阅。
@@ -114,7 +114,7 @@ In the Firefox Add-ons Manager, open the gear menu, choose **Install Add-on From
 ### Get started in three steps
 
 1. **Install the extension** from the Chrome or Firefox store linked above. In Firefox add-on details, enable **Allow in Private Windows**. This is also required to apply proxy settings in regular Firefox windows. For Chrome incognito use, allow access in extension details. Enable the extension separately in each browser profile.
-2. **Install the companion for node routes.** Run the [Windows installer](#windows-companion) and choose a new, writable folder. The new extension also offers **Download installer** in Settings. Allow access to the GitHub download domains if prompted. When verification completes, open the downloaded EXE and confirm the installation in Windows.
+2. **Install the companion for node routes.** Run the [Windows installer](#windows-companion) and choose a new, writable folder. For a first install, you can also choose **Settings → Download installer** in the extension. Allow access to `api.github.com` and `release-assets.githubusercontent.com` when prompted. Run the installer after verification. If the button is missing, use the link above.
 3. **Connect, import and apply.** Return to **Settings**. If disconnected, select **Check connection**.
    - **Add routes.** Choose **Import proxies** in **Node Library**, or scan for v2rayN nodes. If you select a folder manually, click **Save connection settings** before **Rescan v2rayN nodes**.
    - **Apply a profile.** In **Profiles**, select **New profile**, enter a name, choose a node and click **Apply profile**. Check the exit IP in IP Tools. This project does not provide proxy servers or subscriptions.

@@ -8,12 +8,12 @@
 
 ## Get started in three steps
 
-**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows companion 1.2.77**
+Version **[1.2.77](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77)** is available for Chrome, Firefox and the Windows companion.
 
 | Step | Instructions |
 | --- | --- |
 | **01** · Add the extension | **Install the browser extension.** Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). In Firefox, enable **Allow in Private Windows** in the add-on details. Firefox requires this even in regular windows to apply proxy settings. |
-| **02** · Windows companion | **[Install the Windows companion for node routes](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** One installation serves Chrome and Firefox. It includes Python, Xray and MTR. v2rayN is optional. |
+| **02** · Windows companion | **[Install the Windows companion for node routes](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** One installation serves Chrome and Firefox. It includes Python, Xray and MTR. v2rayN is optional. For a first install, open **Settings** in the extension, choose **Download installer** and run the file after verification. |
 | **03** · Apply a profile | **Check the connection, import and connect.** Open **Settings**. If the companion is disconnected, select **Check connection**. Import your nodes or subscriptions in **Node Library**. In **Profiles**, select **New profile**, enter a name, pick a route and select **Apply profile**. Check the exit IP in IP Tools. |
 
 **Requirements** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+

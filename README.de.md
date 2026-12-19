@@ -8,12 +8,12 @@
 
 ## In drei Schritten starten
 
-**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows-Komponente 1.2.77**
+Version **[1.2.77](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77)** ist für Chrome, Firefox und die Windows-Komponente verfügbar.
 
 | Schritt | Anleitung |
 | --- | --- |
 | **01** · Erweiterung | **Browser-Erweiterung installieren.** Installiere sie aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/). Erlaube in den Firefox-Add-on-Einstellungen die Ausführung in privaten Fenstern. Auch in normalen Fenstern ist diese Berechtigung für die Proxy-Einstellungen erforderlich. |
-| **02** · Windows-Komponente | **[Windows-Komponente für Knotenverbindungen installieren](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Eine Installation für Chrome und Firefox enthält Python, Xray und MTR. v2rayN ist optional. |
+| **02** · Windows-Komponente | **[Windows-Komponente für Knotenverbindungen installieren](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Eine Installation für Chrome und Firefox enthält Python, Xray und MTR. v2rayN ist optional. Wähle bei der ersten Installation in den **Einstellungen** der Erweiterung **Installationsdatei herunterladen** und führe die Datei nach der Prüfung aus. |
 | **03** · Profil | **Verbindung prüfen, importieren und verbinden.** Öffne die Einstellungen der Erweiterung und prüfe die Verbindung erneut. Sobald die Komponente verbunden ist, importiere deine Knoten oder Abonnements, erstelle ein Profil und wende es an. Prüfe anschließend die Ausgangs-IP in den IP-Werkzeugen. |
 
 **Voraussetzungen** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+

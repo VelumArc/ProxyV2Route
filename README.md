@@ -8,12 +8,12 @@
 
 ## 三步开始使用
 
-**Chrome 1.2.75** · **Firefox 1.2.77** · **Windows 组件 1.2.77**
+Chrome 和 Firefox 扩展、Windows 配套组件均已发布 **[1.2.77](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77)**。
 
 | 操作 | 说明 |
 | --- | --- |
-| **01** · 安装扩展 | **安装浏览器扩展。** 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) 或 [Firefox 附加组件商店](https://addons.mozilla.org/firefox/addon/proxy-v2route/) 安装。 在 Firefox 的扩展详情中启用「允许在隐私窗口中运行」，普通窗口应用代理也需要这项权限。 |
-| **02** · Windows 必备组件 | **[安装 Windows 组件（节点代理必备）](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Chrome 与 Firefox 共用一份。安装器自带 Python、Xray 和 MTR，无需安装 v2rayN。 |
+| **01** · 安装扩展 | **安装浏览器扩展。** 从 [Chrome 应用商店](https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm) 或 [Firefox 附加组件商店](https://addons.mozilla.org/firefox/addon/proxy-v2route/) 安装。在 Firefox 的扩展详情中启用「允许在隐私窗口中运行」，普通窗口应用代理也需要这项权限。 |
+| **02** · Windows 必备组件 | **[安装 Windows 组件（节点代理必备）](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion)** Chrome 与 Firefox 共用一份。安装器自带 Python、Xray 和 MTR，无需安装 v2rayN。未安装时，可在扩展「设置」中点「下载安装器」，校验完成后手动运行。 |
 | **03** · 应用情景 | **检查连接，导入并使用。** 在「设置」确认组件已连接，未连接时点「检查连接」。在「节点库」导入自己的节点或订阅，再到「情景模式」点「新建情景」，输入名称、选择线路并点「应用情景」。可在 IP 工具核对出口。 |
 
 **环境要求** · Windows 10/11 x64 · .NET Framework 4.5.2+ · Chrome 120+ / Firefox 140+
@@ -40,7 +40,7 @@
 - **地址分流** · 按域名、泛域名、IP 或 IP:端口选择节点或已有情景。同一行可用逗号分隔多个地址。
 - **节点与订阅** · 导入、搜索、隐藏、分组和排序。可按需启用订阅定时更新。
 - **前置与链路** · 基础、前置和链式代理分别保留配置，均支持逐段延迟检测与停止。
-- **网络检测** · 节点测速、出口 IP、下载／上传、Ping、TCPing、MTR 与网站连通检测。 本机 Ping、TCPing 和 MTR 也需要此组件，检测从电脑直连目标。
+- **网络检测** · 节点测速、出口 IP、下载／上传、Ping、TCPing、MTR 与网站连通检测。本机 Ping、TCPing 和 MTR 也需要此组件，检测从电脑直连目标。
 - **界面与迁移** · 55 个语言／地区选项、深浅主题。导出情景及所用节点与链路。部分界面译文仍为未经人工审校的机器翻译。
 
 直连与系统情景、工具栏快捷按钮共用规则。分流顺序为：不代理的地址 → 第一条匹配的策略 → 情景默认线路。

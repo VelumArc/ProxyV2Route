@@ -26,7 +26,7 @@
   <p class="kicker"><span class="small-rule"></span><span data-en="Open-source browser proxy">开源浏览器代理</span></p>
   <h1 id="content" tabindex="-1"><span data-en="Your browser,">给浏览器</span><br><span class="accent" data-en="its own route.">单独选一条线路</span></h1>
   <p class="hero-lede" data-en="Switch profiles or route specific sites through different nodes. Keep your main v2rayN route and other apps as they are.">在浏览器里切换情景，为不同网站指定线路。电脑上的其他应用和 v2rayN 主线路保持不变。</p>
-  <div class="step-title"><span class="number">01</span><h2 data-en="Add the extension">安装浏览器扩展</h2><span class="store-version">Chrome 1.2.75 · Firefox 1.2.77</span></div>
+  <div class="step-title"><span class="number">01</span><h2 data-en="Add the extension">安装浏览器扩展</h2><span class="store-version">Chrome 1.2.77 · Firefox 1.2.77</span></div>
   <div class="actions">
     <a class="button" href="https://chromewebstore.google.com/detail/proxy-v2route/mngpdlmiimigbloccmolkjbcagonijlm"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 9h18M6 6.5h.1M9 6.5h.1M12 12v5m-2.5-2.5h5"/></svg><span data-en="Add to Chrome">安装到 Chrome</span></a>
     <a class="button secondary" href="https://addons.mozilla.org/firefox/addon/proxy-v2route/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.2" ry="9.4"/><path d="M3 12h18"/></svg><span data-en="Add to Firefox">安装到 Firefox</span></a>
@@ -46,7 +46,7 @@
  <div class="setup">
   <div class="step-info">
    <div class="step-title"><span class="number">02</span><h2 data-en="Install the Windows companion">安装 Windows 必备组件</h2><span class="release-badge">v1.2.77</span></div>
-   <p data-en="Required for node routes and local Ping, TCPing and MTR. Chrome and Firefox share one installation. Xray is included.">节点代理和本机 Ping、TCPing、MTR 需要此组件。Chrome 和 Firefox 共用一份，内含 Xray，无需另装 v2rayN。</p>
+   <p data-en="Required for node routes and local Ping, TCPing and MTR. Chrome and Firefox share one installation. Xray is included. You can also download the installer from Settings in the extension.">节点代理和本机 Ping、TCPing、MTR 需要此组件。Chrome 和 Firefox 共用一份，内含 Xray，无需另装 v2rayN。首次安装也可在扩展「设置」中点「下载安装器」。</p>
    <p class="fine" data-en="The installer is unsigned. You can review the open source with AI or scan the file with security software before running it.">安装器未签名。运行前可用 AI 审查公开源码，或用安全软件扫描安装包。</p>
   </div>
   <div class="download">
@@ -56,7 +56,7 @@
  </div>
  <div class="file-links">
   <a href="https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md#windows-companion" data-en="Installation guide">安装说明</a>
-  <a href="https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77" data-en="Offline package and checksums">离线包与校验值</a>
+  <a href="https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77" data-en="Downloads and checksums">下载文件与校验值</a>
   <a href="https://github.com/VelumArc/ProxyV2Route" class="source-link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub · VelumArc/ProxyV2Route ↗</a>
  </div>
 </section>
@@ -87,7 +87,7 @@
  <div class="faq-list">
 <details><summary data-en="Do I need v2rayN?">必须安装 v2rayN 吗？</summary><p data-en="No. The Windows companion includes Xray and network diagnostics. v2rayN is only needed when reading its nodes or following its active local proxy.">不必。Windows 配套组件已含 Xray 和网络诊断。只有读取 v2rayN 节点或使用「跟随 v2rayN」时才需要它。</p></details>
 <details><summary data-en="What if I cannot download from GitHub?">无法访问 GitHub 怎么安装？</summary><p data-en="Download the Windows installer and SHA256SUMS.txt on another device that can reach GitHub Releases. Copy both files to Windows, compare the SHA-256 hash and run the installer. No other download host is currently available.">可在能访问 GitHub Releases 的设备上下载安装器和 SHA256SUMS.txt，一起复制到这台电脑。核对 SHA-256 后手动运行安装器。目前没有独立镜像站。</p></details>
-<details><summary data-en="Which version should I install?">应该安装哪个版本？</summary><p data-en="Firefox 1.2.77 is available. Chrome 1.2.77 is in review. The current Chrome release works with the new companion. The Windows companion supports compatible HY2 nodes. To load large node libraries in chunks, use extension and companion 1.2.77 together.">Firefox 1.2.77 已上架。Chrome 1.2.77 已送审，当前商店版可继续使用新版组件。配套组件支持读取兼容的 HY2 节点。节点较多时，请将扩展和 Windows 组件都更新到 1.2.77，以便分批读取完整目录。</p></details>
+<details><summary data-en="Which version should I install?">应该安装哪个版本？</summary><p data-en="Version 1.2.77 is available for Chrome, Firefox and the Windows companion. Browser updates leave the companion in place. If you already have companion 1.2.77, skip the installer. Keep both parts up to date for compatible HY2 nodes and large node libraries.">Chrome 和 Firefox 扩展、Windows 组件均已发布 1.2.77。浏览器只会自动更新扩展。若已安装同版组件，无需重复安装。使用兼容的 HY2 节点或大型节点库时，请确保扩展和组件均已更新。</p></details>
 <details><summary data-en="Why is a node greyed out?">为什么有的节点显示为灰色？</summary><p data-en="First check the companion version. If pre-proxy names conflict, select a specific pre-proxy or use the base route. For unsupported protocols or full configurations, select the route in v2rayN and use Follow v2rayN. Importing a copy cannot add a protocol to Xray.">先确认组件版本。分组前置节点重名或失效时，可手动指定前置或选择基础代理。遇到暂不支持的协议或整套配置，可在 v2rayN 里选好线路，再用「跟随 v2rayN」。重新导入不能让 Xray 增加协议支持。</p></details>
 <details><summary data-en="Does “Check again” update the core?">“重新检查”会更新核心吗？</summary><p data-en="No. It checks the companion connection and the bundled core’s integrity. Install / repair core restores the bundled version. Updating the core requires a newer companion package.">不会。它检查配套组件连接及随包核心的完整性。「安装／修复核心」恢复随包版本。更新核心需安装新版配套组件。</p></details>
 <details><summary data-en="Where does my data go?">我的数据会去哪里？</summary><p data-en="Node credentials and route settings stay on your device and are not sent to the developer. Network tools contact their respective providers. Opening the popup or IP Tools, switching routes or checking status may trigger an exit-IP check through ipify. Exported profile backups contain credentials and are not encrypted. See the privacy policy for the full behavior.">节点账密和线路设置保存在本机，不上传给开发者。网络工具会访问对应服务商。打开弹窗或 IP 工具、切换线路或检查状态时，可能通过 ipify 检测出口 IP。导出的情景备份包含凭据且未加密。完整行为请查阅隐私说明。</p><a href="privacy.html" data-preserve-language data-en="Privacy & data handling">隐私与数据处理</a></details>
