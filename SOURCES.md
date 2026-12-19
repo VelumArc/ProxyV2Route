@@ -2,21 +2,13 @@
 
 [中文构建说明](#zh-build) · [English build guide](#en-build) · [安装成品 / Install a release](INSTALL.md)
 
-本页面向从源码构建的开发者。普通安装请使用[安装说明](INSTALL.md)。
+复现已发布版本时，下载[对应源码包](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-Source-1.2.77.zip)并核对 [SHA-256](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/SHA256SUMS.txt)。主分支可能包含尚未发布的修改。
 
-This guide is for developers building from source. For regular installation, use the [installation guide](INSTALL.md).
-
-已发布的安装与审核包对应各自的 Release 标签。主分支的源码可能包含已合入、将在后续版本交付的修正。
-
-Installers and store packages correspond to their release tags. The main branch may include fixes intended for later releases.
+To reproduce the published build, download the [source archive](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-Source-1.2.77.zip) and verify its [SHA-256 checksum](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/SHA256SUMS.txt). The main branch may include unreleased changes.
 
 <a id="source-map"></a>
 
 ## 源码导航 / Source map
-
-GitHub 文件列表中的文字是该路径最近一次改动的提交标题。标题里出现的旧版本号记录当时的改动。已发布版本和下载见 [Releases](https://github.com/VelumArc/ProxyV2Route/releases)。
-
-GitHub's file list shows the commit title of the last change to each path. Any version number in that title refers to that change. Published versions and downloads are listed under [Releases](https://github.com/VelumArc/ProxyV2Route/releases).
 
 | 模块 / Area | 文件或目录 / Files | 用途 / Purpose |
 | --- | --- | --- |

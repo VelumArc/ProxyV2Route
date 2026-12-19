@@ -6,9 +6,9 @@
 
 **[1.2.77](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77)** · Chrome · Firefox · Windows 配套组件 / Windows companion
 
-Chrome 和 Firefox 扩展均已上架。浏览器更新扩展时不会自动升级 Windows 组件。若已安装 1.2.77 组件，无需重复安装。旧版用户请同时升级扩展和组件，以便在本地匹配出口国旗、分批读取大型节点库。
+Chrome 和 Firefox 扩展均已上架。Windows 组件需单独安装或更新。已安装 1.2.77 组件的用户无需重复安装。
 
-Both extensions are available in their stores. Browser updates leave the Windows companion in place. If you already have companion 1.2.77, skip the installer. For local flag lookup and large node libraries, update both the extension and the companion.
+Both extensions are available in their stores. Install or update the Windows companion separately. If you already have companion 1.2.77, skip the installer.
 
 <a id="windows-companion"></a>
 
@@ -32,7 +32,8 @@ The Windows installer is unsigned. Compare its SHA-256 with the checksum publish
 | <a id="firefox"></a>日常安装 Firefox / Install Firefox extension | [Firefox 附加组件商店 / Firefox Add-ons](https://addons.mozilla.org/firefox/addon/proxy-v2route/) |
 | Windows 节点组件 / Windows node companion | [安装器 1.2.77 / Installer](#windows-companion) |
 | Firefox 离线安装 / Offline Firefox installation | [Firefox 1.2.77 · Mozilla 签名 / Signed XPI](https://addons.mozilla.org/firefox/downloads/file/5426704/proxy_v2route-1.2.77.xpi) |
-| 本地测试与源码 / Local testing and source | [完整本地包、源码与校验信息 / Release files](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77) |
+| 开发测试 / Development | [完整本地包 / Local test builds](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-1.2.77-Windows-Complete-Local.zip) · [源码 / Source](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-Source-1.2.77.zip) |
+| 文件校验 / File verification | [SHA256SUMS.txt](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/SHA256SUMS.txt) · Windows 安装器、完整本地包和源码 / Installer, local test builds and source |
 
 打不开 GitHub 时，可在其他设备用上方链接下载，核对校验值后复制到目标电脑。无需登录 GitHub。
 
@@ -56,14 +57,14 @@ In the Firefox Add-ons Manager, open the gear menu, choose **Install Add-on From
    - **添加线路。** 在「节点库」点击「导入代理 / 订阅」。若使用 v2rayN，可直接扫描。若手动选择了文件夹，先点击「保存连接设置」，再点击「重新扫描 V2rayN 节点」。
    - **应用情景。** 在「情景模式」点击「新建情景」，输入名称，选择节点并点击「应用情景」。可在 IP 工具核对出口。项目不提供代理服务器或订阅。
 
-### 升级与旧版迁移
+### 升级与迁移
 
-浏览器扩展与 Windows 配套组件分别更新。扩展更新不会自动安装或替换本机组件；升级组件前，请查看本页要求及发布说明。
+升级前请查看[发布说明](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77)。安装或升级组件时，正在使用的代理连接可能短暂中断。
 
-- **升级组件**　运行新版安装器，选择新空目录并确认升级。安装器检查旧版归属后迁移设置、导入节点、线路绑定与端口。浏览器扩展保留原安装身份。
-- **旧 Firefox 测试扩展**　若与商店版的扩展 ID 不同，请先在测试版导出情景，再到商店版导入。不同 ID 不会自动共享设置。
+- **升级组件**　运行安装器，选择新的空目录并确认升级。安装器核实原安装目录后，迁移设置、导入的节点、线路绑定和端口。
+- **迁移 Firefox 情景**　扩展 ID 不同时，设置无法自动共享。请先导出情景，再到目标扩展中导入。
 - **节点暂时缺失：** 扩展保留已保存的节点标识，不会自动改为“跟随 v2rayN”。同一标识恢复后可重新识别；节点确已更换或删除时，在情景中重新选择。
-- **端口冲突**　组件优先保留原端口。端口被占用时会请求 Windows 分配新端口，并核对监听进程。使用旧版扩展时，请重新应用受影响的情景，再到 IP 工具确认出口。
+- **端口冲突**　原端口被占用时，组件会向 Windows 申请新端口并核对监听进程。若仍无法连接，请重新应用情景，再用「IP 工具」核对出口。
 
 ### 情景、规则与检测
 
@@ -98,8 +99,10 @@ In the Firefox Add-ons Manager, open the gear menu, choose **Install Add-on From
 
 ### 本地开发测试
 
-- **Chrome：** 解压 `Proxy-V2Route-Chrome-1.2.77.zip` 到长期保留的目录，在 `chrome://extensions` 开启开发者模式，点击“加载已解压的扩展程序”，选择含 `manifest.json` 的目录。完整本地包中对应 `chrome-extension`。
-- **Firefox：** 日常安装使用商店版或签名 XPI。`Proxy-V2Route-Firefox-1.2.77-unsigned.xpi` 与完整本地包内的 `firefox-extension` 仅用于开发测试：在 `about:debugging` →“此 Firefox”→“临时载入附加组件”选择 XPI 或 `manifest.json`；重启浏览器后失效。
+下载[完整本地包](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-1.2.77-Windows-Complete-Local.zip)，核对 [SHA-256](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/SHA256SUMS.txt) 后解压到固定目录。建议使用单独的浏览器配置。
+
+- **Chrome**　打开 `chrome://extensions`，开启开发者模式，点击「加载已解压的扩展程序」，选择 `V2Route/chrome-extension` 目录。
+- **Firefox**　打开 `about:debugging`，选择「此 Firefox」→「临时载入附加组件」，打开 `V2Route/firefox-extension/manifest.json`。重启即失效。日常使用请从商店安装或使用签名 XPI。
 
 ### 常见问题
 
@@ -121,12 +124,12 @@ In the Firefox Add-ons Manager, open the gear menu, choose **Install Add-on From
 
 ### Upgrades and migration
 
-Browser extensions and the Windows companion update separately. An extension update does not install or replace the companion. Check this page's requirements and the release notes before upgrading it.
+Read the [release notes](https://github.com/VelumArc/ProxyV2Route/releases/tag/v1.2.77) before upgrading. Installing or updating the companion may briefly interrupt active proxy connections.
 
-- **Upgrade the companion** by running the new installer and confirming the upgrade in a new empty folder. Setup verifies the old installation before it migrates settings, imported nodes, bindings and ports. Keep the same browser extension identity.
-- **Previous Firefox test builds** may have a different extension ID. Export your profiles there and import them in the store build. Settings are separate for each ID.
+- **Upgrade the companion** in a new, empty folder. Setup verifies the existing installation before migrating settings, imported nodes, bindings and ports.
+- **Move Firefox profiles.** Extensions with different IDs use separate settings. Export your profiles from the original extension and import them into the destination extension.
 - **Missing nodes:** Saved node IDs remain stored instead of silently switching to Follow v2rayN. The same ID can be recognized when it returns. If a node was replaced or deleted, select its replacement in the profile editor.
-- **Port conflicts.** The companion reuses existing ports when possible. If a port is busy, it requests another from Windows and verifies the listener. With an older extension, reapply the affected profile and confirm the exit in IP tools.
+- **Port conflicts.** If the original port is busy, the companion requests a free port from Windows and verifies the listening process. If the connection still fails, apply the profile again and check the exit in IP Tools.
 
 ### Profiles, rules and diagnostics
 
@@ -161,8 +164,10 @@ Switch to Direct or System before running `uninstall.cmd` to unregister the comp
 
 ### Local development testing
 
-- **Chrome:** Extract `Proxy-V2Route-Chrome-1.2.77.zip` to a permanent folder. Enable Developer mode at `chrome://extensions`, choose **Load unpacked** and select the directory containing `manifest.json`. The complete local package uses the `chrome-extension` folder.
-- **Firefox:** Use the store release or signed XPI for regular installation. The local `Proxy-V2Route-Firefox-1.2.77-unsigned.xpi` and the complete local package's `firefox-extension` are for development testing only. Load the XPI or `manifest.json` through `about:debugging` → **This Firefox** → **Load Temporary Add-on**. Temporary loading lasts only until Firefox restarts.
+Download the [local test builds](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/Proxy-V2Route-1.2.77-Windows-Complete-Local.zip), verify the [SHA-256 checksum](https://github.com/VelumArc/ProxyV2Route/releases/download/v1.2.77/SHA256SUMS.txt) and extract the archive to a permanent folder. Use a separate browser profile for testing.
+
+- **Chrome** Open `chrome://extensions`, enable developer mode and choose **Load unpacked**. Select the `V2Route/chrome-extension` folder.
+- **Firefox** Open `about:debugging` and choose **This Firefox → Load Temporary Add-on**. Select `V2Route/firefox-extension/manifest.json`. Restarting Firefox removes the temporary extension. For everyday use, install from the store or use the signed XPI.
 
 ### FAQ
 

@@ -23,7 +23,7 @@
 
 组件优先沿用当前绑定。遇到端口被占用或系统保留时，由 Windows 为受影响的线路分配可用回环端口，组件会核对监听进程。绑定期间发生冲突会有限重试，仍然失败时会报错。组件不会结束其他进程，也不会为此更改 v2rayN 主线路。
 
-扩展 1.2.77 会在应用时同步情景和规则使用的端口。使用旧版扩展时，若组件重启后原端口不可用，请重新应用情景并核对出口。
+应用情景时，扩展会同步情景和规则使用的端口。原端口被占用时，组件会向 Windows 申请可用端口。若仍无法连接，请重新应用情景并核对出口。
 
 ## Windows companion
 
@@ -37,6 +37,6 @@ One installation serves both browsers for the current Windows user. For a first 
 
 The companion reuses existing bindings. If a port is occupied or reserved, Windows allocates a new loopback port for the affected route. The companion checks which process owns the listener. It retries bind conflicts a limited number of times and reports persistent failures. It leaves other processes and v2rayN's primary route alone.
 
-Extension 1.2.77 refreshes profile and rule ports on application. If an earlier extension loses its original port after a companion restart, reapply the profile and confirm the exit.
+Applying a profile refreshes the ports used by the profile and its rules. If a port is busy, the companion requests a free port from Windows. If the connection still fails, apply the profile again and check the exit.
 
 See the [installation guide](https://github.com/VelumArc/ProxyV2Route/blob/main/INSTALL.md) for setup, upgrades, extension loading and removal. See [permissions](PERMISSIONS.md) and [privacy](PRIVACY.md) for access and data handling details.
