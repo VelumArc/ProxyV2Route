@@ -507,7 +507,7 @@
     "message": "Componentă necesară pentru nodurile proxy"
   },
   "setupIntro": {
-    "message": "Codul este deschis. Îl poți analiza cu IA și poți scana programul de instalare cu un antivirus. Programul pentru Windows nu este semnat."
+    "message": "Codul sursă al componentei este disponibil pentru consultare. Îl poți analiza cu IA și poți scana programul de instalare cu un antivirus. Programul pentru Windows nu este semnat."
   },
   "setupStepOne": {
     "message": "Descarcă programul de instalare"
@@ -978,7 +978,7 @@
     "message": "Codul sursă pe GitHub"
   },
   "licenses": {
-    "message": "Notificări cu sursă deschisă"
+    "message": "Licențe și notificări"
   },
   "version": {
     "message": "Versiunea"
@@ -1482,7 +1482,7 @@
     "message": "Citiți detaliile complete ↗"
   },
   "thirdPartyNotice": {
-    "message": "Notificări open-source ↗"
+    "message": "Licențe și notificări ↗"
   },
   "columnResizeHelp": {
     "message": "Trageți pentru a redimensiona; dublu clic pentru a reseta; utilizați tastele săgeți pentru a ajusta"

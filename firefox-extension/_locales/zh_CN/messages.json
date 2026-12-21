@@ -507,7 +507,7 @@
     "message": "节点代理必备组件"
   },
   "setupIntro": {
-    "message": "组件开源，支持用 AI 审查源码，也可用安全软件扫描安装包。Windows 安装器未签名。"
+    "message": "组件源码已公开，可用 AI 审查代码，也可用安全软件扫描安装包。Windows 安装器未签名。"
   },
   "setupStepOne": {
     "message": "下载安装器"
@@ -978,7 +978,7 @@
     "message": "GitHub 源码"
   },
   "licenses": {
-    "message": "开源声明"
+    "message": "许可与声明"
   },
   "version": {
     "message": "版本"
@@ -1482,7 +1482,7 @@
     "message": "查看完整说明 ↗"
   },
   "thirdPartyNotice": {
-    "message": "查看开源声明 ↗"
+    "message": "查看许可与声明 ↗"
   },
   "columnResizeHelp": {
     "message": "拖动调整列宽；双击恢复默认；方向键微调"

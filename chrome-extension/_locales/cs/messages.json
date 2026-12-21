@@ -507,7 +507,7 @@
     "message": "Povinná součást pro uzly proxy"
   },
   "setupIntro": {
-    "message": "Zdrojový kód je otevřený. Můžete jej zkontrolovat pomocí AI a instalační soubor prověřit antivirem. Instalační soubor pro Windows není podepsán."
+    "message": "Zdrojový kód komponenty je k dispozici. Můžete jej zkontrolovat pomocí AI a instalační soubor prověřit antivirem. Instalační soubor pro Windows není podepsán."
   },
   "setupStepOne": {
     "message": "Stáhnout instalační soubor"
@@ -978,7 +978,7 @@
     "message": "Zdrojový kód na GitHubu"
   },
   "licenses": {
-    "message": "Oznámení s otevřeným zdrojovým kódem"
+    "message": "Licence a oznámení"
   },
   "version": {
     "message": "Verze"
@@ -1482,7 +1482,7 @@
     "message": "Přečíst celé podrobnosti ↗"
   },
   "thirdPartyNotice": {
-    "message": "Oznámení s otevřeným zdrojovým kódem ↗"
+    "message": "Licence a oznámení ↗"
   },
   "columnResizeHelp": {
     "message": "Přetažením změníte velikost; dvojitým kliknutím resetujete; pro nastavení použijte klávesy se šipkami"

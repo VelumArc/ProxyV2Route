@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // User-invoked installer. Never elevates, closes applications or schedules work.
 using System;
 using System.Collections.Generic;

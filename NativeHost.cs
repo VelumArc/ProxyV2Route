@@ -6,7 +6,8 @@ using System.Threading;
 
 internal static class NativeHost
 {
-    // GPL-3.0-or-later. Relative paths; no shell or target-machine compiler.
+    // SPDX-License-Identifier: LicenseRef-MITNC-1.0
+    // Relative paths; no shell or target-machine compiler.
     private static string Quote(string value)
     {
         var output = new StringBuilder("\"");

@@ -978,7 +978,7 @@
     "message": "Broncode op GitHub"
   },
   "licenses": {
-    "message": "Open-sourcekennisgevingen"
+    "message": "Licenties en kennisgevingen"
   },
   "version": {
     "message": "Versie"
@@ -1482,7 +1482,7 @@
     "message": "Lees volledige details ↗"
   },
   "thirdPartyNotice": {
-    "message": "Open-sourcekennisgevingen ↗"
+    "message": "Licenties en kennisgevingen ↗"
   },
   "columnResizeHelp": {
     "message": "Sleep om het formaat te wijzigen; dubbelklik om te resetten; gebruik de pijltjestoetsen om aan te passen"

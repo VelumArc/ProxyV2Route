@@ -507,7 +507,7 @@
     "message": "Välityspalvelinsolmujen vaatima osa"
   },
   "setupIntro": {
-    "message": "Lähdekoodi on avoin. Voit tarkistaa sen tekoälyllä ja tutkia asennustiedoston virustorjuntaohjelmalla. Windows-asennustiedostoa ei ole allekirjoitettu."
+    "message": "Komponentin lähdekoodi on saatavilla. Voit tarkistaa sen tekoälyllä ja tutkia asennustiedoston virustorjuntaohjelmalla. Windows-asennustiedostoa ei ole allekirjoitettu."
   },
   "setupStepOne": {
     "message": "Lataa asennustiedosto"
@@ -978,7 +978,7 @@
     "message": "Lähdekoodi GitHubissa"
   },
   "licenses": {
-    "message": "Avoimen lähdekoodin ilmoitukset"
+    "message": "Lisenssit ja ilmoitukset"
   },
   "version": {
     "message": "Versio"
@@ -1482,7 +1482,7 @@
     "message": "Lue täydelliset tiedot ↗"
   },
   "thirdPartyNotice": {
-    "message": "Avoimen lähdekoodin huomautukset ↗"
+    "message": "Lisenssit ja ilmoitukset ↗"
   },
   "columnResizeHelp": {
     "message": "Muuta kokoa vetämällä; nollaa kaksoisnapsauttamalla; käytä nuolinäppäimiä säätääksesi"

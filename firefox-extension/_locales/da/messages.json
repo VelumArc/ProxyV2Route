@@ -507,7 +507,7 @@
     "message": "Påkrævet komponent til proxynoder"
   },
   "setupIntro": {
-    "message": "Kildekoden er åben. Du kan gennemgå den med AI og scanne installationsfilen med antivirus. Installationsfilen til Windows er ikke signeret."
+    "message": "Komponentens kildekode er tilgængelig. Du kan gennemgå den med AI og scanne installationsfilen med antivirus. Installationsfilen til Windows er ikke signeret."
   },
   "setupStepOne": {
     "message": "Hent installationsfilen"
@@ -978,7 +978,7 @@
     "message": "Kildekode på GitHub"
   },
   "licenses": {
-    "message": "Open source-meddelelser"
+    "message": "Licenser og meddelelser"
   },
   "version": {
     "message": "Version"
@@ -1482,7 +1482,7 @@
     "message": "Læs alle detaljer ↗"
   },
   "thirdPartyNotice": {
-    "message": "Open source-meddelelser ↗"
+    "message": "Licenser og meddelelser ↗"
   },
   "columnResizeHelp": {
     "message": "Træk for at ændre størrelsen; dobbeltklik for at nulstille; brug piletasterne til at justere"

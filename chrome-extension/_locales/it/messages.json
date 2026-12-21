@@ -507,7 +507,7 @@
     "message": "Componente necessario per i nodi proxy"
   },
   "setupIntro": {
-    "message": "Il codice è aperto. Puoi esaminarlo con l’IA e controllare il file con un antivirus. Il programma di installazione per Windows non è firmato."
+    "message": "Il codice sorgente del componente è consultabile. Puoi esaminarlo con l’IA e controllare il file di installazione con un antivirus. Il programma di installazione per Windows non è firmato."
   },
   "setupStepOne": {
     "message": "Scarica il programma di installazione"
@@ -978,7 +978,7 @@
     "message": "Codice sorgente su GitHub"
   },
   "licenses": {
-    "message": "Avvisi open source"
+    "message": "Licenze e avvisi"
   },
   "version": {
     "message": "Versione"
@@ -1482,7 +1482,7 @@
     "message": "Leggi tutti i dettagli ↗"
   },
   "thirdPartyNotice": {
-    "message": "Avvisi open source ↗"
+    "message": "Licenze e avvisi ↗"
   },
   "columnResizeHelp": {
     "message": "Trascina per ridimensionare; fare doppio clic per reimpostare; utilizzare i tasti freccia per regolare"

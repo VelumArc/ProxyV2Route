@@ -55,4 +55,6 @@ Settings and node credentials stay on your device and are not sent to the develo
 
 [Privacy](docs/PRIVACY.md) · [Browser permissions](docs/PERMISSIONS.md) · [Issues](https://github.com/VelumArc/ProxyV2Route/issues). Include your version and reproduction steps, and remove credentials and personal data. Send sensitive reports to **1313333@gmail.com**.
 
-Project code uses [GPL-3.0-or-later](LICENSE-GPL-3.0.txt). Third-party components retain their licenses and attribution. See [SOURCES.md](SOURCES.md) and the bundled notices.
+The project’s own code, documentation and artwork in this source tree are available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). It permits use, modification, redistribution and commercial use, subject to its terms. Section 2 excludes Anthropic and the other parties defined there.
+
+Release 1.2.77 and earlier releases retain their original licenses. Third-party components retain their own licenses and attribution. See [Sources and licenses](SOURCES.md).

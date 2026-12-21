@@ -507,7 +507,7 @@
     "message": "Kipengele kinachohitajika kwa nodi za proksi"
   },
   "setupIntro": {
-    "message": "Msimbo wa chanzo ni wazi. Unaweza kuupitia kwa AI na kuchanganua kisakinishi kwa programu ya kuzuia virusi. Kisakinishi cha Windows hakina sahihi ya dijitali."
+    "message": "Msimbo wa chanzo wa kipengele unapatikana kwa ukaguzi. Unaweza kuupitia kwa AI na kuchanganua kisakinishi kwa programu ya kuzuia virusi. Kisakinishi cha Windows hakina sahihi ya dijitali."
   },
   "setupStepOne": {
     "message": "Pakua kisakinishi"
@@ -978,7 +978,7 @@
     "message": "Msimbo chanzo kwenye GitHub"
   },
   "licenses": {
-    "message": "Notisi za chanzo huria"
+    "message": "Leseni na notisi"
   },
   "version": {
     "message": "Toleo"
@@ -1482,7 +1482,7 @@
     "message": "Soma maelezo kamili ↗"
   },
   "thirdPartyNotice": {
-    "message": "Notisi za chanzo huria ↗"
+    "message": "Leseni na notisi ↗"
   },
   "columnResizeHelp": {
     "message": "Buruta ili kubadilisha ukubwa; bonyeza mara mbili ili kuweka upya; tumia vitufe vya vishale kurekebisha"

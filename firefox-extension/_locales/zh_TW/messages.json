@@ -507,7 +507,7 @@
     "message": "節點代理必備元件"
   },
   "setupIntro": {
-    "message": "元件開放原始碼，可用 AI 審查程式碼，也可用防毒軟體掃描安裝檔。Windows 安裝程式未簽署。"
+    "message": "元件原始碼已公開，可用 AI 審查程式碼，也可用防毒軟體掃描安裝檔。Windows 安裝程式未簽署。"
   },
   "setupStepOne": {
     "message": "下載安裝程式"
@@ -978,7 +978,7 @@
     "message": "GitHub 原始碼"
   },
   "licenses": {
-    "message": "開源聲明"
+    "message": "授權與聲明"
   },
   "version": {
     "message": "版本"
@@ -1482,7 +1482,7 @@
     "message": "查看完整說明 ↗"
   },
   "thirdPartyNotice": {
-    "message": "查看開源聲明 ↗"
+    "message": "查看授權與聲明 ↗"
   },
   "columnResizeHelp": {
     "message": "拖動調整欄寬；雙擊恢復預設；方向鍵微調"

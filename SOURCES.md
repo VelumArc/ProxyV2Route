@@ -23,13 +23,23 @@ To reproduce the published build, download the [source archive](https://github.c
 | 打包与源码导出 / Packages and source export | [构建命令 / Build commands](#build-commands) · [`pack_portable.py`](pack_portable.py) · [`prepare_source_bundle.py`](prepare_source_bundle.py) · [`assemble_public_repo.py`](assemble_public_repo.py) | 生成完整包、源码包和公开仓库文件 / Create complete packages, source archives and the public repository tree |
 | 官网与素材 / Website and assets | [`docs/`](docs/) · [`assets/`](assets/) | 官网、产品文档及构建素材 / Website, product documentation and build assets |
 | 第三方依赖 / Third-party dependencies | [`vendor-html/`](vendor-html/) · [`vendor_yaml/`](vendor_yaml/) | HTML 解析器重建配方及随包分发的 PyYAML 源码 / HTML parser rebuild recipe and bundled PyYAML source |
-| 开源许可 / Open-source licenses | [`LICENSE`](LICENSE) · [`licenses/`](licenses/) | 项目许可证及随包第三方声明 / Project license and bundled third-party notices |
+| 项目与第三方许可 / Project and third-party licenses | [`LICENSE`](LICENSE) · [`licenses/`](licenses/) | 项目许可证及随包第三方声明 / Project license and bundled third-party notices |
 
 ## 许可与依赖 / Licenses and dependencies
 
-Chrome、Firefox 扩展及 Windows 配套组件的自有代码均在本仓库公开，采用 **GPL-3.0-or-later**。第三方组件保留各自许可与署名。浏览器源码为可读的 JavaScript、HTML 与 CSS。打包过程只对语言资源、SVG 和商店清单做下述处理。
+本源码树中的 Chrome 和 Firefox 扩展、Windows 配套组件、文档及界面素材，项目拥有权利的部分采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。第 2 条排除 Anthropic、关联方及该条定义的其他主体。独立用户为自身目的选择工具时适用第 2(c) 条。再分发时须保留许可声明和排除条款。
 
-The project code for the Chrome and Firefox extensions and the Windows companion is published in this repository under **GPL-3.0-or-later**. Third-party components retain their licenses and notices. Browser source is readable JavaScript, HTML and CSS. Packaging adjusts the language data, SVG whitespace and Chrome store manifest as described below.
+The first-party code, documentation and artwork in this source tree, including the Chrome and Firefox extensions and Windows companion, are available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic, its affiliates and other defined parties. Section 2(c) addresses independent users’ choice of tools. Redistributions must retain the notices and exclusions.
+
+许可标识 / License identifier · `LicenseRef-MITNC-1.0` · [原始模板 / Original template](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE)
+
+已发布的 1.2.77 及更早版本保留原有的 [GPL-3.0-or-later](LICENSE-GPL-3.0.txt) 授权。第三方组件、数据与图形保留各自许可和署名。
+
+Published releases through 1.2.77 retain their original [GPL-3.0-or-later](LICENSE-GPL-3.0.txt) terms. Third-party components, data and artwork retain their own licenses and attribution.
+
+浏览器源码为可读的 JavaScript、HTML 与 CSS。打包过程只对语言资源、SVG 和商店清单做下述处理。
+
+Browser source is readable JavaScript, HTML and CSS. Packaging adjusts the language data, SVG whitespace and Chrome store manifest as described below.
 
 | 组件 / Component | 固定版本 / Pinned version | 许可与来源 / License and source |
 | --- | --- | --- |

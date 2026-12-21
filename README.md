@@ -55,4 +55,6 @@ Chrome 和 Firefox 扩展、Windows 配套组件均已发布 **[1.2.77](https://
 
 [隐私说明](docs/PRIVACY.md) · [浏览器权限](docs/PERMISSIONS.md) · [问题反馈](https://github.com/VelumArc/ProxyV2Route/issues)。反馈时请提供版本与复现步骤，移除凭据和个人数据。敏感问题联系 **1313333@gmail.com**。
 
-项目代码采用 [GPL-3.0-or-later](LICENSE-GPL-3.0.txt)。第三方组件保留各自许可与署名，详见 [SOURCES.md](SOURCES.md) 和随包声明。
+本仓库当前的自有代码、文档与界面素材采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。许可允许使用、修改、再分发和商用，第 2 条排除 Anthropic 及其定义的其他主体。
+
+已发布的 1.2.77 及更早版本保留原有授权。第三方组件沿用各自许可与署名，详见[源码与许可说明](SOURCES.md)。

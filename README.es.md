@@ -55,4 +55,6 @@ La configuración y las credenciales de los nodos se guardan en tu equipo y no s
 
 [Privacidad](docs/PRIVACY.md) · [Permisos del navegador](docs/PERMISSIONS.md) · [Problemas](https://github.com/VelumArc/ProxyV2Route/issues). Incluye la versión y los pasos para reproducir el problema. Elimina credenciales y datos personales. Para informes confidenciales: **1313333@gmail.com**.
 
-El código del proyecto utiliza [GPL-3.0-or-later](LICENSE-GPL-3.0.txt). Los componentes de terceros conservan sus licencias y atribuciones. Consulta [SOURCES.md](SOURCES.md) y los avisos incluidos.
+El código, la documentación y los recursos gráficos propios de este repositorio se ofrecen bajo [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). La licencia permite el uso, la modificación, la redistribución y el uso comercial. La sección 2 excluye a Anthropic y a las demás partes allí definidas.
+
+La versión 1.2.77 y las anteriores conservan sus licencias originales. Los componentes de terceros mantienen sus licencias y atribuciones. Consulta [Fuentes y licencias](SOURCES.md).

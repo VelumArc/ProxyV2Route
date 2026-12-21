@@ -10,7 +10,7 @@
   "follow_indicator": {
     "file": "v2route-ui/icons/follow.svg",
     "source": "New project-authored neutral connection artwork",
-    "license": "GPL-3.0-or-later"
+    "license": "LicenseRef-MITNC-1.0"
   },
   "source_svg_count": 267,
   "subset_note": "Packaged subset matches the UI country-code allowlist; unused subdivision and unknown flags are omitted. The source tree retains the original SVGs and MIT license. Browser packages omit inter-element whitespace where this reduces size without changing the artwork.",

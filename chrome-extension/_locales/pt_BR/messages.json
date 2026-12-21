@@ -507,7 +507,7 @@
     "message": "Componente necessário para nós de proxy"
   },
   "setupIntro": {
-    "message": "O código é aberto. Você pode revisá-lo com IA e verificar o instalador com um antivírus. O instalador do Windows não tem assinatura digital."
+    "message": "O código-fonte do componente está disponível para consulta. Você pode revisá-lo com IA e verificar o instalador com um antivírus. O instalador do Windows não tem assinatura digital."
   },
   "setupStepOne": {
     "message": "Baixar instalador"
@@ -978,7 +978,7 @@
     "message": "Código-fonte no GitHub"
   },
   "licenses": {
-    "message": "Avisos de código aberto"
+    "message": "Licenças e avisos"
   },
   "version": {
     "message": "Versão"
@@ -1482,7 +1482,7 @@
     "message": "Leia todos os detalhes ↗"
   },
   "thirdPartyNotice": {
-    "message": "Avisos de código aberto ↗"
+    "message": "Licenças e avisos ↗"
   },
   "columnResizeHelp": {
     "message": "Arraste para redimensionar; clique duas vezes para redefinir; use as setas para ajustar"

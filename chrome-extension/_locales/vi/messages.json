@@ -978,7 +978,7 @@
     "message": "Mã nguồn trên GitHub"
   },
   "licenses": {
-    "message": "Thông báo nguồn mở"
+    "message": "Giấy phép và thông báo"
   },
   "version": {
     "message": "Phiên bản"
@@ -1482,7 +1482,7 @@
     "message": "Đọc chi tiết đầy đủ ↗"
   },
   "thirdPartyNotice": {
-    "message": "Thông báo nguồn mở ↗"
+    "message": "Giấy phép và thông báo ↗"
   },
   "columnResizeHelp": {
     "message": "Kéo để thay đổi kích thước; nhấp đúp để đặt lại; sử dụng phím mũi tên để điều chỉnh"

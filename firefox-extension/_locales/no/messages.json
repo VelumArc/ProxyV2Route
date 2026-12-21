@@ -507,7 +507,7 @@
     "message": "Nødvendig komponent for proxynoder"
   },
   "setupIntro": {
-    "message": "Kildekoden er åpen. Du kan gjennomgå den med KI og skanne installasjonsfilen med antivirus. Installasjonsfilen for Windows er ikke signert."
+    "message": "Kildekoden til komponenten er tilgjengelig. Du kan gjennomgå den med KI og skanne installasjonsfilen med antivirus. Installasjonsfilen for Windows er ikke signert."
   },
   "setupStepOne": {
     "message": "Last ned installasjonsfilen"
@@ -978,7 +978,7 @@
     "message": "Kildekode på GitHub"
   },
   "licenses": {
-    "message": "Opplysninger om åpen kildekode"
+    "message": "Lisenser og merknader"
   },
   "version": {
     "message": "Versjon"
@@ -1482,7 +1482,7 @@
     "message": "Les alle detaljer ↗"
   },
   "thirdPartyNotice": {
-    "message": "Åpen kildekode-merknader ↗"
+    "message": "Lisenser og merknader ↗"
   },
   "columnResizeHelp": {
     "message": "Dra for å endre størrelse; dobbeltklikk for å tilbakestille; bruk piltastene for å justere"

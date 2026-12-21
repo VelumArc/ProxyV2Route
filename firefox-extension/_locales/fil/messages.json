@@ -507,7 +507,7 @@
     "message": "Kinakailangang bahagi para sa mga proxy node"
   },
   "setupIntro": {
-    "message": "Bukas ang source code. Puwedeng suriin ang code gamit ang AI at i-scan ang installer gamit ang antivirus. Walang digital na lagda ang installer para sa Windows."
+    "message": "Makikita mo ang source code ng component. Puwedeng suriin ang code gamit ang AI at i-scan ang installer gamit ang antivirus. Walang digital na lagda ang installer para sa Windows."
   },
   "setupStepOne": {
     "message": "I-download ang installer"
@@ -978,7 +978,7 @@
     "message": "Source code sa GitHub"
   },
   "licenses": {
-    "message": "Mga abiso sa open-source"
+    "message": "Mga lisensya at abiso"
   },
   "version": {
     "message": "Bersyon"
@@ -1482,7 +1482,7 @@
     "message": "Basahin ang buong detalye ↗"
   },
   "thirdPartyNotice": {
-    "message": "Open-source notice ↗"
+    "message": "Mga lisensya at abiso ↗"
   },
   "columnResizeHelp": {
     "message": "I-drag upang baguhin ang laki; i-double-click upang i-reset; gumamit ng mga arrow key para mag-adjust"

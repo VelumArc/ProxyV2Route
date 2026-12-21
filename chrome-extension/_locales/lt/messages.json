@@ -507,7 +507,7 @@
     "message": "Įgaliotojo serverio mazgams būtinas komponentas"
   },
   "setupIntro": {
-    "message": "Pirminis kodas atviras. Jį galima peržiūrėti pasitelkus DI, o diegimo failą patikrinti antivirusine programa. „Windows“ diegimo failas nepasirašytas."
+    "message": "Komponento pirminį kodą galima peržiūrėti. Jį galima peržiūrėti pasitelkus DI, o diegimo failą patikrinti antivirusine programa. „Windows“ diegimo failas nepasirašytas."
   },
   "setupStepOne": {
     "message": "Atsisiųsti diegimo failą"
@@ -978,7 +978,7 @@
     "message": "Šaltinio kodas „GitHub“"
   },
   "licenses": {
-    "message": "Atvirojo kodo pranešimai"
+    "message": "Licencijos ir pranešimai"
   },
   "version": {
     "message": "Versija"
@@ -1482,7 +1482,7 @@
     "message": "Skaitykite visą informaciją ↗"
   },
   "thirdPartyNotice": {
-    "message": "Atvirojo kodo pranešimai ↗"
+    "message": "Licencijos ir pranešimai ↗"
   },
   "columnResizeHelp": {
     "message": "Vilkite, kad pakeistumėte dydį; dukart spustelėkite, kad nustatytumėte iš naujo; reguliuoti naudokite rodyklių klavišus"

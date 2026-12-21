@@ -507,7 +507,7 @@
     "message": "Composant requis pour les nœuds proxy"
   },
   "setupIntro": {
-    "message": "Le code source est public. Vous pouvez le faire relire par une IA et analyser le programme d’installation avec un antivirus. Le programme Windows n’est pas signé."
+    "message": "Le code source du composant est public. Vous pouvez le faire relire par une IA et analyser le programme d’installation avec un antivirus. Le programme d’installation pour Windows n’est pas signé."
   },
   "setupStepOne": {
     "message": "Télécharger le programme d’installation"
@@ -978,7 +978,7 @@
     "message": "Code source sur GitHub"
   },
   "licenses": {
-    "message": "Avis open source"
+    "message": "Licences et mentions légales"
   },
   "version": {
     "message": "Version"
@@ -1482,7 +1482,7 @@
     "message": "Lire tous les détails ↗"
   },
   "thirdPartyNotice": {
-    "message": "Avis open source ↗"
+    "message": "Licences et mentions légales ↗"
   },
   "columnResizeHelp": {
     "message": "Faites glisser pour redimensionner ; double-cliquez pour réinitialiser ; utilisez les touches fléchées pour ajuster"

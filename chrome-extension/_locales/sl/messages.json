@@ -507,7 +507,7 @@
     "message": "Obvezna komponenta za vozlišča posredniškega strežnika"
   },
   "setupIntro": {
-    "message": "Izvorna koda je odprta. Pregledate jo lahko z UI, namestitveno datoteko pa s protivirusnim programom. Datoteka za Windows ni podpisana."
+    "message": "Izvorna koda komponente je na voljo za ogled. Pregledate jo lahko z UI, namestitveno datoteko pa s protivirusnim programom. Datoteka za Windows ni podpisana."
   },
   "setupStepOne": {
     "message": "Prenesi namestitveno datoteko"
@@ -978,7 +978,7 @@
     "message": "Izvorna koda na GitHubu"
   },
   "licenses": {
-    "message": "Odprtokodna obvestila"
+    "message": "Licence in obvestila"
   },
   "version": {
     "message": "Različica"
@@ -1482,7 +1482,7 @@
     "message": "Preberite vse podrobnosti ↗"
   },
   "thirdPartyNotice": {
-    "message": "Odprtokodna obvestila ↗"
+    "message": "Licence in obvestila ↗"
   },
   "columnResizeHelp": {
     "message": "Povlecite, da spremenite velikost; dvokliknite za ponastavitev; uporabite puščične tipke za prilagajanje"

@@ -1,4 +1,5 @@
-/* V2Route UI. GPL-3.0-or-later. Background owns proxy state and native access. */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0
+ * V2Route UI. Background owns proxy state and native access. */
 (function (root) {
   'use strict';
   const clone = value => JSON.parse(JSON.stringify(value));

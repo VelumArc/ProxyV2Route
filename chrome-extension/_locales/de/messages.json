@@ -507,7 +507,7 @@
     "message": "Erforderliche Komponente für Proxy-Knoten"
   },
   "setupIntro": {
-    "message": "Der Quellcode ist offen. Sie können ihn mit KI prüfen und die Installationsdatei mit einem Virenscanner untersuchen. Das Windows-Installationsprogramm ist nicht signiert."
+    "message": "Der Quellcode der Komponente ist einsehbar. Sie können ihn mit KI prüfen und die Installationsdatei mit einem Virenscanner untersuchen. Das Windows-Installationsprogramm ist nicht signiert."
   },
   "setupStepOne": {
     "message": "Installationsdatei herunterladen"
@@ -978,7 +978,7 @@
     "message": "Quellcode auf GitHub"
   },
   "licenses": {
-    "message": "Open-Source-Hinweise"
+    "message": "Lizenzen und Hinweise"
   },
   "version": {
     "message": "Version"
@@ -1482,7 +1482,7 @@
     "message": "Alle Details lesen ↗"
   },
   "thirdPartyNotice": {
-    "message": "Open-Source-Hinweise ↗"
+    "message": "Lizenzen und Hinweise ↗"
   },
   "columnResizeHelp": {
     "message": "Zum Ändern der Größe ziehen; Zum Zurücksetzen doppelklicken; Verwenden Sie zum Anpassen die Pfeiltasten"

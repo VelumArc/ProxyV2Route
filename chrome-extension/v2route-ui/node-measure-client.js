@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0
  * A native session belongs to one page/job. It never changes proxy settings. */
 (function(root){
 'use strict';

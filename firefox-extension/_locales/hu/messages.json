@@ -507,7 +507,7 @@
     "message": "A proxycsomópontokhoz szükséges összetevő"
   },
   "setupIntro": {
-    "message": "A forráskód nyílt. MI-vel átvizsgálhatja a kódot és vírusirtóval ellenőrizheti a telepítőt. A Windows-telepítő nincs digitálisan aláírva."
+    "message": "A komponens forráskódja megtekinthető. MI-vel átvizsgálhatja a kódot és vírusirtóval ellenőrizheti a telepítőt. A Windows-telepítő nincs digitálisan aláírva."
   },
   "setupStepOne": {
     "message": "Telepítő letöltése"
@@ -978,7 +978,7 @@
     "message": "Forráskód a GitHubon"
   },
   "licenses": {
-    "message": "Nyílt forráskódú közlemények"
+    "message": "Licencek és közlemények"
   },
   "version": {
     "message": "Verzió"
@@ -1482,7 +1482,7 @@
     "message": "Olvassa el a részleteket ↗"
   },
   "thirdPartyNotice": {
-    "message": "Nyílt forráskódú megjegyzések ↗"
+    "message": "Licencek és közlemények ↗"
   },
   "columnResizeHelp": {
     "message": "Húzza az átméretezéshez; kattintson duplán a visszaállításhoz; beállításához használja a nyílbillentyűket"

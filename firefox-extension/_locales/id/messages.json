@@ -507,7 +507,7 @@
     "message": "Komponen wajib untuk node proksi"
   },
   "setupIntro": {
-    "message": "Kode sumber terbuka. Anda dapat meninjaunya dengan AI dan memindai penginstal dengan antivirus. Penginstal Windows tidak ditandatangani secara digital."
+    "message": "Kode sumber komponen tersedia untuk ditinjau. Anda dapat meninjaunya dengan AI dan memindai penginstal dengan antivirus. Penginstal Windows tidak ditandatangani secara digital."
   },
   "setupStepOne": {
     "message": "Unduh penginstal"
@@ -978,7 +978,7 @@
     "message": "Kode sumber di GitHub"
   },
   "licenses": {
-    "message": "Pemberitahuan sumber terbuka"
+    "message": "Lisensi dan pemberitahuan"
   },
   "version": {
     "message": "Versi"
@@ -1482,7 +1482,7 @@
     "message": "Baca detail selengkapnya ↗"
   },
   "thirdPartyNotice": {
-    "message": "Pemberitahuan sumber terbuka ↗"
+    "message": "Lisensi dan pemberitahuan ↗"
   },
   "columnResizeHelp": {
     "message": "Seret untuk mengubah ukuran; klik dua kali untuk mengatur ulang; gunakan tombol panah untuk menyesuaikan"

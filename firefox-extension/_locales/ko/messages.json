@@ -978,7 +978,7 @@
     "message": "GitHub 소스 코드"
   },
   "licenses": {
-    "message": "오픈소스 공지사항"
+    "message": "라이선스 및 고지 사항"
   },
   "version": {
     "message": "버전"
@@ -1482,7 +1482,7 @@
     "message": "전체 내용 보기 ↗"
   },
   "thirdPartyNotice": {
-    "message": "오픈소스 공지 ↗"
+    "message": "라이선스 및 고지 사항 ↗"
   },
   "columnResizeHelp": {
     "message": "크기를 조정하려면 드래그하세요. 재설정하려면 두 번 클릭하세요. 화살표 키를 사용하여 조정"

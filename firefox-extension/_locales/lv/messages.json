@@ -507,7 +507,7 @@
     "message": "Starpniekservera mezgliem nepieciešamais komponents"
   },
   "setupIntro": {
-    "message": "Pirmkods ir atvērts. To var pārskatīt ar MI, bet instalēšanas failu pārbaudīt ar pretvīrusu programmu. Windows instalēšanas fails nav parakstīts."
+    "message": "Komponenta pirmkods ir pieejams apskatei. To var pārskatīt ar MI, bet instalēšanas failu pārbaudīt ar pretvīrusu programmu. Windows instalēšanas fails nav parakstīts."
   },
   "setupStepOne": {
     "message": "Lejupielādēt instalēšanas failu"
@@ -978,7 +978,7 @@
     "message": "Pirmkods vietnē GitHub"
   },
   "licenses": {
-    "message": "Atvērtā pirmkoda paziņojumi"
+    "message": "Licences un paziņojumi"
   },
   "version": {
     "message": "Versija"
@@ -1482,7 +1482,7 @@
     "message": "Lasiet visu informāciju ↗"
   },
   "thirdPartyNotice": {
-    "message": "Atvērtā pirmkoda paziņojumi ↗"
+    "message": "Licences un paziņojumi ↗"
   },
   "columnResizeHelp": {
     "message": "Velciet, lai mainītu izmēru; veiciet dubultklikšķi, lai atiestatītu; izmantojiet bulttaustiņus, lai pielāgotu"

@@ -1,4 +1,5 @@
-/* On-demand companion core status and repair. GPL-3.0-or-later. */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0
+ * On-demand companion core status and repair. */
 (function(root){
   'use strict';
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};

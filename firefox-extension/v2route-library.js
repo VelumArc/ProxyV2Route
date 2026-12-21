@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0
  * User-enabled subscription scheduling and private native operations. */
 (function(root){
 'use strict';

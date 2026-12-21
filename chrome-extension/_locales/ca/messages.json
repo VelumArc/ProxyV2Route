@@ -507,7 +507,7 @@
     "message": "Component necessari per als nodes de servidor intermediari"
   },
   "setupIntro": {
-    "message": "El codi és obert. Pots revisar-lo amb IA i analitzar l’instal·lador amb un antivirus. L’instal·lador per al Windows no està signat."
+    "message": "El codi font del component està disponible. Pots revisar-lo amb IA i analitzar l’instal·lador amb un antivirus. L’instal·lador per al Windows no està signat."
   },
   "setupStepOne": {
     "message": "Baixa l’instal·lador"
@@ -978,7 +978,7 @@
     "message": "Codi font a GitHub"
   },
   "licenses": {
-    "message": "Avisos de codi obert"
+    "message": "Llicències i avisos"
   },
   "version": {
     "message": "Versió"
@@ -1482,7 +1482,7 @@
     "message": "Llegeix tots els detalls ↗"
   },
   "thirdPartyNotice": {
-    "message": "Avisos de codi obert ↗"
+    "message": "Llicències i avisos ↗"
   },
   "columnResizeHelp": {
     "message": "Arrossegueu per canviar la mida; feu doble clic per restablir; utilitzeu les tecles de fletxa per ajustar"

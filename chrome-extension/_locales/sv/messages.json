@@ -507,7 +507,7 @@
     "message": "Nödvändig komponent för proxynoder"
   },
   "setupIntro": {
-    "message": "Källkoden är öppen. Du kan granska den med AI och skanna installationsfilen med antivirusprogram. Installationsfilen för Windows är inte signerad."
+    "message": "Komponentens källkod finns tillgänglig för granskning. Du kan granska den med AI och skanna installationsfilen med antivirusprogram. Installationsfilen för Windows är inte signerad."
   },
   "setupStepOne": {
     "message": "Hämta installationsfilen"
@@ -978,7 +978,7 @@
     "message": "Källkod på GitHub"
   },
   "licenses": {
-    "message": "Meddelanden med öppen källkod"
+    "message": "Licenser och meddelanden"
   },
   "version": {
     "message": "Version"
@@ -1482,7 +1482,7 @@
     "message": "Läs alla detaljer ↗"
   },
   "thirdPartyNotice": {
-    "message": "Meddelanden med öppen källkod ↗"
+    "message": "Licenser och meddelanden ↗"
   },
   "columnResizeHelp": {
     "message": "Dra för att ändra storlek; dubbelklicka för att återställa; Använd piltangenterna för att justera"

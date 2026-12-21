@@ -507,7 +507,7 @@
     "message": "Proxy düğümleri için gerekli bileşen"
   },
   "setupIntro": {
-    "message": "Kaynak kod açıktır. Kodu yapay zekâyla inceleyebilir, yükleyiciyi antivirüsle tarayabilirsiniz. Windows yükleyicisi imzasızdır."
+    "message": "Bileşenin kaynak kodunu görüntüleyebilirsiniz. Kodu yapay zekâyla inceleyebilir, yükleyiciyi antivirüsle tarayabilirsiniz. Windows yükleyicisi imzasızdır."
   },
   "setupStepOne": {
     "message": "Yükleyiciyi indir"
@@ -978,7 +978,7 @@
     "message": "GitHub'da kaynak kodu"
   },
   "licenses": {
-    "message": "Açık kaynak bildirimleri"
+    "message": "Lisanslar ve bildirimler"
   },
   "version": {
     "message": "Sürüm"
@@ -1482,7 +1482,7 @@
     "message": "Tüm ayrıntıları okuyun ↗"
   },
   "thirdPartyNotice": {
-    "message": "Açık kaynak bildirimleri ↗"
+    "message": "Lisanslar ve bildirimler ↗"
   },
   "columnResizeHelp": {
     "message": "Yeniden boyutlandırmak için sürükleyin; sıfırlamak için çift tıklayın; ayarlamak için ok tuşlarını kullanın"

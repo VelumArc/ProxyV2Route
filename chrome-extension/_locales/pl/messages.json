@@ -507,7 +507,7 @@
     "message": "Składnik wymagany dla węzłów proxy"
   },
   "setupIntro": {
-    "message": "Kod jest otwarty. Możesz sprawdzić go za pomocą AI, a instalator przeskanować programem antywirusowym. Instalator dla Windows nie ma podpisu cyfrowego."
+    "message": "Kod źródłowy komponentu jest dostępny do wglądu. Możesz sprawdzić go za pomocą AI, a instalator przeskanować programem antywirusowym. Instalator dla Windows nie ma podpisu cyfrowego."
   },
   "setupStepOne": {
     "message": "Pobierz instalator"
@@ -978,7 +978,7 @@
     "message": "Kod źródłowy na GitHubie"
   },
   "licenses": {
-    "message": "Powiadomienia o otwartym kodzie źródłowym"
+    "message": "Licencje i informacje prawne"
   },
   "version": {
     "message": "Wersja"
@@ -1482,7 +1482,7 @@
     "message": "Przeczytaj wszystkie szczegóły ↗"
   },
   "thirdPartyNotice": {
-    "message": "Informacje o otwartym kodzie źródłowym ↗"
+    "message": "Licencje i informacje prawne ↗"
   },
   "columnResizeHelp": {
     "message": "Przeciągnij, aby zmienić rozmiar; kliknij dwukrotnie, aby zresetować; użyj klawiszy strzałek, aby dostosować"

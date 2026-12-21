@@ -507,7 +507,7 @@
     "message": "Puhverserveri sõlmede nõutav komponent"
   },
   "setupIntro": {
-    "message": "Lähtekood on avatud. Koodi saab üle vaadata tehisintellektiga ja paigaldusfaili kontrollida viirusetõrjega. Windowsi paigaldusfail pole digiallkirjastatud."
+    "message": "Komponendi lähtekood on kättesaadav. Koodi saab üle vaadata tehisintellektiga ja paigaldusfaili kontrollida viirusetõrjega. Windowsi paigaldusfail pole digiallkirjastatud."
   },
   "setupStepOne": {
     "message": "Laadi paigaldusfail alla"
@@ -978,7 +978,7 @@
     "message": "Lähtekood GitHubis"
   },
   "licenses": {
-    "message": "Avatud lähtekoodiga teatised"
+    "message": "Litsentsid ja teatised"
   },
   "version": {
     "message": "Versioon"
@@ -1482,7 +1482,7 @@
     "message": "Lugege kõiki üksikasju ↗"
   },
   "thirdPartyNotice": {
-    "message": "Avatud lähtekoodiga teated ↗"
+    "message": "Litsentsid ja teatised ↗"
   },
   "columnResizeHelp": {
     "message": "Suuruse muutmiseks lohistage; lähtestamiseks topeltklõpsake; reguleerimiseks kasutage nooleklahve"

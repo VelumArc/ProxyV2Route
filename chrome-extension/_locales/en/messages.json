@@ -507,7 +507,7 @@
     "message": "Required companion for proxy nodes"
   },
   "setupIntro": {
-    "message": "The companion is open source. You can review the code with AI and scan the installer with antivirus software. The Windows installer is unsigned."
+    "message": "The companion’s source code is public. You can review it with AI and scan the installer with antivirus software. The Windows installer is unsigned."
   },
   "setupStepOne": {
     "message": "Download installer"
@@ -978,7 +978,7 @@
     "message": "Source on GitHub"
   },
   "licenses": {
-    "message": "Open-source notices"
+    "message": "Licenses and notices"
   },
   "version": {
     "message": "Version"
@@ -1482,7 +1482,7 @@
     "message": "Read full details ↗"
   },
   "thirdPartyNotice": {
-    "message": "Open-source notices ↗"
+    "message": "Licenses and notices ↗"
   },
   "columnResizeHelp": {
     "message": "Drag to resize; double-click to reset; use arrow keys to adjust"

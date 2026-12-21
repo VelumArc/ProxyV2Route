@@ -507,7 +507,7 @@
     "message": "Obavezna komponenta za proxy čvorove"
   },
   "setupIntro": {
-    "message": "Izvorni je kod otvoren. Možete ga pregledati uz pomoć umjetne inteligencije i skenirati instalacijsku datoteku antivirusnim programom. Datoteka za Windows nije digitalno potpisana."
+    "message": "Izvorni kod komponente dostupan je za pregled. Možete ga pregledati uz pomoć umjetne inteligencije i skenirati instalacijsku datoteku antivirusnim programom. Instalacijska datoteka za Windows nije digitalno potpisana."
   },
   "setupStepOne": {
     "message": "Preuzmi instalacijsku datoteku"
@@ -978,7 +978,7 @@
     "message": "Izvorni kod na GitHubu"
   },
   "licenses": {
-    "message": "Obavijesti otvorenog izvora"
+    "message": "Licence i obavijesti"
   },
   "version": {
     "message": "Verzija"
@@ -1482,7 +1482,7 @@
     "message": "Pročitajte sve detalje ↗"
   },
   "thirdPartyNotice": {
-    "message": "Obavijesti o otvorenom izvoru ↗"
+    "message": "Licence i obavijesti ↗"
   },
   "columnResizeHelp": {
     "message": "Povucite za promjenu veličine; dvaput kliknite za resetiranje; koristite tipke sa strelicama za podešavanje"

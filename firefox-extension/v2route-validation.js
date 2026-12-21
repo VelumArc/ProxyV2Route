@@ -1,5 +1,5 @@
 /* Proxy V2Route input validation. Copyright 2026 V2Route contributors.
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.0
  * Parses PAC source without executing it. Acorn retains its MIT license. */
 (function(root){
 'use strict';

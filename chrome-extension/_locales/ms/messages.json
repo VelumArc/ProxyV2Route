@@ -507,7 +507,7 @@
     "message": "Komponen wajib untuk nod proksi"
   },
   "setupIntro": {
-    "message": "Kod sumber terbuka. Anda boleh menyemak kod dengan AI dan mengimbas pemasang dengan antivirus. Pemasang Windows tidak ditandatangani secara digital."
+    "message": "Kod sumber komponen tersedia untuk semakan. Anda boleh menyemak kod dengan AI dan mengimbas pemasang dengan antivirus. Pemasang Windows tidak ditandatangani secara digital."
   },
   "setupStepOne": {
     "message": "Muat turun pemasang"
@@ -978,7 +978,7 @@
     "message": "Kod sumber di GitHub"
   },
   "licenses": {
-    "message": "Notis sumber terbuka"
+    "message": "Lesen dan notis"
   },
   "version": {
     "message": "Versi"
@@ -1482,7 +1482,7 @@
     "message": "Baca butiran penuh ↗"
   },
   "thirdPartyNotice": {
-    "message": "Notis sumber terbuka ↗"
+    "message": "Lesen dan notis ↗"
   },
   "columnResizeHelp": {
     "message": "Seret untuk mengubah saiz; klik dua kali untuk menetapkan semula; gunakan kekunci anak panah untuk melaraskan"

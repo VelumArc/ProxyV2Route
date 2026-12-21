@@ -507,7 +507,7 @@
     "message": "Componente necesario para nodos proxy"
   },
   "setupIntro": {
-    "message": "El código es abierto. Puedes revisarlo con IA y analizar el instalador con un antivirus. El instalador para Windows no está firmado."
+    "message": "El código fuente del componente está disponible. Puedes revisarlo con IA y analizar el instalador con un antivirus. El instalador para Windows no está firmado."
   },
   "setupStepOne": {
     "message": "Descargar instalador"
@@ -978,7 +978,7 @@
     "message": "Código fuente en GitHub"
   },
   "licenses": {
-    "message": "Avisos de código abierto"
+    "message": "Licencias y avisos"
   },
   "version": {
     "message": "Versión"
@@ -1482,7 +1482,7 @@
     "message": "Leer todos los detalles ↗"
   },
   "thirdPartyNotice": {
-    "message": "Avisos de código abierto ↗"
+    "message": "Licencias y avisos ↗"
   },
   "columnResizeHelp": {
     "message": "Arrastre para cambiar el tamaño; haga doble clic para restablecer; use las teclas de flecha para ajustar"

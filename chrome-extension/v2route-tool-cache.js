@@ -1,5 +1,5 @@
 /* Tool cache cleanup is restricted to known HTTPS provider origins.
- * SPDX-License-Identifier: GPL-3.0-or-later */
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 (function(root){
   'use strict';
   const ORIGINS=Object.freeze(['https://ping0.cc','https://en.greatfire.org','https://fast.com','https://speed.cloudflare.com','https://api.globalping.io']);

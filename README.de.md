@@ -55,4 +55,6 @@ Einstellungen und Zugangsdaten der Knoten bleiben auf deinem Gerät und werden n
 
 [Datenschutz](docs/PRIVACY.md) · [Browser-Berechtigungen](docs/PERMISSIONS.md) · [Probleme melden](https://github.com/VelumArc/ProxyV2Route/issues). Nenne die Version und die Schritte zur Reproduktion. Entferne Zugangsdaten und persönliche Informationen. Vertrauliche Meldungen bitte an **1313333@gmail.com**.
 
-Der Projektcode steht unter [GPL-3.0-or-later](LICENSE-GPL-3.0.txt). Komponenten Dritter behalten ihre Lizenzen und Urheberhinweise. Siehe [SOURCES.md](SOURCES.md) und die mitgelieferten Hinweise.
+Für den projekteigenen Code, die Dokumentation und die Grafiken in diesem Quellbaum gilt [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Die Lizenz erlaubt Nutzung, Änderungen, Weitergabe und kommerzielle Nutzung. Abschnitt 2 schließt Anthropic und die dort genannten weiteren Parteien aus.
+
+Für Version 1.2.77 und ältere Veröffentlichungen gelten die ursprünglichen Lizenzen. Die Lizenzen und Urheberhinweise von Drittanbietern bleiben erhalten. Siehe [Quellen und Lizenzen](SOURCES.md).
